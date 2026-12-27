@@ -2131,6 +2131,7 @@ function createEmptyState() {
     reviews: [],
     principles: [],
     theoryNotes: [],
+    balanceLogs: [],
     aiConfig: {
       protocol: "openai",
       baseUrl: "https://api.deepseek.com/v1",
@@ -2176,7 +2177,14 @@ function createDemoState() {
         { id: "rf1", text: "有时线上回复字数偏短，需要继续观察是否只是打字习惯", date: "2026-12-16" }
       ],
       signals: { reciprocity: 4, comfort: 5, values: 4, boundary: 5, progress: 4 },
-      updatedAt: "2026-12-22"
+      trendLogs: [
+        { id: "tr_d1_1", date: "2026-12-08", reciprocity: 3, energy: 1, note: "社群初次加好友，礼貌自然" },
+        { id: "tr_d1_2", date: "2026-12-13", reciprocity: 4, energy: 3, note: "改期主动提出周日下午补约" },
+        { id: "tr_d1_3", date: "2026-12-19", reciprocity: 4, energy: 4, note: "第一次咖啡见面，很放松充能" },
+        { id: "tr_d1_4", date: "2026-12-23", reciprocity: 4, energy: 4, note: "自然聊起下次去哪家面馆" }
+      ],
+      coolContract: null,
+      updatedAt: "2026-12-23"
     },
     {
       id: "c_demo_2",
@@ -2193,6 +2201,20 @@ function createDemoState() {
         { id: "rf3", text: "每次刚想退回朋友距离，对方又在深夜发暧昧表情", date: "2026-12-21" }
       ],
       signals: { reciprocity: 2, comfort: 2, values: 3, boundary: 3, progress: 1 },
+      trendLogs: [
+        { id: "tr_d2_1", date: "2026-12-08", reciprocity: 4, energy: 3, note: "聚餐刚认识聊得很热络" },
+        { id: "tr_d2_2", date: "2026-12-14", reciprocity: 1, energy: -3, note: "第一次邀约含糊推脱，内耗" },
+        { id: "tr_d2_3", date: "2026-12-17", reciprocity: 3, energy: 2, note: "深夜突然发消息，瞬间又上头" },
+        { id: "tr_d2_4", date: "2026-12-21", reciprocity: 1, energy: -4, note: "二次邀约仍无替代时间，明显疲惫" }
+      ],
+      coolContract: {
+        active: true,
+        startDate: "2026-12-18",
+        days: 14,
+        endDate: "2027-01-01",
+        condition: "未来 14 天内，对方主动发起或落实具体线下见面时间",
+        fallbackAction: "到期未落实则体面退回普通朋友，停止情绪投入"
+      },
       updatedAt: "2026-12-21"
     }
   ];
@@ -2418,6 +2440,22 @@ function createDemoState() {
       date: "2026-12-23"
     }
   ];
+  s.balanceLogs = [
+    {
+      id: "bl_demo_1",
+      date: "2026-12-15",
+      pillars: { sleep: 3, friends: 2, hobby: 2, work: 3 },
+      romanceShare: 58,
+      note: "（示例）这周因为猜对方心思熬了两天夜，少约了朋友运动，及时提醒自己拉回重心。"
+    },
+    {
+      id: "bl_demo_2",
+      date: "2026-12-23",
+      pillars: { sleep: 4, friends: 4, hobby: 4, work: 4 },
+      romanceShare: 35,
+      note: "（示例）恢复了周三跑步和周末朋友聚餐，明显没那么容易因为慢回焦虑了。"
+    }
+  ];
   s.ui.activeContactId = "c_demo_1";
   return s;
 }
@@ -2441,6 +2479,28 @@ function todayStr() {
   const m = String(d.getMonth() + 1).padStart(2, "0");
   const day = String(d.getDate()).padStart(2, "0");
   return `${y}-${m}-${day}`;
+}
+
+function parseUtcDayMs(dateStr) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(dateStr || "").trim());
+  if (!m) return null;
+  return Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+}
+
+function addDaysStr(dateStr, days) {
+  const baseMs = parseUtcDayMs(dateStr) ?? parseUtcDayMs(todayStr());
+  const d = new Date(baseMs + Number(days || 0) * 86400000);
+  const y = d.getUTCFullYear();
+  const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+  const day = String(d.getUTCDate()).padStart(2, "0");
+  return `${y}-${m}-${day}`;
+}
+
+function daysDiffStr(fromStr, toStr) {
+  const a = parseUtcDayMs(fromStr);
+  const b = parseUtcDayMs(toStr);
+  if (a === null || b === null) return 0;
+  return Math.round((b - a) / 86400000);
 }
 
 function escapeHtml(str) {
@@ -3076,6 +3136,131 @@ function normalizeTheoryNote(raw) {
   return normalized;
 }
 
+function normalizeContact(raw) {
+  const c = raw && typeof raw === "object" ? raw : {};
+  const trendLogs = Array.isArray(c.trendLogs)
+    ? c.trendLogs
+        .filter((t) => t && t.date)
+        .map((t) => ({
+          id: t.id || uid("tr"),
+          date: String(t.date),
+          reciprocity: Math.max(1, Math.min(5, Number(t.reciprocity) || 3)),
+          energy: Math.max(-5, Math.min(5, Number(t.energy ?? 0))),
+          note: String(t.note || "")
+        }))
+        .sort((a, b) => a.date.localeCompare(b.date))
+    : [];
+  const cc = c.coolContract && typeof c.coolContract === "object" ? c.coolContract : null;
+  const coolContract = cc && cc.startDate
+    ? {
+        active: !!cc.active,
+        startDate: String(cc.startDate),
+        days: Math.max(1, Number(cc.days) || 14),
+        endDate: String(cc.endDate || addDaysStr(cc.startDate, cc.days || 14)),
+        condition: String(cc.condition || ""),
+        fallbackAction: String(cc.fallbackAction || "")
+      }
+    : null;
+  return {
+    id: c.id || uid("c"),
+    name: String(c.name || "未命名"),
+    channel: String(c.channel || ""),
+    stage: c.stage || "S1",
+    status: c.status || "观察中",
+    notes: String(c.notes || ""),
+    greenFlags: Array.isArray(c.greenFlags) ? c.greenFlags : [],
+    redFlags: Array.isArray(c.redFlags) ? c.redFlags : [],
+    signals: {
+      reciprocity: Number(c.signals?.reciprocity) || 3,
+      comfort: Number(c.signals?.comfort) || 3,
+      values: Number(c.signals?.values) || 3,
+      boundary: Number(c.signals?.boundary) || 3,
+      progress: Number(c.signals?.progress) || 3
+    },
+    trendLogs,
+    coolContract,
+    updatedAt: String(c.updatedAt || todayStr())
+  };
+}
+
+function normalizeBalanceLog(raw) {
+  const b = raw && typeof raw === "object" ? raw : {};
+  const p = b.pillars && typeof b.pillars === "object" ? b.pillars : {};
+  const clampP = (v) => Math.max(1, Math.min(5, Number(v) || 3));
+  return {
+    id: b.id || uid("bl"),
+    date: String(b.date || todayStr()),
+    pillars: {
+      sleep: clampP(p.sleep),
+      friends: clampP(p.friends),
+      hobby: clampP(p.hobby),
+      work: clampP(p.work)
+    },
+    romanceShare: Math.max(0, Math.min(100, Number(b.romanceShare ?? 30))),
+    note: String(b.note || "")
+  };
+}
+
+function evaluateLifeBalance(entry) {
+  if (!entry) return null;
+  const p = entry.pillars || { sleep: 3, friends: 3, hobby: 3, work: 3 };
+  const pillarAvg = (Number(p.sleep) + Number(p.friends) + Number(p.hobby) + Number(p.work)) / 4;
+  const share = Number(entry.romanceShare ?? 30);
+  if (share > 60 && pillarAvg < 3.0) {
+    return {
+      level: "danger",
+      label: "恋爱脑重心坍缩预警",
+      pillarAvg: Number(pillarAvg.toFixed(1)),
+      advice: "恋爱情绪占用偏高且生活支柱明显滑坡。接下来 72 小时优先补睡眠、见 1 次朋友、完成 1 件只属于自己的小事，先回血再做关系决定。"
+    };
+  }
+  if (share > 50 || pillarAvg < 3.2) {
+    return {
+      level: "caution",
+      label: "轻度重心偏移 · 建议回血",
+      pillarAvg: Number(pillarAvg.toFixed(1)),
+      advice: "生活锚点或精力分配略有失衡，容易对单条消息过度敏感。本周刻意留出 2 个无手机自我充电时段。"
+    };
+  }
+  return {
+    level: "good",
+    label: "主体性稳固 · 节奏健康",
+    pillarAvg: Number(pillarAvg.toFixed(1)),
+    advice: "生活支柱扎实、恋爱占比克制，这正是健康吸引力与情绪稳定的底盘。继续保持！"
+  };
+}
+
+function mergeById(localArr, incomingArr, mergeItemFn = null) {
+  const map = new Map();
+  let added = 0;
+  let updated = 0;
+  (localArr || []).forEach((item) => {
+    if (item && item.id) map.set(item.id, item);
+  });
+  (incomingArr || []).forEach((inc) => {
+    if (!inc || !inc.id) return;
+    if (!map.has(inc.id)) {
+      map.set(inc.id, inc);
+      added += 1;
+    } else {
+      const loc = map.get(inc.id);
+      if (mergeItemFn) {
+        const res = mergeItemFn(loc, inc);
+        map.set(inc.id, res.item);
+        if (res.changed) updated += 1;
+      } else {
+        const lTime = String(loc.updatedAt || loc.date || "");
+        const iTime = String(inc.updatedAt || inc.date || "");
+        if (iTime > lTime) {
+          map.set(inc.id, inc);
+          updated += 1;
+        }
+      }
+    }
+  });
+  return { list: Array.from(map.values()), added, updated };
+}
+
 /* ============================================================================
    Store: Load / Save / Migrate / Export
    ============================================================================ */
@@ -3110,7 +3295,7 @@ const Store = {
           ? raw.partner.agreements
           : base.partner.agreements
       },
-      contacts: Array.isArray(raw.contacts) ? raw.contacts : [],
+      contacts: Array.isArray(raw.contacts) ? raw.contacts.map(normalizeContact) : [],
       completedDrills: raw.completedDrills && typeof raw.completedDrills === "object" ? raw.completedDrills : {},
       completedQuests: raw.completedQuests && typeof raw.completedQuests === "object" ? raw.completedQuests : {},
       pinnedQuests: Array.isArray(raw.pinnedQuests) ? raw.pinnedQuests : base.pinnedQuests,
@@ -3120,10 +3305,111 @@ const Store = {
       reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
       principles: Array.isArray(raw.principles) ? raw.principles : [],
       theoryNotes: Array.isArray(raw.theoryNotes) ? raw.theoryNotes.map(normalizeTheoryNote) : [],
+      balanceLogs: Array.isArray(raw.balanceLogs) ? raw.balanceLogs.map(normalizeBalanceLog).sort((a, b) => b.date.localeCompare(a.date)) : [],
       aiConfig: { ...base.aiConfig, ...(raw.aiConfig || {}) },
       ui: { ...base.ui, ...(raw.ui || {}) }
     };
     return merged;
+  },
+
+  mergeFromBackup(rawIncoming) {
+    const inc = this.normalize(rawIncoming);
+    const cur = this.normalize(appState);
+
+    const contactsRes = mergeById(cur.contacts, inc.contacts, (loc, other) => {
+      const lTime = String(loc.updatedAt || "");
+      const iTime = String(other.updatedAt || "");
+      const base = iTime > lTime ? { ...other } : { ...loc };
+      base.greenFlags = mergeById(loc.greenFlags, other.greenFlags).list;
+      base.redFlags = mergeById(loc.redFlags, other.redFlags).list;
+      base.trendLogs = mergeById(loc.trendLogs, other.trendLogs).list.sort((a, b) => a.date.localeCompare(b.date));
+      const changed = iTime > lTime
+        || base.greenFlags.length !== (loc.greenFlags || []).length
+        || base.redFlags.length !== (loc.redFlags || []).length
+        || base.trendLogs.length !== (loc.trendLogs || []).length;
+      return { item: base, changed };
+    });
+
+    const reviewsRes = mergeById(cur.reviews, inc.reviews);
+    const principlesRes = mergeById(cur.principles, inc.principles);
+    const theoryRes = mergeById(cur.theoryNotes, inc.theoryNotes, (loc, other) => {
+      const lTime = String(loc.updatedAt || loc.date || "");
+      const iTime = String(other.updatedAt || other.date || "");
+      const base = iTime > lTime ? { ...other } : { ...loc };
+      base.analysis = { ...(iTime > lTime ? loc.analysis : other.analysis), ...(iTime > lTime ? other.analysis : loc.analysis) };
+      base.analysis.actionSteps = mergeById(loc.analysis?.actionSteps, other.analysis?.actionSteps).list;
+      base.practiceVars = mergeById(loc.practiceVars, other.practiceVars).list;
+      base.practiceLogs = mergeById(loc.practiceLogs, other.practiceLogs).list.sort((a, b) => b.date.localeCompare(a.date));
+      base.mastery = computeNoteMastery(base);
+      const changed = iTime > lTime
+        || base.practiceVars.length !== (loc.practiceVars || []).length
+        || base.practiceLogs.length !== (loc.practiceLogs || []).length;
+      return { item: base, changed };
+    });
+
+    const balanceRes = mergeById(cur.balanceLogs, inc.balanceLogs);
+    const questsRes = mergeById(cur.customQuests, inc.customQuests);
+    const depRes = mergeById(cur.partner.deposits, inc.partner.deposits);
+    const ckRes = mergeById(cur.partner.checkups, inc.partner.checkups);
+    const agRes = mergeById(cur.partner.agreements, inc.partner.agreements);
+
+    const drills = { ...cur.completedDrills };
+    Object.entries(inc.completedDrills || {}).forEach(([id, val]) => {
+      if (!drills[id] || (val?.score || 0) > (drills[id]?.score || 0)) drills[id] = val;
+    });
+
+    const curArDate = cur.selfProfile.attachmentResult?.updatedAt || "";
+    const incArDate = inc.selfProfile.attachmentResult?.updatedAt || "";
+    const nextAr = incArDate > curArDate ? inc.selfProfile.attachmentResult : cur.selfProfile.attachmentResult;
+
+    const merged = {
+      ...cur,
+      isDemo: cur.isDemo && inc.isDemo,
+      selfProfile: {
+        attachmentResult: nextAr || inc.selfProfile.attachmentResult || null,
+        strengths: cur.selfProfile.strengths || inc.selfProfile.strengths,
+        redLines: cur.selfProfile.redLines || inc.selfProfile.redLines,
+        greenLines: cur.selfProfile.greenLines || inc.selfProfile.greenLines,
+        triggers: cur.selfProfile.triggers || inc.selfProfile.triggers
+      },
+      contacts: contactsRes.list,
+      partner: {
+        name: cur.partner.name || inc.partner.name,
+        startDate: cur.partner.startDate || inc.partner.startDate,
+        loveLanguage: cur.partner.loveLanguage || inc.partner.loveLanguage,
+        carePoints: cur.partner.carePoints || inc.partner.carePoints,
+        landmines: cur.partner.landmines || inc.partner.landmines,
+        deposits: depRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+        checkups: ckRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+        agreements: agRes.list
+      },
+      completedDrills: drills,
+      completedQuests: { ...cur.completedQuests, ...inc.completedQuests },
+      pinnedQuests: Array.from(new Set([...(cur.pinnedQuests || []), ...(inc.pinnedQuests || [])])).slice(0, 4),
+      customQuests: questsRes.list,
+      channelChecks: { ...cur.channelChecks, ...inc.channelChecks },
+      dateChecklist: { ...cur.dateChecklist, ...inc.dateChecklist },
+      reviews: reviewsRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      principles: principlesRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      theoryNotes: theoryRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      balanceLogs: balanceRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      // Keep local device display and AI credential preferences
+      theme: cur.theme,
+      privacyBlur: cur.privacyBlur,
+      aiConfig: cur.aiConfig
+    };
+
+    appState = this.normalize(merged);
+    this.save(appState);
+
+    return {
+      contactsAdded: contactsRes.added,
+      reviewsAdded: reviewsRes.added,
+      theoryNotesAdded: theoryRes.added,
+      principlesAdded: principlesRes.added,
+      balanceAdded: balanceRes.added,
+      updatedCount: contactsRes.updated + reviewsRes.updated + theoryRes.updated + principlesRes.updated + balanceRes.updated
+    };
   },
 
   save(state = appState) {
@@ -3176,6 +3462,11 @@ const Store = {
     if (appState.selfProfile.attachmentResult) {
       const ar = appState.selfProfile.attachmentResult;
       lines.push(`- 依恋自测：${ar.label}（安全 ${ar.secure}% / 焦虑 ${ar.anxious}% / 回避 ${ar.avoidant}%）`);
+    }
+    if (appState.balanceLogs?.length) {
+      const latestBal = appState.balanceLogs[0];
+      const balEval = evaluateLifeBalance(latestBal);
+      lines.push(`- 最新主体性平衡仪（${latestBal.date}）：${balEval.label}（4 项生活支柱均分 ${balEval.pillarAvg}/5，恋爱精力占比 ${latestBal.romanceShare}%）`);
     }
     if (appState.selfProfile.strengths) lines.push(`- 真实优势：${appState.selfProfile.strengths}`);
     if (appState.selfProfile.greenLines) lines.push(`- 绿灯特质：\n${appState.selfProfile.greenLines}`);
@@ -3454,6 +3745,338 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
 }
 
 /* ============================================================================
+   #1 Offline Pre-Send Message Linter (15s 安检仪)
+   ============================================================================ */
+function lintOutboundMessage(draft, replyTo = "", stage = "S2") {
+  const txt = String(draft || "").trim();
+  const prev = String(replyTo || "").trim();
+  if (!txt) {
+    return {
+      level: "idle",
+      label: "等待粘贴草稿",
+      summary: "把你准备发出的消息贴进上方文本框，我会用 5 项第一性原理规则本地实时体检（零联网，绝对隐私）。",
+      checks: []
+    };
+  }
+
+  const checks = [];
+  let failCount = 0;
+  let warnCount = 0;
+
+  // 1. 字数与信息密度对称
+  const len = txt.length;
+  const prevLen = prev.length;
+  if (prevLen > 0 && prevLen <= 15 && len >= prevLen * 4 && len >= 60) {
+    failCount += 1;
+    checks.push({
+      name: "字数与信息密度对称",
+      status: "fail",
+      detail: `对方只发了 ${prevLen} 字，你准备发 ${len} 字（约 ${(len / prevLen).toFixed(1)} 倍）。`,
+      tip: "早期/观望期大幅超发容易造成压迫感与失衡，试着砍掉一半解释，保留最核心 1–2 句。"
+    });
+  } else if (len >= 120 && (stage === "S1" || stage === "S2")) {
+    warnCount += 1;
+    checks.push({
+      name: "字数与信息密度对称",
+      status: "warn",
+      detail: `当前草稿共 ${len} 字，在 ${stage} 阶段偏长。`,
+      tip: "线上初识/邀约期单条尽量控制在 20–70 字，把长故事留到线下见面聊。"
+    });
+  } else {
+    checks.push({
+      name: "字数与信息密度对称",
+      status: "pass",
+      detail: `共 ${len} 字，长度克制轻松${prevLen ? `（对方 ${prevLen} 字）` : ""}。`,
+      tip: ""
+    });
+  }
+
+  // 2. 讨好 / 低姿态信号
+  const pleasingHits = ["打扰了", "是不是我打扰", "对不起", "不好意思", "求你", "全听你", "我都行", "配不上", "没事你忙", "随时有空", "别生气", "怪我"].filter((w) => txt.includes(w));
+  if (pleasingHits.length >= 2 || txt.includes("配不上") || txt.includes("求你")) {
+    failCount += 1;
+    checks.push({
+      name: "讨好 / 低姿态信号",
+      status: "fail",
+      detail: `命中低姿态/过度道歉词：${pleasingHits.join("、")}。`,
+      tip: "没做错事不必先道歉，也别把决定权全甩给对方。换成平等、轻松的陈述。"
+    });
+  } else if (pleasingHits.length === 1) {
+    warnCount += 1;
+    checks.push({
+      name: "讨好 / 低姿态信号",
+      status: "warn",
+      detail: `包含轻微讨好或道歉词：「${pleasingHits[0]}」。`,
+      tip: "检查一下是不是习惯性怕麻烦对方？试着直接删掉这个前缀，语气会更坦然。"
+    });
+  } else {
+    checks.push({
+      name: "讨好 / 低姿态信号",
+      status: "pass",
+      detail: "未检测到明显低姿态或过度道歉。",
+      tip: ""
+    });
+  }
+
+  // 3. 试探 / 指责 / 情绪施压
+  const pressureHits = ["你到底", "为什么不回", "是不是讨厌", "算了", "随便你", "你总是", "你从不", "眼里没有我", "给个痛快", "你根本", "别解释", "再也不", "真失望"].filter((w) => txt.includes(w));
+  const exclCount = (txt.match(/[!！]/g) || []).length;
+  if (pressureHits.length >= 1) {
+    failCount += 1;
+    checks.push({
+      name: "试探 / 指责 / 情绪施压",
+      status: "fail",
+      detail: `检测到高张力指责或逼问词：${pressureHits.join("、")}。`,
+      tip: "高情绪发出的质问只会激活对方防御。建议先去「60 秒急救」降温，再用 NVC 说感受与需要。"
+    });
+  } else if (exclCount >= 3 || (txt.match(/[?？]/g) || []).length >= 3) {
+    warnCount += 1;
+    checks.push({
+      name: "试探 / 指责 / 情绪施压",
+      status: "warn",
+      detail: `标点情绪浓度偏高（感叹号 ${exclCount} 个 / 问号 ${(txt.match(/[?？]/g) || []).length} 个）。`,
+      tip: "过密问号或感叹号容易读起来急躁，删掉多余标点更显松弛。"
+    });
+  } else {
+    checks.push({
+      name: "试探 / 指责 / 情绪施压",
+      status: "pass",
+      detail: "语气平和，无明显试探、逼宫或贴标签指责。",
+      tip: ""
+    });
+  }
+
+  // 4. 查户口连环提问
+  const qMarks = (txt.match(/[?？]/g) || []).length;
+  const bioHits = ["多大", "什么工作", "哪的人", "老家", "买房", "买车", "工资", "薪资", "身高", "谈过几个", "前任"].filter((w) => txt.includes(w));
+  if (bioHits.length >= 2 || (bioHits.length >= 1 && qMarks >= 2)) {
+    failCount += 1;
+    checks.push({
+      name: "查户口连环提问",
+      status: "fail",
+      detail: `出现多个简历/面试式提问词（${bioHits.join("、")}）。`,
+      tip: "初识查户口会迅速消磨轻松感，换成聊体验、小故事或感受的「二选一轻提问」。"
+    });
+  } else if (qMarks >= 2 && stage !== "S5") {
+    warnCount += 1;
+    checks.push({
+      name: "查户口连环提问",
+      status: "warn",
+      detail: `一条消息包含 ${qMarks} 个问题，回复负担略高。`,
+      tip: "一次只留 1 个轻松好回答的小口子，或用 1 句自己的小分享替代第二个问题。"
+    });
+  } else {
+    checks.push({
+      name: "查户口连环提问",
+      status: "pass",
+      detail: "未见面试式连环发问。",
+      tip: ""
+    });
+  }
+
+  // 5. 轻松接话口与真实表达
+  const hasHook = /[?？]|还是|要不要|下次|觉得|画面|开心|累|舒服|期待/.test(txt);
+  const deadEnd = /^(哦|嗯|好吧|行|随便|没事|呵呵|哈哈)+[。.~～]*$/.test(txt);
+  if (deadEnd) {
+    warnCount += 1;
+    checks.push({
+      name: "接话口与温度感",
+      status: "warn",
+      detail: "消息偏敷衍或句号终结，对方不太好往下接。",
+      tip: "如果确实想结束话题可以礼貌道别；如果还想聊，补 1 句真实小感受。"
+    });
+  } else if (hasHook || len >= 12) {
+    checks.push({
+      name: "接话口与温度感",
+      status: "pass",
+      detail: "有具体内容或轻松话口，自然好接。",
+      tip: ""
+    });
+  } else {
+    warnCount += 1;
+    checks.push({
+      name: "接话口与温度感",
+      status: "warn",
+      detail: "消息较短，信息量较少。",
+      tip: "可以顺手加半句自己的真实感受或环境小细节。"
+    });
+  }
+
+  let level = "green";
+  let label = "绿灯可发 · 松弛平等";
+  let summary = "这条消息整体克制、平等、有话口，没有明显的讨好、指责或越级压力，可以坦然发出。";
+  if (failCount >= 1) {
+    level = "red";
+    label = "红灯拦截 · 建议先改写";
+    summary = `发现 ${failCount} 项高风险雷区（${checks.filter((c) => c.status === "fail").map((c) => c.name).join("、")}）。现在直接发出去很容易内耗或激起防御，建议先改写或去「60 秒急救」稳一下。`;
+  } else if (warnCount >= 1) {
+    level = "yellow";
+    label = "黄灯微调 · 可更松弛";
+    summary = `整体不算糟，但有 ${warnCount} 处小细节可以稍微打磨，发出去会更自然、更有主体性。`;
+  }
+
+  return { level, label, summary, checks };
+}
+
+/* ============================================================================
+   #2 Contact Trend Analyzer & Dual-Line SVG Charts (#2 & #6)
+   ============================================================================ */
+function analyzeContactTrend(trendLogs) {
+  const logs = Array.isArray(trendLogs) ? trendLogs.slice().sort((a, b) => a.date.localeCompare(b.date)) : [];
+  if (logs.length < 2) {
+    return {
+      tone: "caution",
+      label: "样本积累中",
+      desc: "至少记录 2–3 次互动后的「双向主动度」与「能量感」，才能看清真实趋势而非凭单次感受判断。"
+    };
+  }
+  const energies = logs.map((l) => Number(l.energy || 0));
+  const recs = logs.map((l) => Number(l.reciprocity || 3));
+  const avgEnergy = energies.reduce((a, b) => a + b, 0) / energies.length;
+  const avgRec = recs.reduce((a, b) => a + b, 0) / recs.length;
+  const swings = energies.slice(1).filter((v, i) => Math.abs(v - energies[i]) >= 4).length;
+  const hasPos = energies.some((v) => v >= 2);
+  const hasNeg = energies.some((v) => v <= -2);
+
+  if (swings >= 2 || (hasPos && hasNeg && Math.max(...energies) - Math.min(...energies) >= 6)) {
+    return {
+      tone: "danger",
+      label: "过山车 · 间歇性强化预警",
+      desc: `能量波动剧烈（${Math.min(...energies)} 至 +${Math.max(...energies)}），忽冷忽热最容易让人上头内耗。建议立刻启动「14 天冷静观察契约」，看持续行动而非偶尔甜话。`
+    };
+  }
+  if (avgEnergy <= -1 || avgRec <= 2.2) {
+    return {
+      tone: "danger",
+      label: "慢性消耗 · 建议回撤止损",
+      desc: `近期平均主动度 ${avgRec.toFixed(1)}/5、平均能量 ${avgEnergy.toFixed(1)}，互动整体让你感到疲惫。尊重事实，下调期待或体面退回朋友距离。`
+    };
+  }
+  if (avgEnergy >= 2 && avgRec >= 3.5) {
+    return {
+      tone: "good",
+      label: "稳定爬坡 · 滋养型连接",
+      desc: `平均主动度 ${avgRec.toFixed(1)}/5、平均能量 +${avgEnergy.toFixed(1)}，整体呈现温和向上的双向滋养趋势，可按当前阶段自然推进。`
+    };
+  }
+  return {
+    tone: "caution",
+    label: "平稳观察 · 继续校验",
+    desc: `平均主动度 ${avgRec.toFixed(1)}/5、平均能量 ${avgEnergy >= 0 ? "+" : ""}${avgEnergy.toFixed(1)}，暂未出现强消耗或强升温，保持自身节奏再观察 1–2 周。`
+  };
+}
+
+function renderTrendChartSVG(trendLogs) {
+  const logs = Array.isArray(trendLogs) ? trendLogs.slice().sort((a, b) => a.date.localeCompare(b.date)).slice(-8) : [];
+  if (logs.length < 2) {
+    return `<div class="card-flat xs muted" style="text-align:center;padding:24px 12px;">至少记录 2 次互动后，这里将绘制「双向主动度 × 互动能量感」双线趋势图。</div>`;
+  }
+  const w = 460;
+  const h = 200;
+  const padL = 36;
+  const padR = 36;
+  const padT = 26;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const xAt = (i) => padL + (logs.length === 1 ? plotW / 2 : (i * plotW) / (logs.length - 1));
+  const yRec = (v) => padT + ((5 - v) / 4) * plotH;        // 1..5
+  const yEng = (v) => padT + ((5 - v) / 10) * plotH;       // -5..+5
+
+  const recPts = logs.map((l, i) => `${xAt(i).toFixed(1)},${yRec(l.reciprocity).toFixed(1)}`).join(" ");
+  const engPts = logs.map((l, i) => `${xAt(i).toFixed(1)},${yEng(l.energy).toFixed(1)}`).join(" ");
+  const midY = (padT + plotH / 2).toFixed(1);
+
+  return `
+    <div style="width:100%;overflow-x:auto;">
+      <svg viewBox="0 0 ${w} ${h}" style="display:block;width:100%;height:auto;max-width:100%;" role="img" aria-label="关系主动度与能量趋势折线图">
+        <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="var(--radar-grid)" stroke-width="1" />
+        <line x1="${padL}" y1="${midY}" x2="${w - padR}" y2="${midY}" stroke="var(--radar-grid)" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--radar-grid)" stroke-width="1" />
+
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="12" fill="var(--accent)">5</text>
+        <text x="${padL - 6}" y="${Number(midY) + 4}" text-anchor="end" font-size="12" fill="var(--accent)">3</text>
+        <text x="${padL - 6}" y="${padT + plotH + 4}" text-anchor="end" font-size="12" fill="var(--accent)">1</text>
+
+        <text x="${w - padR + 6}" y="${padT + 4}" text-anchor="start" font-size="12" fill="var(--warm)">+5</text>
+        <text x="${w - padR + 6}" y="${Number(midY) + 4}" text-anchor="start" font-size="12" fill="var(--warm)">0</text>
+        <text x="${w - padR + 6}" y="${padT + plotH + 4}" text-anchor="start" font-size="12" fill="var(--warm)">-5</text>
+
+        <polyline points="${recPts}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+        <polyline points="${engPts}" fill="none" stroke="var(--warm)" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" />
+
+        ${logs.map((l, i) => {
+          const x = xAt(i).toFixed(1);
+          const lbl = String(l.date).slice(5);
+          return `
+            <circle cx="${x}" cy="${yRec(l.reciprocity).toFixed(1)}" r="4" fill="var(--accent)" />
+            <circle cx="${x}" cy="${yEng(l.energy).toFixed(1)}" r="4" fill="var(--warm)" />
+            <text x="${x}" y="${h - 10}" text-anchor="middle" font-size="12" fill="var(--text-muted)">${escapeHtml(lbl)}</text>
+          `;
+        }).join("")}
+
+        <text x="${padL}" y="15" font-size="12" font-weight="600" fill="var(--accent)">● 双向主动度(1–5)</text>
+        <text x="${padL + 150}" y="15" font-size="12" font-weight="600" fill="var(--warm)">● 互动后能量(-5~+5)</text>
+      </svg>
+    </div>
+  `;
+}
+
+function renderBalanceTrendSVG(balanceLogs) {
+  const logs = Array.isArray(balanceLogs) ? balanceLogs.slice().sort((a, b) => a.date.localeCompare(b.date)).slice(-8) : [];
+  if (logs.length < 2) {
+    return `<div class="card-flat xs muted" style="text-align:center;padding:20px 12px;">记录至少 2 次校准后，这里将绘制「生活支柱均分 × 恋爱精力占比」对比趋势图。</div>`;
+  }
+  const w = 460;
+  const h = 190;
+  const padL = 34;
+  const padR = 42;
+  const padT = 26;
+  const padB = 34;
+  const plotW = w - padL - padR;
+  const plotH = h - padT - padB;
+  const xAt = (i) => padL + (i * plotW) / (logs.length - 1);
+  const yPillar = (v) => padT + ((5 - v) / 4) * plotH;
+  const yShare = (v) => padT + ((100 - v) / 100) * plotH;
+  const pAvg = (l) => (Number(l.pillars.sleep) + Number(l.pillars.friends) + Number(l.pillars.hobby) + Number(l.pillars.work)) / 4;
+
+  const pPts = logs.map((l, i) => `${xAt(i).toFixed(1)},${yPillar(pAvg(l)).toFixed(1)}`).join(" ");
+  const sPts = logs.map((l, i) => `${xAt(i).toFixed(1)},${yShare(l.romanceShare).toFixed(1)}`).join(" ");
+  const warnY = yShare(60).toFixed(1);
+
+  return `
+    <div style="width:100%;overflow-x:auto;">
+      <svg viewBox="0 0 ${w} ${h}" style="display:block;width:100%;height:auto;max-width:100%;" role="img" aria-label="主体性平衡仪趋势折线图">
+        <line x1="${padL}" y1="${padT}" x2="${w - padR}" y2="${padT}" stroke="var(--radar-grid)" stroke-width="1" />
+        <line x1="${padL}" y1="${warnY}" x2="${w - padR}" y2="${warnY}" stroke="var(--danger)" stroke-opacity="0.45" stroke-width="1" stroke-dasharray="4 4" />
+        <line x1="${padL}" y1="${padT + plotH}" x2="${w - padR}" y2="${padT + plotH}" stroke="var(--radar-grid)" stroke-width="1" />
+
+        <text x="${padL - 6}" y="${padT + 4}" text-anchor="end" font-size="12" fill="var(--accent)">5</text>
+        <text x="${padL - 6}" y="${padT + plotH + 4}" text-anchor="end" font-size="12" fill="var(--accent)">1</text>
+        <text x="${w - padR + 6}" y="${padT + 4}" text-anchor="start" font-size="12" fill="var(--warm)">100%</text>
+        <text x="${w - padR + 6}" y="${Number(warnY) + 4}" text-anchor="start" font-size="12" fill="var(--danger)">60%</text>
+        <text x="${w - padR + 6}" y="${padT + plotH + 4}" text-anchor="start" font-size="12" fill="var(--warm)">0%</text>
+
+        <polyline points="${pPts}" fill="none" stroke="var(--accent)" stroke-width="2.4" stroke-linejoin="round" />
+        <polyline points="${sPts}" fill="none" stroke="var(--warm)" stroke-width="2.4" stroke-linejoin="round" />
+
+        ${logs.map((l, i) => {
+          const x = xAt(i).toFixed(1);
+          return `
+            <circle cx="${x}" cy="${yPillar(pAvg(l)).toFixed(1)}" r="4" fill="var(--accent)" />
+            <circle cx="${x}" cy="${yShare(l.romanceShare).toFixed(1)}" r="4" fill="var(--warm)" />
+            <text x="${x}" y="${h - 10}" text-anchor="middle" font-size="12" fill="var(--text-muted)">${escapeHtml(String(l.date).slice(5))}</text>
+          `;
+        }).join("")}
+
+        <text x="${padL}" y="15" font-size="12" font-weight="600" fill="var(--accent)">● 生活支柱均分(1–5)</text>
+        <text x="${padL + 162}" y="15" font-size="12" font-weight="600" fill="var(--warm)">● 恋爱精力占比(%)</text>
+      </svg>
+    </div>
+  `;
+}
+
+/* ============================================================================
    AIEngine: Optional BYOK Client + Offline Sanitized Prompt Builders
    ============================================================================ */
 const AIEngine = {
@@ -3692,7 +4315,8 @@ const uiState = {
   theoryLibMastery: "ALL",
   practiceTab: "drills",
   drillFilter: "ALL",
-  prepTab: "channel",
+  prepTab: "lint",
+  lintState: { stage: "S2", replyTo: "", draft: "" },
   dateStage: "first",
   dateVibe: "quiet",
   topicLevel: "icebreak",
@@ -3892,6 +4516,109 @@ function renderCurrentRoute() {
 /* ============================================================================
    Workspace 1: 总览与今日焦点 (Overview)
    ============================================================================ */
+function openBalanceCheckModal() {
+  const latest = (appState.balanceLogs || [])[0] || null;
+  const draft = {
+    sleep: latest?.pillars?.sleep ?? 4,
+    friends: latest?.pillars?.friends ?? 3,
+    hobby: latest?.pillars?.hobby ?? 3,
+    work: latest?.pillars?.work ?? 4,
+    romanceShare: latest?.romanceShare ?? 35,
+    note: ""
+  };
+  const renderPreview = () => {
+    const ev = evaluateLifeBalance({ pillars: draft, romanceShare: draft.romanceShare });
+    const cls = ev.level === "good" ? "tag-good" : ev.level === "danger" ? "tag-danger" : "tag-caution";
+    return `
+      <div class="note-strip ${ev.level === "danger" ? "warm" : ""} stack-sm">
+        <div class="row-between">
+          <span class="tag ${cls}">${escapeHtml(ev.label)}</span>
+          <span class="xs mono">支柱均分 ${ev.pillarAvg}/5 · 恋爱占比 ${draft.romanceShare}%</span>
+        </div>
+        <div class="small">${escapeHtml(ev.advice)}</div>
+      </div>
+    `;
+  };
+
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div>
+        <h2 class="serif">主体性平衡仪 · 30 秒校准</h2>
+        <div class="xs muted">防恋爱脑与生活重心坍缩：确保关系只是生活的一块拼图，而不是全部支点。</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <form id="bal-form" style="display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;">
+      <div class="modal-body stack-sm">
+        <div id="bal-preview">${renderPreview()}</div>
+        ${[
+          ["sleep", "睡眠与身体状态"],
+          ["friends", "朋友与真实社交"],
+          ["hobby", "自我兴趣与独处充电"],
+          ["work", "工作 / 学习掌控感"]
+        ].map(([k, lab]) => `
+          <div>
+            <div class="row-between xs"><span>${lab}（1–5）</span><strong class="mono" data-bv="${k}">${draft[k]}</strong></div>
+            <input type="range" min="1" max="5" step="1" value="${draft[k]}" data-bs="${k}" aria-label="${lab}" />
+          </div>
+        `).join("")}
+        <div style="padding-top:6px;border-top:1px solid var(--border);">
+          <div class="row-between xs"><span>本周恋爱 / 暧昧情绪精力占比（%）</span><strong class="mono" id="bal-share-val">${draft.romanceShare}%</strong></div>
+          <input type="range" min="0" max="100" step="5" value="${draft.romanceShare}" id="bal-share" aria-label="本周恋爱精力占比" />
+        </div>
+        <div class="field">
+          <label for="bal-note">一句备注（可选，例如本周做了什么回血的事）</label>
+          <input id="bal-note" type="text" placeholder="如：周三跑了步、和老友吃了顿饭…" />
+        </div>
+      </div>
+      <div class="modal-foot">
+        <button class="btn" type="button" data-close-modal>取消</button>
+        <button class="btn btn-primary" type="submit">保存本周校准</button>
+      </div>
+    </form>
+    `,
+    "sm",
+    (root) => {
+      const updatePreview = () => {
+        const pv = root.querySelector("#bal-preview");
+        if (pv) pv.innerHTML = renderPreview();
+      };
+      root.querySelectorAll("[data-bs]").forEach((sl) => {
+        sl.addEventListener("input", () => {
+          const k = sl.dataset.bs;
+          draft[k] = Number(sl.value);
+          const vEl = root.querySelector(`[data-bv="${k}"]`);
+          if (vEl) vEl.textContent = sl.value;
+          updatePreview();
+        });
+      });
+      const shareSl = root.querySelector("#bal-share");
+      shareSl.addEventListener("input", () => {
+        draft.romanceShare = Number(shareSl.value);
+        root.querySelector("#bal-share-val").textContent = `${draft.romanceShare}%`;
+        updatePreview();
+      });
+      root.querySelector("#bal-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        appState.balanceLogs = Array.isArray(appState.balanceLogs) ? appState.balanceLogs : [];
+        appState.balanceLogs.unshift({
+          id: uid("bl"),
+          date: todayStr(),
+          pillars: { sleep: draft.sleep, friends: draft.friends, hobby: draft.hobby, work: draft.work },
+          romanceShare: draft.romanceShare,
+          note: root.querySelector("#bal-note").value.trim()
+        });
+        appState.balanceLogs.sort((a, b) => b.date.localeCompare(a.date));
+        Store.save();
+        closeModal();
+        showToast("已保存本周主体性平衡校准", "good");
+        renderCurrentRoute();
+      });
+    }
+  );
+}
+
 function renderOverview(root) {
   const cap = computeCapabilityScores();
   const allQuests = getAllQuests();
@@ -3911,6 +4638,11 @@ function renderOverview(root) {
 
   const pinnedPrinciples = appState.principles.filter((p) => p.pinned).slice(0, 4);
   const modeLabel = appState.mode === "partner" ? "长期伴侣期 · 1→N" : "脱单探索期 · 0→1";
+  const activeContracts = (appState.contacts || [])
+    .map((c, idx) => ({ c, idx }))
+    .filter(({ c }) => c.coolContract && c.coolContract.active);
+  const latestBal = (appState.balanceLogs || [])[0] || null;
+  const balEval = latestBal ? evaluateLifeBalance(latestBal) : null;
 
   root.innerHTML = `
     <div class="page-head">
@@ -3925,6 +4657,20 @@ function renderOverview(root) {
     </div>
 
     <div class="stack">
+      ${activeContracts.length ? activeContracts.map(({ c, idx }) => {
+        const rem = daysDiffStr(todayStr(), c.coolContract.endDate);
+        const isDue = rem <= 0;
+        return `
+          <div class="note-strip warm row-between" role="status">
+            <div class="small" style="min-width:0;flex:1;">
+              <strong>冷静观察契约${isDue ? "已到期" : `进行中（剩余 ${rem} 天）`}：</strong>
+              ${maskNameHtml(c.name, `对象 #${idx + 1}`)} — <span class="sensitive-text">${escapeHtml(c.coolContract.condition)}</span>
+            </div>
+            <button class="btn btn-sm btn-warm" data-open-contract="${escapeHtml(c.id)}" type="button">${isDue ? "立即验收" : "查看契约"}</button>
+          </div>
+        `;
+      }).join("") : ""}
+
       <div class="loop-strip" aria-label="第一性原理闭环进度">
         <button class="loop-step" data-jump="theory" data-sub="axioms" type="button">
           <div class="loop-num">01 认知校准</div>
@@ -3988,8 +4734,9 @@ function renderOverview(root) {
               `;
             }).join("")}
           </div>
-          <div class="row" style="padding-top:4px;">
-            <button class="btn btn-sm" data-jump="practice" data-sub="quests" type="button">查看全部微行动</button>
+          <div class="row" style="padding-top:4px;gap:8px;">
+            <button class="btn btn-sm btn-primary" id="ov-lint" type="button">发前 15 秒安检</button>
+            <button class="btn btn-sm" data-jump="practice" data-sub="quests" type="button">全部微行动</button>
             <button class="btn btn-sm btn-ghost" data-jump="relationships" type="button">打开关系空间</button>
           </div>
         </section>
@@ -4007,6 +4754,33 @@ function renderOverview(root) {
           </div>
         </section>
       </div>
+
+      <section class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <h2 class="section-title" style="margin:0;">主体性平衡仪（防恋爱脑）</h2>
+            <p class="xs muted" style="margin:2px 0 0;">生活支柱空心化才是过度上头的温床。每周 30 秒校准睡眠、社交、兴趣与恋爱精力占比。</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            ${balEval ? `<span class="tag ${balEval.level === "good" ? "tag-good" : balEval.level === "danger" ? "tag-danger" : "tag-caution"}">${escapeHtml(balEval.label)}</span>` : ""}
+            <button class="btn btn-sm btn-primary" id="ov-bal-check" type="button">30 秒本周校准</button>
+            <button class="btn btn-sm btn-ghost" id="ov-bal-trend" type="button">查看历史趋势</button>
+          </div>
+        </div>
+        ${balEval ? `
+          <div class="grid grid-2" style="gap:12px 20px;">
+            <div>
+              <div class="row-between xs" style="margin-bottom:4px;"><span>4 项生活支柱均分（${escapeHtml(latestBal.date)}）</span><strong class="mono">${balEval.pillarAvg} / 5</strong></div>
+              <div class="progress-track"><div class="progress-fill ${balEval.pillarAvg >= 3.2 ? "" : "caution"}" style="width:${(balEval.pillarAvg / 5) * 100}%"></div></div>
+            </div>
+            <div>
+              <div class="row-between xs" style="margin-bottom:4px;"><span>恋爱 / 暧昧情绪精力占比</span><strong class="mono">${latestBal.romanceShare}%</strong></div>
+              <div class="progress-track"><div class="progress-fill ${latestBal.romanceShare > 60 ? "danger" : latestBal.romanceShare > 50 ? "caution" : "warm"}" style="width:${latestBal.romanceShare}%"></div></div>
+            </div>
+          </div>
+          <div class="xs secondary">${escapeHtml(balEval.advice)}</div>
+        ` : `<div class="xs muted">尚未记录本周平衡校准，点击「30 秒本周校准」建立你的生活锚点基线。</div>`}
+      </section>
 
       <div class="grid grid-2">
         <section class="card stack-sm">
@@ -4056,6 +4830,12 @@ function renderOverview(root) {
     });
   });
 
+  root.querySelectorAll("[data-open-contract]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      navigate("relationships", { mode: "explore", contactId: btn.dataset.openContract });
+    });
+  });
+
   root.querySelectorAll("[data-jump]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const dest = btn.dataset.jump;
@@ -4068,6 +4848,9 @@ function renderOverview(root) {
   });
 
   root.querySelector("#ov-sos").addEventListener("click", openSOSModal);
+  root.querySelector("#ov-lint").addEventListener("click", () => navigate("practice", { practiceTab: "prep", prepTab: "lint" }));
+  root.querySelector("#ov-bal-check").addEventListener("click", openBalanceCheckModal);
+  root.querySelector("#ov-bal-trend").addEventListener("click", () => navigate("theory", { theoryTab: "self" }));
   root.querySelector("#ov-quick-review").addEventListener("click", () => navigate("review", { reviewTab: "new", reviewMode: "quick" }));
   root.querySelector("#ov-drill").addEventListener("click", () => navigate("practice", { practiceTab: "drills" }));
   root.querySelector("#ov-ai").addEventListener("click", () => openAIModal("diagnose"));
@@ -4248,6 +5031,9 @@ function renderRoadmapTab(container) {
 function renderSelfTab(container) {
   const sp = appState.selfProfile;
   const ar = sp.attachmentResult;
+  const balLogs = (appState.balanceLogs || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+  const latestBal = balLogs[0] || null;
+  const balEval = latestBal ? evaluateLifeBalance(latestBal) : null;
 
   container.innerHTML = `
     <div class="stack">
@@ -4277,6 +5063,43 @@ function renderSelfTab(container) {
             <textarea id="sp-red" placeholder="例如：冷暴力失联、不尊重人、长期模糊消耗…">${escapeHtml(sp.redLines)}</textarea>
           </div>
         </div>
+      </section>
+
+      <section class="card stack-sm" id="self-balance-section">
+        <div class="row-between">
+          <div>
+            <h2 class="section-title" style="margin:0;">主体性平衡仪趋势与历史记录</h2>
+            <p class="xs muted" style="margin:2px 0 0;">持续追踪「4 项生活支柱均分」与「恋爱精力占比」，在重心坍缩前及时回血。</p>
+          </div>
+          <div class="row" style="gap:8px;">
+            ${balEval ? `<span class="tag ${balEval.level === "good" ? "tag-good" : balEval.level === "danger" ? "tag-danger" : "tag-caution"}">${escapeHtml(balEval.label)}</span>` : ""}
+            <button class="btn btn-sm btn-primary" id="btn-self-bal-check" type="button">记录本周校准</button>
+          </div>
+        </div>
+        ${renderBalanceTrendSVG(appState.balanceLogs)}
+        ${balLogs.length ? `
+          <div class="stack-sm">
+            ${balLogs.slice(0, 12).map((b) => {
+              const ev = evaluateLifeBalance(b);
+              const tagCls = ev.level === "good" ? "tag-good" : ev.level === "danger" ? "tag-danger" : "tag-caution";
+              const p = b.pillars || { sleep: 3, friends: 3, hobby: 3, work: 3 };
+              return `
+                <div class="card-flat row-between" style="gap:10px;align-items:flex-start;">
+                  <div class="stack-sm" style="gap:4px;flex:1;min-width:200px;">
+                    <div class="row" style="gap:8px;flex-wrap:wrap;">
+                      <strong class="small mono">${escapeHtml(b.date)}</strong>
+                      <span class="tag ${tagCls}">${escapeHtml(ev.label)}</span>
+                      <span class="xs secondary">支柱均分 <strong class="mono">${ev.pillarAvg}/5</strong> · 恋爱占比 <strong class="mono">${Number(b.romanceShare)}%</strong></span>
+                    </div>
+                    <div class="xs muted">作息 ${p.sleep} · 社交 ${p.friends} · 兴趣 ${p.hobby} · 事业/学业 ${p.work}</div>
+                    ${b.note ? `<div class="xs secondary sensitive-text">${escapeHtml(b.note)}</div>` : ""}
+                  </div>
+                  <button class="btn btn-ghost btn-sm" type="button" data-del-bal="${escapeHtml(b.id)}" aria-label="删除 ${escapeHtml(b.date)} 平衡记录">删除</button>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : `<div class="xs muted">尚无平衡校准记录，点击「记录本周校准」开启第一条生活锚点快照。</div>`}
       </section>
 
       <section class="card stack-sm">
@@ -4337,6 +5160,18 @@ function renderSelfTab(container) {
     sp.redLines = container.querySelector("#sp-red").value.trim();
     Store.save();
     showToast("个人画像与底线卡已保存", "good");
+  });
+
+  container.querySelector("#btn-self-bal-check")?.addEventListener("click", () => openBalanceCheckModal());
+
+  container.querySelectorAll("[data-del-bal]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.delBal;
+      appState.balanceLogs = (appState.balanceLogs || []).filter((x) => x.id !== id);
+      Store.save();
+      showToast("已删除该条平衡校准记录");
+      renderSelfTab(container);
+    });
   });
 
   container.querySelector("#self-test-form").addEventListener("submit", (e) => {
@@ -5842,6 +6677,130 @@ function renderContactDetailHtml(c, idx) {
       </div>
     </section>
 
+    ${(() => {
+      const tLogs = Array.isArray(c.trendLogs) ? c.trendLogs.slice().sort((a, b) => a.date.localeCompare(b.date)) : [];
+      const tDiag = analyzeContactTrend(tLogs);
+      const tTagCls = tDiag.tone === "good" ? "tag-good" : tDiag.tone === "danger" ? "tag-danger" : "tag-caution";
+      return `
+        <section class="card stack-sm">
+          <div class="row-between">
+            <div>
+              <h3 class="section-title" style="margin:0;">关系温度与能量趋势（对抗近因偏差）</h3>
+              <p class="xs muted" style="margin:2px 0 0;">用连续 2–3 周的「主动度 × 互动后能量感」拆穿偶尔甜话制造的滤镜。</p>
+            </div>
+            <span class="tag ${tTagCls}">${escapeHtml(tDiag.label)}</span>
+          </div>
+          ${renderTrendChartSVG(tLogs)}
+          <div class="note-strip ${tDiag.tone === "danger" ? "warm" : ""} small">${escapeHtml(tDiag.desc)}</div>
+
+          <form id="form-add-trend" class="card-flat stack-sm">
+            <div class="xs muted" style="font-weight:600;">新增 1 次互动温度记录</div>
+            <div class="grid grid-3">
+              <div class="field">
+                <label for="tr-date">日期</label>
+                <input id="tr-date" type="date" value="${todayStr()}" required />
+              </div>
+              <div class="field">
+                <label for="tr-rec">双向主动度 (1–5)</label>
+                <select id="tr-rec">
+                  <option value="1">1 · 几乎全靠我推</option>
+                  <option value="2">2 · 对方较被动</option>
+                  <option value="3" selected>3 · 基本礼貌对等</option>
+                  <option value="4">4 · 双方均主动</option>
+                  <option value="5">5 · 积极双向奔赴</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="tr-eng">互动后能量：<strong class="mono" id="tr-eng-val">+1</strong>（-5~+5）</label>
+                <input id="tr-eng" type="range" min="-5" max="5" step="1" value="1" />
+              </div>
+            </div>
+            <div class="row" style="flex-wrap:nowrap;">
+              <input id="tr-note" type="text" aria-label="本次互动事实简记" placeholder="一句话事实记录（如：聊了20分钟很轻松 / 改期未给替代时间）…" />
+              <button class="btn btn-primary btn-sm" type="submit">记录</button>
+            </div>
+          </form>
+
+          ${tLogs.length ? `
+            <div class="stack-sm" style="gap:6px;">
+              ${tLogs.slice().reverse().slice(0, 6).map((tr) => `
+                <div class="card-flat row-between" style="padding:8px 12px;">
+                  <div class="small" style="min-width:0;">
+                    <span class="mono xs muted">${escapeHtml(tr.date)}</span>
+                    <span class="tag tag-accent" style="margin-left:6px;">主动 ${tr.reciprocity}/5</span>
+                    <span class="tag ${tr.energy >= 2 ? "tag-good" : tr.energy <= -1 ? "tag-danger" : ""}" style="margin-left:4px;">能量 ${tr.energy > 0 ? `+${tr.energy}` : tr.energy}</span>
+                    ${tr.note ? `<span class="xs secondary sensitive-text" style="margin-left:6px;">${escapeHtml(tr.note)}</span>` : ""}
+                  </div>
+                  <button class="xs muted" data-del-trend="${escapeHtml(tr.id)}" type="button" title="移除此条记录">×</button>
+                </div>
+              `).join("")}
+            </div>
+          ` : ""}
+        </section>
+      `;
+    })()}
+
+    ${(() => {
+      const cc = c.coolContract && c.coolContract.active ? c.coolContract : null;
+      if (cc) {
+        const today = todayStr();
+        const passed = Math.max(0, daysDiffStr(cc.startDate, today));
+        const rem = daysDiffStr(today, cc.endDate);
+        const pct = Math.max(5, Math.min(100, Math.round((passed / Math.max(1, cc.days)) * 100)));
+        const isDue = rem <= 0;
+        return `
+          <section class="card stack-sm">
+            <div class="row-between">
+              <div>
+                <h3 class="section-title" style="margin:0;">冷静观察契约（反沉没成本）</h3>
+                <div class="xs muted mono">${escapeHtml(cc.startDate)} 起 → ${escapeHtml(cc.endDate)} 到期（共 ${cc.days} 天）</div>
+              </div>
+              <span class="tag ${isDue ? "tag-danger" : "tag-caution"} mono">${isDue ? "已到期 · 请验收" : `剩余 ${rem} 天`}</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill ${isDue ? "danger" : "caution"}" style="width:${pct}%"></div></div>
+            <div class="card-flat stack-sm">
+              <div class="small sensitive-text"><strong>客观继续条件：</strong>${escapeHtml(cc.condition || "未填")}</div>
+              <div class="small secondary sensitive-text"><strong>未达成则执行：</strong>${escapeHtml(cc.fallbackAction || "体面退回普通朋友，停止情绪投入")}</div>
+            </div>
+            <div class="row" style="gap:8px;">
+              <button class="btn btn-sm btn-primary" id="btn-cc-pass" type="button">条件达成 → 解除冷静期</button>
+              <button class="btn btn-sm btn-danger" id="btn-cc-exit" type="button">未达成 → 体面止损并写复盘</button>
+              <button class="btn btn-sm btn-ghost" id="btn-cc-cancel" type="button">取消契约</button>
+            </div>
+          </section>
+        `;
+      }
+      return `
+        <section class="card stack-sm">
+          <div>
+            <h3 class="section-title" style="margin:0;">冷静观察契约（反沉没成本）</h3>
+            <p class="xs muted" style="margin:2px 0 0;">当对方进入黄灯/模糊消耗期时，立一个带到期日的客观约定，到期在总览提醒你验收，专治拖泥带水。</p>
+          </div>
+          <form id="form-cool-contract" class="stack-sm">
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="cc-days">观察周期</label>
+                <select id="cc-days">
+                  <option value="7">7 天（短周期校验）</option>
+                  <option value="14" selected>14 天（推荐默认）</option>
+                  <option value="21">21 天（慢热长观察）</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cc-cond">客观继续条件（可观察行为）</label>
+                <input id="cc-cond" type="text" required placeholder="如：未来 14 天对方主动落实 1 次具体见面" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cc-fallback">到期未达成时的底线动作</label>
+              <input id="cc-fallback" type="text" value="到期未落实则体面退回普通朋友，停止情绪投入" />
+            </div>
+            <button class="btn btn-sm btn-warm" type="submit" style="align-self:flex-start;">立下冷静观察契约</button>
+          </form>
+        </section>
+      `;
+    })()}
+
     <section class="card stack-sm">
       <h3 class="section-title" style="margin:0;">关联复盘记录 (${linkedReviews.length})</h3>
       ${linkedReviews.length ? linkedReviews.map((rv) => `
@@ -5961,6 +6920,112 @@ function bindContactDetailEvents(container, c) {
       uiState.reviewFilterContact = c.id;
       navigate("review", { reviewTab: "history" });
     });
+  });
+
+  // Trend log handlers
+  const engSlider = container.querySelector("#tr-eng");
+  const engVal = container.querySelector("#tr-eng-val");
+  engSlider?.addEventListener("input", () => {
+    const v = Number(engSlider.value);
+    if (engVal) engVal.textContent = v > 0 ? `+${v}` : String(v);
+  });
+
+  container.querySelector("#form-add-trend")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const date = container.querySelector("#tr-date").value || todayStr();
+    const reciprocity = Number(container.querySelector("#tr-rec").value) || 3;
+    const energy = Number(container.querySelector("#tr-eng").value) || 0;
+    const note = container.querySelector("#tr-note").value.trim();
+    c.trendLogs = Array.isArray(c.trendLogs) ? c.trendLogs : [];
+    c.trendLogs.push({ id: uid("tr"), date, reciprocity, energy, note });
+    c.trendLogs.sort((a, b) => a.date.localeCompare(b.date));
+    c.updatedAt = todayStr();
+    Store.save();
+    showToast("已记录本次互动温度", "good");
+    renderExploreSpace(container);
+  });
+
+  container.querySelectorAll("[data-del-trend]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      c.trendLogs = (c.trendLogs || []).filter((x) => x.id !== btn.dataset.delTrend);
+      c.updatedAt = todayStr();
+      Store.save();
+      renderExploreSpace(container);
+    });
+  });
+
+  // Cooling observation contract handlers
+  container.querySelector("#form-cool-contract")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const days = Number(container.querySelector("#cc-days").value) || 14;
+    const condition = container.querySelector("#cc-cond").value.trim();
+    const fallbackAction = container.querySelector("#cc-fallback").value.trim();
+    if (!condition) return;
+    const startDate = todayStr();
+    c.coolContract = {
+      active: true,
+      startDate,
+      days,
+      endDate: addDaysStr(startDate, days),
+      condition,
+      fallbackAction: fallbackAction || "到期未落实则体面退回普通朋友，停止情绪投入"
+    };
+    c.status = "需冷静";
+    c.updatedAt = todayStr();
+    Store.save();
+    showToast(`已立下 ${days} 天冷静观察契约`, "warm");
+    renderExploreSpace(container);
+  });
+
+  container.querySelector("#btn-cc-pass")?.addEventListener("click", () => {
+    if (c.coolContract) c.coolContract.active = false;
+    c.status = "稳定升温";
+    c.updatedAt = todayStr();
+    Store.save();
+    showToast("已解除冷静观察期，继续保持平等节奏", "good");
+    renderExploreSpace(container);
+  });
+
+  container.querySelector("#btn-cc-exit")?.addEventListener("click", async () => {
+    const ok = await showConfirmModal({
+      title: "体面止损并写复盘",
+      message: `确认将「${c.name}」标记为「已体面止损」，并跳到深度复盘页记录本次收尾吗？`,
+      confirmText: "止损并去复盘",
+      danger: true
+    });
+    if (!ok) return;
+    const prevCond = c.coolContract?.condition || "";
+    if (c.coolContract) c.coolContract.active = false;
+    c.status = "已体面止损";
+    c.updatedAt = todayStr();
+    uiState.reviewEditId = null;
+    appState.ui.activeReviewDraft = {
+      contactId: c.id,
+      mode: "deep",
+      type: "止损反思",
+      title: `体面止损收尾：${c.name.replace(/（示例）|\(示例\)/g, "").trim()}`,
+      mood: 5,
+      facts: prevCond ? `冷静观察契约到期，约定条件「${prevCond}」未达成。` : "长期观察未见双向实质推进。",
+      axioms: ["behavioral-signals", "mutual-filter"],
+      biases: ["沉没成本（投入多不敢停）"],
+      steadyWin: "按事先约定的客观条件执行了体面止损，没有继续自我消耗。",
+      nextExperiment: "把精力留回自己的生活支柱与真正双向主动的人。"
+    };
+    Store.save();
+    navigate("review", { reviewTab: "new", reviewMode: "deep" });
+  });
+
+  container.querySelector("#btn-cc-cancel")?.addEventListener("click", async () => {
+    const ok = await showConfirmModal({
+      title: "取消观察契约",
+      message: "确定提前移除这条冷静观察契约吗？",
+      confirmText: "取消契约"
+    });
+    if (!ok) return;
+    c.coolContract = null;
+    c.updatedAt = todayStr();
+    Store.save();
+    renderExploreSpace(container);
   });
 }
 
@@ -6398,10 +7463,45 @@ function composeNvcText() {
   return parts.join("，").replace("，你愿意", "。你愿意");
 }
 
+function renderLintResultHtml(res) {
+  if (res.level === "idle") {
+    return `<div class="card-flat small muted">${escapeHtml(res.summary)}</div>`;
+  }
+  const tagCls = res.level === "green" ? "tag-good" : res.level === "red" ? "tag-danger" : "tag-caution";
+  const stripCls = res.level === "red" ? "warm" : "";
+  return `
+    <div class="stack-sm">
+      <div class="note-strip ${stripCls}">
+        <div class="row" style="gap:8px;margin-bottom:4px;">
+          <span class="tag ${tagCls}">${escapeHtml(res.label)}</span>
+        </div>
+        <div class="small">${escapeHtml(res.summary)}</div>
+      </div>
+      <div class="stack-sm" style="gap:8px;">
+        ${res.checks.map((ck) => {
+          const cCls = ck.status === "pass" ? "tag-good" : ck.status === "fail" ? "tag-danger" : "tag-caution";
+          const cLab = ck.status === "pass" ? "通过" : ck.status === "fail" ? "雷区" : "留意";
+          return `
+            <div class="card-flat">
+              <div class="row-between" style="margin-bottom:2px;">
+                <strong class="small">${escapeHtml(ck.name)}</strong>
+                <span class="tag ${cCls}">${cLab}</span>
+              </div>
+              <div class="xs secondary">${escapeHtml(ck.detail)}</div>
+              ${ck.tip ? `<div class="xs" style="color:var(--accent);margin-top:3px;">建议：${escapeHtml(ck.tip)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
+      </div>
+    </div>
+  `;
+}
+
 function renderPrepTab(container) {
   container.innerHTML = `
     <div class="stack">
       <div class="segmented" style="align-self:flex-start;flex-wrap:wrap;">
+        <button class="seg-btn ${uiState.prepTab === "lint" ? "active" : ""}" data-prep="lint" type="button">发前 15 秒安检</button>
         <button class="seg-btn ${uiState.prepTab === "channel" ? "active" : ""}" data-prep="channel" type="button">渠道与展示自检</button>
         <button class="seg-btn ${uiState.prepTab === "date" ? "active" : ""}" data-prep="date" type="button">低压力约会策划</button>
         <button class="seg-btn ${uiState.prepTab === "topic" ? "active" : ""}" data-prep="topic" type="button">分层话题引擎</button>
@@ -6419,7 +7519,75 @@ function renderPrepTab(container) {
   });
 
   const inner = container.querySelector("#prep-inner");
-  if (uiState.prepTab === "channel") {
+  if (uiState.prepTab === "lint") {
+    const ls = uiState.lintState;
+    const initRes = lintOutboundMessage(ls.draft, ls.replyTo, ls.stage);
+    inner.innerHTML = `
+      <section class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <h2 class="section-title" style="margin:0;">消息发出前 15 秒安检仪</h2>
+            <p class="xs muted" style="margin:2px 0 0;">100% 纯本地离线扫描（零外传）。点发送前贴进来扫一眼，拦截讨好、查户口、逼问与小作文失衡。</p>
+          </div>
+          <select id="lint-stage" aria-label="选择当前关系阶段" style="width:auto;">
+            ${["S1", "S2", "S3", "S4", "S5"].map((st) => `<option value="${st}" ${ls.stage === st ? "selected" : ""}>${st} · ${getStageById(st).name}</option>`).join("")}
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="lint-reply">对方上一条消息（可选，用于对比字数对称性）</label>
+          <textarea id="lint-reply" style="min-height:60px;" placeholder="例如：最近有点忙，回头再说哈">${escapeHtml(ls.replyTo)}</textarea>
+        </div>
+
+        <div class="field">
+          <label for="lint-draft">我准备发出的消息草稿（实时检测）</label>
+          <textarea id="lint-draft" style="min-height:96px;" placeholder="把犹豫要不要发出去的那句话贴在这里…">${escapeHtml(ls.draft)}</textarea>
+        </div>
+
+        <div class="row" style="gap:8px;">
+          <button class="btn btn-primary btn-sm" id="btn-lint-copy" type="button">复制草稿</button>
+          <button class="btn btn-sm" id="btn-lint-nvc" type="button">导入 NVC 翻译器</button>
+          <button class="btn btn-sm" id="btn-lint-ai" type="button">送去 AI 润色 / 复制 Prompt</button>
+          <button class="btn btn-sm btn-ghost" id="btn-lint-sos" type="button" style="color:var(--warm);">情绪上头？去 60 秒急救</button>
+          <button class="btn btn-sm btn-ghost" id="btn-lint-clear" type="button">清空</button>
+        </div>
+
+        <div id="lint-result">${renderLintResultHtml(initRes)}</div>
+      </section>
+    `;
+
+    const refreshLint = () => {
+      const box = inner.querySelector("#lint-result");
+      if (box) box.innerHTML = renderLintResultHtml(lintOutboundMessage(ls.draft, ls.replyTo, ls.stage));
+    };
+    inner.querySelector("#lint-stage").addEventListener("change", (e) => { ls.stage = e.target.value; refreshLint(); });
+    inner.querySelector("#lint-reply").addEventListener("input", (e) => { ls.replyTo = e.target.value; refreshLint(); });
+    inner.querySelector("#lint-draft").addEventListener("input", (e) => { ls.draft = e.target.value; refreshLint(); });
+
+    inner.querySelector("#btn-lint-copy").addEventListener("click", () => {
+      if (!ls.draft.trim()) { showToast("请先输入草稿内容", "warm"); return; }
+      copyToClipboard(ls.draft, "已复制消息草稿");
+    });
+    inner.querySelector("#btn-lint-nvc").addEventListener("click", () => {
+      uiState.nvc.obs = ls.replyTo.trim() || uiState.nvc.obs;
+      uiState.nvc.feeling = "";
+      uiState.prepTab = "nvc";
+      renderPrepTab(container);
+      showToast("已切换到 NVC 翻译器，请填入观察/感受/需要/请求");
+    });
+    inner.querySelector("#btn-lint-ai").addEventListener("click", () => {
+      if (!ls.draft.trim()) { showToast("请先输入草稿内容", "warm"); return; }
+      uiState.aiPolishDraft = ls.draft;
+      uiState.aiPolishGoal = `${ls.stage} 阶段自然平等、不讨好不压迫的回复`;
+      openAIModal("polish");
+    });
+    inner.querySelector("#btn-lint-sos").addEventListener("click", openSOSModal);
+    inner.querySelector("#btn-lint-clear").addEventListener("click", () => {
+      ls.replyTo = "";
+      ls.draft = "";
+      renderPrepTab(container);
+    });
+  } else if (uiState.prepTab === "channel") {
     const done = CHANNEL_CHECKLIST.filter((c) => appState.channelChecks[c.id]).length;
     inner.innerHTML = `
       <section class="card stack-sm">
@@ -6949,13 +8117,13 @@ function renderReviewForm(container) {
             <span class="small" style="font-weight:600;">同时提炼 1 条写入「我的个人原则与红绿灯库」</span>
           </label>
           <div id="rv-principle-fields" class="row" style="display:none;gap:8px;">
-            <select id="rv-pr-cat" style="width:130px;flex-shrink:0;">
+            <select id="rv-pr-cat" style="width:130px;flex-shrink:0;" aria-label="提炼原则分类">
               <option value="核心原则">核心原则</option>
               <option value="绿灯信号">绿灯信号</option>
               <option value="红灯警戒">红灯警戒</option>
               <option value="有效表达灵感">有效表达灵感</option>
             </select>
-            <input id="rv-pr-text" type="text" placeholder="用一句你自己的话写下这条经验…" style="flex:1;min-width:180px;" />
+            <input id="rv-pr-text" type="text" placeholder="用一句你自己的话写下这条经验…" style="flex:1;min-width:180px;" aria-label="提炼原则内容" />
           </div>
         </div>
 
@@ -7390,6 +8558,7 @@ function openSOSModal() {
     </div>
     <div class="modal-foot">
       <button class="btn" type="button" data-close-modal>我稳住啦，先关掉</button>
+      <button class="btn" id="btn-sos-to-lint" type="button">去发前 15 秒安检</button>
       <button class="btn btn-primary" id="btn-sos-to-review" type="button">转存为深度复盘草稿</button>
     </div>
     `,
@@ -7436,6 +8605,13 @@ function openSOSModal() {
         phaseEl.textContent = "准备开始";
         countEl.textContent = "4";
         toggleBtn.textContent = "开始 4-4-6 呼吸";
+      });
+
+      root.querySelector("#btn-sos-to-lint").addEventListener("click", () => {
+        const facts = root.querySelector("#sos-fact").value.trim();
+        if (facts && !uiState.lintState.replyTo) uiState.lintState.replyTo = facts;
+        closeModal();
+        navigate("practice", { practiceTab: "prep", prepTab: "lint" });
       });
 
       root.querySelector("#btn-sos-to-review").addEventListener("click", () => {
@@ -7886,10 +9062,14 @@ function openVaultModal() {
         <div class="grid grid-2">
           <button class="btn" id="v-exp-enc" type="button">导出加密备份 (.lovevault.json)</button>
           <button class="btn" id="v-exp-json" type="button">导出明文 JSON 备份</button>
-          <button class="btn" id="v-imp-btn" type="button">导入备份（自动识别加密/明文）</button>
-          <button class="btn" id="v-exp-md" type="button">导出复盘与原则为 Markdown</button>
+          <button class="btn btn-primary" id="v-imp-merge-btn" type="button">智能合并导入（推荐：手机↔电脑同步）</button>
+          <button class="btn" id="v-imp-btn" type="button">全量覆盖导入（恢复整包）</button>
         </div>
-        <input id="v-file-input" type="file" accept=".json,.lovevault.json,application/json" style="display:none;" />
+        <div class="row" style="gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="v-exp-md" type="button">导出复盘与原则为 Markdown</button>
+          <span class="xs muted">智能合并自动按 ID 合并新增记录，保留本机偏好与 API Key。</span>
+        </div>
+        <input id="v-file-input" type="file" accept=".json,.lovevault.json,application/json" style="display:none;" aria-label="选择备份文件导入" />
         <div class="xs muted">加密方案：${CryptoVault.hasSubtle() ? "PBKDF2-SHA256 + AES-256-GCM" : "本地 SHA-256 迭代流加密（file:// 兼容模式）"}</div>
       </div>
 
@@ -7975,7 +9155,15 @@ function openVaultModal() {
       });
 
       const fileInp = root.querySelector("#v-file-input");
-      root.querySelector("#v-imp-btn").addEventListener("click", () => fileInp.click());
+      let importMode = "overwrite";
+      root.querySelector("#v-imp-merge-btn").addEventListener("click", () => {
+        importMode = "merge";
+        fileInp.click();
+      });
+      root.querySelector("#v-imp-btn").addEventListener("click", () => {
+        importMode = "overwrite";
+        fileInp.click();
+      });
       fileInp.addEventListener("change", async () => {
         const file = fileInp.files?.[0];
         if (!file) return;
@@ -7989,19 +9177,33 @@ function openVaultModal() {
               message: "检测到加密备份，请输入导出时设置的口令：",
               placeholder: "输入解密口令",
               minLength: 1,
-              confirmText: "解密并导入"
+              confirmText: importMode === "merge" ? "解密并智能合并" : "解密并覆盖恢复"
             });
             if (!pw) return;
             payload = await CryptoVault.decryptPayload(parsed, pw);
           }
-          appState = Store.normalize(payload);
-          Store.save(appState);
-          updateChromeState();
-          renderCurrentRoute();
-          closeModal();
-          showToast("备份已成功恢复", "good");
+          if (!payload || typeof payload !== "object" || Array.isArray(payload)) {
+            throw new Error("备份文件格式无效");
+          }
+          if (importMode === "merge") {
+            const stats = Store.mergeFromBackup(payload);
+            updateChromeState();
+            renderCurrentRoute();
+            closeModal();
+            const updText = stats.updatedCount > 0 ? `，更新 ${stats.updatedCount} 项` : "";
+            showToast(`合并完成：新增对象 ${stats.contactsAdded}、复盘 ${stats.reviewsAdded}、收集 ${stats.theoryNotesAdded}、原则 ${stats.principlesAdded}、平衡记录 ${stats.balanceAdded}${updText}`, "good");
+          } else {
+            appState = Store.normalize(payload);
+            Store.save(appState);
+            updateChromeState();
+            renderCurrentRoute();
+            closeModal();
+            showToast("备份已成功恢复", "good");
+          }
         } catch (err) {
           showToast(`导入失败：${err.message || "文件格式无效或口令错误"}`, "danger");
+        } finally {
+          fileInp.value = "";
         }
       });
 
