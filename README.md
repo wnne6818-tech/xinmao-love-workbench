@@ -17,7 +17,7 @@
 5. **复盘与个人原则库**：2 分钟快复盘 / 深度科学实验复盘双模式（事实 → 脑补 → 公理归因 → 下次微实验）、个人原则与红绿灯库、统计洞察与全量 Markdown 导出（含最新主体性平衡仪快照）。
 6. **全局常驻工具**：
    - **60 秒情绪急救箱（SOS）**：4-4-6 呼吸引导 + 事实/脑补分离器 + 发送前刹车清单 + 一键直达「发前 15 秒安检」或转存深度复盘草稿。
-   - **可选 BYOK AI 教练**：支持 OpenAI 兼容接口（DeepSeek / OpenAI / Kimi / 硅基流动 / 本地 Ollama）与 Google Gemini 原生协议；无 Key 时所有场景均支持**离线一键复制脱敏 Prompt**。
+   - **可选 BYOK AI 教练**：内置 18 组一键预设——国内主流（**通义千问 / 阿里云百炼**、DeepSeek、智谱 GLM、豆包 / 火山方舟、Moonshot Kimi、腾讯混元、MiniMax、百度千帆、阶跃星辰、硅基流动）、国际与聚合（OpenAI、Anthropic Claude 原生协议、Google Gemini、OpenRouter、xAI Grok、Groq）与本地离线（Ollama、LM Studio），支持常用模型一键切换、在线拉取可用模型列表与推理模型 `<think>` 片段自动过滤；无 Key 时所有场景均支持**离线一键复制脱敏 Prompt**。
 
 ## 隐私与安全架构
 

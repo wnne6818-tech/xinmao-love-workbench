@@ -2056,13 +2056,196 @@ const COGNITIVE_BIASES = [
   "情绪推理（难受=一定糟了）"
 ];
 
+const AI_PRESET_GROUPS = [
+  { id: "cn", label: "国内主流" },
+  { id: "global", label: "国际与聚合" },
+  { id: "local", label: "本地离线" }
+];
+
 const AI_PRESETS = [
-  { id: "deepseek", label: "DeepSeek", protocol: "openai", baseUrl: "https://api.deepseek.com/v1", model: "deepseek-chat" },
-  { id: "openai", label: "OpenAI", protocol: "openai", baseUrl: "https://api.openai.com/v1", model: "gpt-4o-mini" },
-  { id: "gemini", label: "Google Gemini", protocol: "gemini", baseUrl: "https://generativelanguage.googleapis.com/v1beta", model: "gemini-2.0-flash" },
-  { id: "moonshot", label: "Moonshot Kimi", protocol: "openai", baseUrl: "https://api.moonshot.cn/v1", model: "moonshot-v1-8k" },
-  { id: "silicon", label: "硅基流动", protocol: "openai", baseUrl: "https://api.siliconflow.cn/v1", model: "deepseek-ai/DeepSeek-V3" },
-  { id: "ollama", label: "本地 Ollama", protocol: "openai", baseUrl: "http://localhost:11434/v1", model: "qwen2.5:7b" }
+  // 国内主流
+  {
+    id: "qwen",
+    group: "cn",
+    label: "通义千问 (阿里云百炼)",
+    protocol: "openai",
+    baseUrl: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    model: "qwen-plus",
+    models: ["qwen-plus", "qwen-max", "qwen-turbo", "qwen-long", "qwen3-max"],
+    hint: "阿里云百炼（北京区）OpenAI 兼容端点；如使用新加坡/国际区 Key，请将域名改为 dashscope-intl.aliyuncs.com。"
+  },
+  {
+    id: "deepseek",
+    group: "cn",
+    label: "DeepSeek",
+    protocol: "openai",
+    baseUrl: "https://api.deepseek.com/v1",
+    model: "deepseek-chat",
+    models: ["deepseek-chat", "deepseek-reasoner"],
+    hint: "deepseek-chat 响应快、性价比高；deepseek-reasoner 适合深度剖析复杂关系局势。"
+  },
+  {
+    id: "zhipu",
+    group: "cn",
+    label: "智谱 GLM",
+    protocol: "openai",
+    baseUrl: "https://open.bigmodel.cn/api/paas/v4",
+    model: "glm-4-flash",
+    models: ["glm-4-flash", "glm-4-plus", "glm-4-air", "glm-4.5-flash"],
+    hint: "智谱开放平台（BigModel）兼容接口；glm-4-flash 等轻量模型提供免费额度。"
+  },
+  {
+    id: "doubao",
+    group: "cn",
+    label: "豆包 (火山方舟)",
+    protocol: "openai",
+    baseUrl: "https://ark.cn-beijing.volces.com/api/v3",
+    model: "doubao-1-5-pro-32k-250115",
+    models: ["doubao-1-5-pro-32k-250115", "doubao-seed-2.1-pro"],
+    hint: "火山方舟支持直接填模型 ID，或填你在控制台创建的推理接入点 ID（ep-xxxx）。"
+  },
+  {
+    id: "moonshot",
+    group: "cn",
+    label: "Moonshot Kimi",
+    protocol: "openai",
+    baseUrl: "https://api.moonshot.cn/v1",
+    model: "kimi-k3",
+    models: ["kimi-k3", "kimi-k2.6", "moonshot-v1-8k"],
+    hint: "Kimi 开放平台国内端点（海外端点为 api.moonshot.ai/v1）；可点「拉取模型列表」查看账号可用模型。"
+  },
+  {
+    id: "hunyuan",
+    group: "cn",
+    label: "腾讯混元",
+    protocol: "openai",
+    baseUrl: "https://api.hunyuan.cloud.tencent.com/v1",
+    model: "hunyuan-turbos-latest",
+    models: ["hunyuan-turbos-latest", "hunyuan-a13b", "hunyuan-t1-latest"],
+    hint: "腾讯云混元 OpenAI 兼容端点，在混元控制台创建 API Key 后即可直接调用。"
+  },
+  {
+    id: "minimax",
+    group: "cn",
+    label: "MiniMax",
+    protocol: "openai",
+    baseUrl: "https://api.minimaxi.com/v1",
+    model: "MiniMax-M3",
+    models: ["MiniMax-M3", "MiniMax-M3.1-Flash", "MiniMax-M2.7"],
+    hint: "MiniMax 国内平台端点（海外账号请改为 api.minimax.io/v1），中文口语表达自然。"
+  },
+  {
+    id: "qianfan",
+    group: "cn",
+    label: "百度千帆 (文心)",
+    protocol: "openai",
+    baseUrl: "https://qianfan.baidubce.com/v2",
+    model: "ernie-4.5-turbo-32k",
+    models: ["ernie-4.5-turbo-32k", "ernie-5.1", "deepseek-v3.2"],
+    hint: "百度千帆 V2 兼容接口，使用以 bce-v3/ 开头的 API Key（无需旧版 AK/SK）。"
+  },
+  {
+    id: "stepfun",
+    group: "cn",
+    label: "阶跃星辰 StepFun",
+    protocol: "openai",
+    baseUrl: "https://api.stepfun.com/v1",
+    model: "step-2-16k",
+    models: ["step-2-16k", "step-3.5-flash", "step-5-preview"],
+    hint: "阶跃星辰开放平台 OpenAI 兼容接口。"
+  },
+  {
+    id: "silicon",
+    group: "cn",
+    label: "硅基流动 SiliconFlow",
+    protocol: "openai",
+    baseUrl: "https://api.siliconflow.cn/v1",
+    model: "deepseek-ai/DeepSeek-V3",
+    models: ["deepseek-ai/DeepSeek-V3", "Qwen/Qwen2.5-72B-Instruct", "Qwen/Qwen3-32B"],
+    hint: "国内聚合算力平台，一个 Key 可调用 DeepSeek、Qwen 等多款开源模型。"
+  },
+  // 国际与聚合
+  {
+    id: "openai",
+    group: "global",
+    label: "OpenAI",
+    protocol: "openai",
+    baseUrl: "https://api.openai.com/v1",
+    model: "gpt-4o-mini",
+    models: ["gpt-4o-mini", "gpt-4o", "gpt-4.1-mini"],
+    hint: "OpenAI 官方端点；若使用第三方兼容中转站，直接修改下方 Base URL 即可。"
+  },
+  {
+    id: "claude",
+    group: "global",
+    label: "Anthropic Claude",
+    protocol: "anthropic",
+    baseUrl: "https://api.anthropic.com/v1",
+    model: "claude-sonnet-4-6",
+    models: ["claude-sonnet-4-6", "claude-sonnet-5-6", "claude-haiku-5-5"],
+    hint: "Anthropic 原生 Messages 协议（已自动附加浏览器直连 CORS 头，适合个人 BYOK）。"
+  },
+  {
+    id: "gemini",
+    group: "global",
+    label: "Google Gemini",
+    protocol: "gemini",
+    baseUrl: "https://generativelanguage.googleapis.com/v1beta",
+    model: "gemini-2.5-flash",
+    models: ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-2.0-flash"],
+    hint: "Google AI Studio 原生协议，个人免费额度友好。"
+  },
+  {
+    id: "openrouter",
+    group: "global",
+    label: "OpenRouter 聚合",
+    protocol: "openai",
+    baseUrl: "https://openrouter.ai/api/v1",
+    model: "openrouter/auto",
+    models: ["openrouter/auto", "qwen/qwen-plus", "deepseek/deepseek-chat", "anthropic/claude-sonnet-4.5"],
+    hint: "统一聚合 200+ 模型且支持浏览器跨域（CORS）直连。"
+  },
+  {
+    id: "grok",
+    group: "global",
+    label: "xAI Grok",
+    protocol: "openai",
+    baseUrl: "https://api.x.ai/v1",
+    model: "grok-3-mini",
+    models: ["grok-3-mini", "grok-3"],
+    hint: "xAI 官方 OpenAI 兼容端点。"
+  },
+  {
+    id: "groq",
+    group: "global",
+    label: "Groq 极速推理",
+    protocol: "openai",
+    baseUrl: "https://api.groq.com/openai/v1",
+    model: "llama-3.3-70b-versatile",
+    models: ["llama-3.3-70b-versatile", "qwen/qwen3-32b"],
+    hint: "超低延迟推理接口，提供免费试用速率额度。"
+  },
+  // 本地离线
+  {
+    id: "ollama",
+    group: "local",
+    label: "本地 Ollama",
+    protocol: "openai",
+    baseUrl: "http://localhost:11434/v1",
+    model: "qwen2.5:7b",
+    models: ["qwen2.5:7b", "qwen3:8b", "deepseek-r1:8b"],
+    hint: "100% 本地离线运行，无需 API Key；若浏览器跨域拦截请启动时设置 OLLAMA_ORIGINS=*。"
+  },
+  {
+    id: "lmstudio",
+    group: "local",
+    label: "本地 LM Studio",
+    protocol: "openai",
+    baseUrl: "http://localhost:1234/v1",
+    model: "local-model",
+    models: ["local-model"],
+    hint: "在 LM Studio 开启 Local Server 并启用 CORS 后即可本机直连，无需 API Key。"
+  }
 ];
 
 const AI_ROLEPLAY_SCENARIOS = [
@@ -4240,10 +4423,65 @@ ${this.sanitize(note.content || "")}
 4. 当我说「结束复盘」时，请切换为第一性原理恋爱教练，评估我有没有真正用出这条精华（打分 0–100），指出 2 个亮点、2 个改进点和更自然的示范表达。`;
   },
 
+  stripThinking(text) {
+    const raw = String(text || "");
+    const cleaned = raw.replace(/^<think>[\s\S]*?<\/think>\s*/i, "").trim();
+    return cleaned || raw.trim();
+  },
+
+  async listModels() {
+    const cfg = appState.aiConfig;
+    const key = this.getKey();
+    const base = (cfg.baseUrl || "").trim().replace(/\/+$/, "");
+    if (!base) throw new Error("请先填写 API Base URL");
+
+    let ids = [];
+    if (cfg.protocol === "gemini") {
+      if (!key) throw new Error("请先填写 Gemini API Key");
+      const res = await fetch(`${base}/models?key=${encodeURIComponent(key)}`);
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`拉取失败 (${res.status})：${txt.slice(0, 120)}`);
+      }
+      const data = await res.json();
+      ids = (data?.models || [])
+        .filter((m) => !m.supportedGenerationMethods || m.supportedGenerationMethods.includes("generateContent"))
+        .map((m) => String(m.name || "").replace(/^models\//, ""));
+    } else if (cfg.protocol === "anthropic") {
+      if (!key) throw new Error("请先填写 Anthropic API Key");
+      const cleanBase = base.replace(/\/messages$/i, "");
+      const res = await fetch(`${cleanBase}/models`, {
+        headers: {
+          "x-api-key": key,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        }
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`拉取失败 (${res.status})：${txt.slice(0, 120)}`);
+      }
+      const data = await res.json();
+      ids = (data?.data || []).map((m) => m.id || m.name);
+    } else {
+      const cleanBase = base.replace(/\/chat\/completions$/i, "");
+      const headers = {};
+      if (key) headers.Authorization = `Bearer ${key}`;
+      const res = await fetch(`${cleanBase}/models`, { headers });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`拉取失败 (${res.status})：${txt.slice(0, 120)}`);
+      }
+      const data = await res.json();
+      ids = (data?.data || data?.models || []).map((m) => m.id || m.name);
+    }
+    return Array.from(new Set(ids.map((x) => String(x || "").trim()).filter(Boolean))).slice(0, 30);
+  },
+
   async chat(messages) {
     const cfg = appState.aiConfig;
     const key = this.getKey();
-    const base = (cfg.baseUrl || "").replace(/\/+$/, "");
+    const base = (cfg.baseUrl || "").trim().replace(/\/+$/, "");
     const model = (cfg.model || "").trim();
     if (!base || !model) throw new Error("请先在「AI 设置」填写 API Base URL 与模型名称");
 
@@ -4271,13 +4509,46 @@ ${this.sanitize(note.content || "")}
       const data = await res.json();
       const text = data?.candidates?.[0]?.content?.parts?.map((p) => p.text || "").join("") || "";
       if (!text) throw new Error("模型返回为空，请检查模型名与配额");
-      return text;
+      return this.stripThinking(text);
     }
 
-    // OpenAI-compatible protocol (OpenAI, DeepSeek, Moonshot, SiliconFlow, OpenRouter, Ollama)
+    if (cfg.protocol === "anthropic") {
+      if (!key) throw new Error("请填写 Anthropic API Key");
+      const url = /\/messages$/i.test(base) ? base : `${base}/messages`;
+      const systemMsg = messages.find((m) => m.role === "system");
+      const anthMessages = messages
+        .filter((m) => m.role !== "system")
+        .map((m) => ({
+          role: m.role === "assistant" ? "assistant" : "user",
+          content: m.content
+        }));
+      const body = { model, max_tokens: 2048, temperature: 0.7, messages: anthMessages };
+      if (systemMsg) body.system = systemMsg.content;
+      const res = await fetch(url, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-api-key": key,
+          "anthropic-version": "2023-06-01",
+          "anthropic-dangerous-direct-browser-access": "true"
+        },
+        body: JSON.stringify(body)
+      });
+      if (!res.ok) {
+        const txt = await res.text().catch(() => "");
+        throw new Error(`Claude 请求失败 (${res.status})：${txt.slice(0, 180)}`);
+      }
+      const data = await res.json();
+      const text = (data?.content || []).filter((b) => b.type === "text").map((b) => b.text || "").join("");
+      if (!text) throw new Error("模型返回为空，请检查模型名与配额");
+      return this.stripThinking(text);
+    }
+
+    // OpenAI-compatible protocol (Qwen/DashScope, DeepSeek, Zhipu, Doubao, Kimi, Hunyuan, MiniMax, Qianfan, StepFun, SiliconFlow, OpenAI, OpenRouter, Grok, Groq, Ollama, LM Studio)
     const headers = { "Content-Type": "application/json" };
     if (key) headers.Authorization = `Bearer ${key}`;
-    const res = await fetch(`${base}/chat/completions`, {
+    const url = /\/chat\/completions$/i.test(base) ? base : `${base}/chat/completions`;
+    const res = await fetch(url, {
       method: "POST",
       headers,
       body: JSON.stringify({
@@ -4293,7 +4564,7 @@ ${this.sanitize(note.content || "")}
     const data = await res.json();
     const content = data?.choices?.[0]?.message?.content;
     if (!content) throw new Error("模型返回为空，请检查响应格式与模型名称");
-    return content;
+    return this.stripThinking(content);
   }
 };
 
@@ -8904,38 +9175,63 @@ function openAIModal(defaultTab = null) {
     } else {
       const cfg = appState.aiConfig;
       const keyVal = AIEngine.getKey();
+      const normUrl = (u) => String(u || "").trim().replace(/\/+$/, "").replace(/\/(chat\/completions|messages)$/i, "");
+      const findPreset = () => AI_PRESETS.find((p) => p.protocol === cfg.protocol && normUrl(p.baseUrl) === normUrl(cfg.baseUrl)) || null;
+      const activePreset = findPreset();
+      const defaultHint = "支持任何 OpenAI 兼容、Anthropic 原生或 Gemini 原生端点；自定义中转站请填写对应 Base URL 与模型名。";
+      let currentModels = activePreset?.models ? [...activePreset.models] : [];
+
       body.innerHTML = `
         <div class="stack-sm">
           <div class="note-strip small">
-            <strong>隐私说明：</strong>默认 API Key <strong>仅保存在当前页面内存</strong>，刷新即清空。本地 HTML 直接请求外部 API 时，部分服务商可能受浏览器 CORS 限制；若遇跨域报错，可改用支持 CORS 的端点或直接使用「离线复制脱敏 Prompt」。
+            <strong>隐私说明：</strong>默认 API Key <strong>仅保存在当前页面内存</strong>，刷新即清空。本地 HTML 直接请求外部 API 时，部分服务商可能受浏览器 CORS 限制；若遇跨域报错，可改用支持 CORS 的端点（如 OpenRouter / 本地 Ollama）或直接使用「离线复制脱敏 Prompt」。
           </div>
-          <div>
-            <div class="xs muted" style="margin-bottom:5px;">快速填入预设</div>
-            <div class="row" style="gap:6px;">
-              ${AI_PRESETS.map((p) => `<button class="chip-select" data-preset="${p.id}" type="button">${escapeHtml(p.label)}</button>`).join("")}
-            </div>
+          <div class="stack-sm" style="gap:8px;">
+            <div class="xs muted" style="font-weight:600;">快速填入预设（点选自动填充协议、地址与推荐模型）</div>
+            ${AI_PRESET_GROUPS.map((g) => `
+              <div class="row" style="gap:6px;align-items:flex-start;flex-wrap:wrap;">
+                <span class="xs muted" style="width:62px;flex-shrink:0;padding-top:5px;">${escapeHtml(g.label)}</span>
+                <div class="row" style="gap:6px;flex:1;min-width:0;flex-wrap:wrap;">
+                  ${AI_PRESETS.filter((p) => p.group === g.id).map((p) => `
+                    <button class="chip-select ${activePreset?.id === p.id ? "selected" : ""}" data-preset="${p.id}" type="button">${escapeHtml(p.label)}</button>
+                  `).join("")}
+                </div>
+              </div>
+            `).join("")}
+            <div id="cfg-preset-hint" class="card-flat xs secondary" style="padding:8px 10px;">${escapeHtml(activePreset?.hint || defaultHint)}</div>
           </div>
           <form id="ai-cfg-form" class="stack-sm">
             <div class="grid grid-2">
               <div class="field">
                 <label for="cfg-proto">协议类型</label>
                 <select id="cfg-proto">
-                  <option value="openai" ${cfg.protocol === "openai" ? "selected" : ""}>OpenAI 兼容（DeepSeek/OpenAI/Kimi/Ollama 等）</option>
+                  <option value="openai" ${cfg.protocol === "openai" ? "selected" : ""}>OpenAI 兼容（千问/DeepSeek/智谱/豆包/Kimi/混元/MiniMax/Ollama 等）</option>
+                  <option value="anthropic" ${cfg.protocol === "anthropic" ? "selected" : ""}>Anthropic Claude 原生协议</option>
                   <option value="gemini" ${cfg.protocol === "gemini" ? "selected" : ""}>Google Gemini 原生协议</option>
                 </select>
               </div>
               <div class="field">
-                <label for="cfg-model">模型名称</label>
-                <input id="cfg-model" type="text" value="${escapeHtml(cfg.model)}" placeholder="例如：deepseek-chat" />
+                <div class="row-between" style="gap:8px;">
+                  <label for="cfg-model" style="margin:0;">模型名称</label>
+                  <button class="btn btn-ghost btn-sm" id="cfg-fetch-models" type="button" style="padding:2px 8px;font-size:12px;">拉取模型列表</button>
+                </div>
+                <input id="cfg-model" type="text" value="${escapeHtml(cfg.model)}" placeholder="例如：qwen-plus / deepseek-chat" />
               </div>
+            </div>
+            <div id="cfg-model-chips-wrap" style="display:${currentModels.length ? "block" : "none"};">
+              <div class="xs muted" style="margin-bottom:5px;">常用模型一键切换</div>
+              <div id="cfg-model-chips" class="row" style="gap:6px;flex-wrap:wrap;"></div>
             </div>
             <div class="field">
               <label for="cfg-url">API Base URL</label>
-              <input id="cfg-url" type="url" value="${escapeHtml(cfg.baseUrl)}" placeholder="https://api.deepseek.com/v1" />
+              <input id="cfg-url" type="url" value="${escapeHtml(cfg.baseUrl)}" placeholder="https://dashscope.aliyuncs.com/compatible-mode/v1" />
             </div>
             <div class="field">
-              <label for="cfg-key">API Key（本地 Ollama 可留空）</label>
-              <input id="cfg-key" type="password" value="${escapeHtml(keyVal)}" placeholder="sk-..." autocomplete="off" />
+              <label for="cfg-key">API Key（本地 Ollama / LM Studio 可留空）</label>
+              <div class="row" style="gap:6px;flex-wrap:nowrap;">
+                <input id="cfg-key" type="password" value="${escapeHtml(keyVal)}" placeholder="sk-..." autocomplete="off" style="flex:1;min-width:0;" />
+                <button class="btn btn-sm" id="cfg-toggle-key" type="button" aria-label="切换显示 API Key" style="flex-shrink:0;">显示</button>
+              </div>
             </div>
             <label class="checkbox-row">
               <input type="checkbox" id="cfg-persist" ${cfg.persistKey ? "checked" : ""} />
@@ -8943,7 +9239,7 @@ function openAIModal(defaultTab = null) {
                 <strong>记住 API Key 到本机 localStorage</strong>（不勾选时仅当前会话有效，更安全）
               </div>
             </label>
-            <div class="row" style="gap:8px;">
+            <div class="row" style="gap:8px;flex-wrap:wrap;">
               <button class="btn btn-primary btn-sm" type="submit">保存配置</button>
               <button class="btn btn-sm" id="cfg-test" type="button">测试连接</button>
               <button class="btn btn-sm btn-ghost" id="cfg-clear-key" type="button">清除 Key</button>
@@ -8953,13 +9249,64 @@ function openAIModal(defaultTab = null) {
         </div>
       `;
 
+      const modelInp = body.querySelector("#cfg-model");
+      const chipsWrap = body.querySelector("#cfg-model-chips-wrap");
+      const chipsBox = body.querySelector("#cfg-model-chips");
+      const hintBox = body.querySelector("#cfg-preset-hint");
+      const keyInp = body.querySelector("#cfg-key");
+      const toggleKeyBtn = body.querySelector("#cfg-toggle-key");
+
+      const renderModelChips = (list) => {
+        currentModels = Array.isArray(list) ? list : [];
+        if (!currentModels.length) {
+          chipsWrap.style.display = "none";
+          chipsBox.innerHTML = "";
+          return;
+        }
+        const curModel = modelInp.value.trim();
+        chipsWrap.style.display = "block";
+        chipsBox.innerHTML = currentModels
+          .map((m) => `<button class="chip-select ${m === curModel ? "selected" : ""}" data-model-pick="${escapeHtml(m)}" type="button">${escapeHtml(m)}</button>`)
+          .join("");
+      };
+
+      const syncModelChipSelection = () => {
+        const curModel = modelInp.value.trim();
+        chipsBox.querySelectorAll("[data-model-pick]").forEach((btn) => {
+          btn.classList.toggle("selected", btn.dataset.modelPick === curModel);
+        });
+      };
+
+      renderModelChips(currentModels);
+
+      chipsBox.addEventListener("click", (e) => {
+        const btn = e.target.closest("[data-model-pick]");
+        if (!btn) return;
+        modelInp.value = btn.dataset.modelPick;
+        syncModelChipSelection();
+      });
+
+      modelInp.addEventListener("input", syncModelChipSelection);
+
+      toggleKeyBtn.addEventListener("click", () => {
+        const isPw = keyInp.type === "password";
+        keyInp.type = isPw ? "text" : "password";
+        toggleKeyBtn.textContent = isPw ? "隐藏" : "显示";
+      });
+
       body.querySelectorAll("[data-preset]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const p = AI_PRESETS.find((x) => x.id === btn.dataset.preset);
           if (!p) return;
           body.querySelector("#cfg-proto").value = p.protocol;
           body.querySelector("#cfg-url").value = p.baseUrl;
-          body.querySelector("#cfg-model").value = p.model;
+          modelInp.value = p.model;
+          body.querySelectorAll("[data-preset]").forEach((b) => {
+            b.classList.toggle("selected", b.dataset.preset === p.id);
+          });
+          hintBox.textContent = p.hint || defaultHint;
+          renderModelChips(p.models || [p.model]);
+          body.querySelector("#cfg-msg").textContent = "";
           showToast(`已填入 ${p.label} 预设参数`);
         });
       });
@@ -8967,10 +9314,27 @@ function openAIModal(defaultTab = null) {
       const saveForm = () => {
         cfg.protocol = body.querySelector("#cfg-proto").value;
         cfg.baseUrl = body.querySelector("#cfg-url").value.trim();
-        cfg.model = body.querySelector("#cfg-model").value.trim();
-        AIEngine.setKey(body.querySelector("#cfg-key").value.trim(), body.querySelector("#cfg-persist").checked);
+        cfg.model = modelInp.value.trim();
+        AIEngine.setKey(keyInp.value.trim(), body.querySelector("#cfg-persist").checked);
         Store.save();
       };
+
+      body.querySelector("#cfg-fetch-models").addEventListener("click", async () => {
+        saveForm();
+        const msg = body.querySelector("#cfg-msg");
+        msg.style.color = "var(--text-muted)";
+        msg.textContent = "正在拉取可用模型列表…";
+        try {
+          const list = await AIEngine.listModels();
+          if (!list.length) throw new Error("接口未返回任何可用模型");
+          renderModelChips(list.slice(0, 24));
+          msg.style.color = "var(--good)";
+          msg.textContent = `已拉取 ${list.length} 个模型${list.length > 24 ? "（已展示前 24 个）" : ""}，点击上方标签即可切换。`;
+        } catch (err) {
+          msg.style.color = "var(--danger)";
+          msg.textContent = `拉取模型失败：${err.message}`;
+        }
+      });
 
       body.querySelector("#ai-cfg-form").addEventListener("submit", (e) => {
         e.preventDefault();
@@ -8981,7 +9345,7 @@ function openAIModal(defaultTab = null) {
 
       body.querySelector("#cfg-clear-key").addEventListener("click", () => {
         AIEngine.setKey("", false);
-        body.querySelector("#cfg-key").value = "";
+        keyInp.value = "";
         body.querySelector("#cfg-persist").checked = false;
         showToast("已清除 API Key");
         renderAIInside(root);
