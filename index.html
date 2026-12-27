@@ -526,6 +526,7 @@
        ========================================================================= */
     .tab-strip {
       display: flex;
+      flex-shrink: 0;
       gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -537,6 +538,7 @@
     .tab-strip::-webkit-scrollbar { display: none; }
 
     .tab-btn {
+      flex-shrink: 0;
       padding: 8px 14px;
       border-radius: 8px 8px 0 0;
       font-size: 13.5px;
@@ -1021,6 +1023,11 @@
       min-height: 0;
     }
 
+    .modal-body.stack > *,
+    .modal-body.stack-sm > * {
+      flex-shrink: 0;
+    }
+
     .modal-foot {
       padding: 12px 20px;
       border-top: 1px solid var(--border);
@@ -1367,7 +1374,7 @@
       <h2 class="serif" style="margin:0 0 6px;font-size:21px;">心锚已锁定</h2>
       <p class="small muted" style="margin:0 0 18px;">此工作台包含高度私密的复盘记录，请输入本地口令解锁。</p>
       <form id="lock-form" class="stack-sm">
-        <input type="password" id="lock-input" placeholder="输入解锁口令" autocomplete="current-password" required />
+        <input type="password" id="lock-input" aria-label="输入解锁口令" placeholder="输入解锁口令" autocomplete="current-password" required />
         <div id="lock-error" class="xs" style="color:var(--danger);min-height:18px;"></div>
         <button class="btn btn-primary" type="submit" style="width:100%;">解锁工作台</button>
       </form>
@@ -2299,14 +2306,47 @@ function createDemoState() {
       verdict: "值得吸收",
       content: "真正让人觉得舒服的聊天，不是你讲了多少聪明的话，而是你说完后，对方觉得「我刚才分享的小感受真的被听见了」。",
       axioms: ["authentic-attraction", "mutual-filter"],
-      tags: ["破冰", "倾听"],
+      tags: ["破冰", "倾听", "情绪共鸣"],
       analysis: {
+        essence: "聊天不是表演段子，而是让对方的具体感受被准确接住。",
+        formula: "[捕捉对方提到的具体细节] + [复述其中的情绪感受] + [轻松开放延展或分享1句自己]",
         coreInsight: "小白容易把聊天当成「单口相声表演」，越想讨好越紧绷；倾听对方话语背后的情绪并做出具体回应，才能建立平等的共鸣。",
         trapCheck: "注意不是单向充当「情绪垃圾桶」或免费心理医生——前提是对方也愿意反过来倾听与互动。",
-        myRewrite: "下次听到对方吐槽或分享开心事，先停顿 1–2 秒复述对方提到的情绪细节，再自然补一句自己的真实感受。"
+        myRewrite: "下次听到对方吐槽或分享开心事，先停顿 1–2 秒复述对方提到的情绪细节，再自然补一句自己的真实感受。",
+        triggerWhen: "初识微信聊天冷场、或对方刚发完一句带情绪的生活分享（加班累/旅行开心/吃到好吃的）。",
+        actionSteps: [
+          { id: "st_d1_1", text: "克制立刻给建议或讲自己故事的冲动，先圈出对方话里的 1 个情绪词或细节", done: true },
+          { id: "st_d1_2", text: "套用公式发出一句「接情绪 + 轻追问/二选一」，不要连续问两题查户口", done: false },
+          { id: "st_d1_3", text: "聊完观察对方是否开始主动补充细节或反问你，判断双向流动", done: false }
+        ],
+        successSignal: "对方回复字数明显变多、愿意分享更多小故事，或反过来问你的想法。"
       },
+      practiceVars: [
+        {
+          id: "pv_d1_1",
+          scene: "微信续聊",
+          text: "刚从工位撤出来那一下确实最掏空电量。你属于回家立刻安静放空派，还是得吃点夜宵才算正式下班？",
+          date: "2026-12-20"
+        },
+        {
+          id: "pv_d1_2",
+          scene: "线下约会",
+          text: "听你说一个人去海边看日出那段好有画面感，那一刻心里是不是突然特别安静、什么烦恼都飘远了？",
+          date: "2026-12-21"
+        }
+      ],
+      practiceLogs: [
+        {
+          id: "pl_d1_1",
+          date: "2026-12-21",
+          scene: "微信续聊",
+          rating: "很顺畅有效",
+          note: "对方吐槽加班后我用公式接住了情绪，对方多发了 4 条语音聊下班解压方式，完全没查户口。"
+        }
+      ],
       aiAnalysis: "",
       favorite: true,
+      mastery: "practicing",
       date: "2026-12-20"
     },
     {
@@ -2318,15 +2358,64 @@ function createDemoState() {
       verdict: "警惕毒鸡汤/操控",
       content: "别秒回，故意等三个小时冷落 TA，再开个玩笑打压一下对方外形或品味，让 TA 抓不住你、产生焦虑，这样才能把人拿捏住。",
       axioms: ["behavioral-signals", "mutual-filter"],
-      tags: ["反PUA", "边界"],
+      tags: ["反PUA", "边界", "安全感"],
       analysis: {
+        essence: "靠制造焦虑与贬低自尊换取短期关注，长期必然劝退健康伴侣。",
+        formula: "[真实生活重心] + [忙时自然延迟/闲时坦然回复] + [发现越界调侃直接立边界]",
         coreInsight: "这本质是靠制造不确定性和贬低自尊来触发对方焦虑依恋，筛选出来的往往是不安全感极强或同样热衷博弈的人。",
         trapCheck: "伪装冷漠和轻度打压会直接毁掉安全感与尊重，真正内核稳定、值得长期相处的人会直接判定为红灯并礼貌离开。",
-        myRewrite: "忙时自然晚回、闲时坦然秒回；真正有吸引力的「节奏感」来自我确实有自己的生活重心，而不是刻意盯着表表演高冷。"
+        myRewrite: "忙时自然晚回、闲时坦然秒回；真正有吸引力的「节奏感」来自我确实有自己的生活重心，而不是刻意盯着表表演高冷。",
+        triggerWhen: "看到焦虑感上来想故意装冷漠试探，或遇到别人用打压方式对你「开玩笑」。",
+        actionSteps: [
+          { id: "st_d2_1", text: "收到消息时只问「我现在方便且想认真回吗」，不刻意掐表拖时间", done: true },
+          { id: "st_d2_2", text: "遇到别人拿你短处打趣时，平静说一句「这个玩笑我不太舒服，咱们换个话题吧」", done: false }
+        ],
+        successSignal: "内心不再为「几分钟回复才不掉价」内耗，关系筛选出彼此尊重的人。"
       },
+      practiceVars: [],
+      practiceLogs: [],
       aiAnalysis: "",
       favorite: false,
+      mastery: "analyzed",
       date: "2026-12-22"
+    },
+    {
+      id: "tn_demo_3",
+      title: "适度留白与情绪张力（去操控版）",
+      kind: "理论观点",
+      stage: "S3",
+      source: "亲密关系心理学读书整理（示例）",
+      verdict: "辩证取舍",
+      content: "想要对方见面后依然惦记你，就要懂得制造「意犹未尽」，不要一次把话全说完、把时间全耗光，高冷神秘感最让人上头。",
+      axioms: ["stage-matching", "authentic-attraction"],
+      tags: ["约会节奏", "峰终定律", "主体性"],
+      analysis: {
+        essence: "剥离「装高冷」外壳后，真正有效的是在舒适高点自然收尾的节奏感。",
+        formula: "[享受当下的 1.5–2h 高质量体验] + [在愉悦峰值温和道别] + [留下 1 个轻量下次伏笔]",
+        coreInsight: "「峰终定律」表明人对一次约会的记忆极大取决于情绪高点与结尾。过度拉长到双方疲惫、或者一次倾倒全部隐私，都会削弱轻松感与期待。",
+        trapCheck: "切忌把「自然收尾」曲解成故意突然冷脸走人或编造假行程装神秘——真诚交代即可。",
+        myRewrite: "第一次见面聊得正开心时，在接近 2 小时处笑着说「今天聊得太轻松了，我后面还有点安排，下次去试试你说的那家面馆」。",
+        triggerWhen: "线下约会接近 1.5–2 小时、氛围轻松愉悦、尚未出现疲惫感时。",
+        actionSteps: [
+          { id: "st_d3_1", text: "约会前在心里预留自然收尾时间点（如 2 小时左右）", done: false },
+          { id: "st_d3_2", text: "结束前真诚点出 1 个今天让你觉得开心或有共鸣的细节", done: false },
+          { id: "st_d3_3", text: "自然铺垫下一次不同场景的轻体验，不现场逼对方立刻定死日期", done: false }
+        ],
+        successSignal: "双方道别后心情轻盈期待，到家后有自然且正向的互报平安与回味。"
+      },
+      practiceVars: [
+        {
+          id: "pv_d3_1",
+          scene: "线下约会",
+          text: "今天这一下午过得好快，聊旅行那段特别解压。我待会还有点小事，今天先到这，到家互相报个平安，下次试试你说的那家店。",
+          date: "2026-12-23"
+        }
+      ],
+      practiceLogs: [],
+      aiAnalysis: "",
+      favorite: true,
+      mastery: "practicing",
+      date: "2026-12-23"
     }
   ];
   s.ui.activeContactId = "c_demo_1";
@@ -2903,6 +2992,91 @@ const CryptoVault = (() => {
 })();
 
 /* ============================================================================
+   Theory Note Normalization & Mastery Helpers
+   ============================================================================ */
+function computeNoteMastery(n) {
+  if (!n || typeof n !== "object") return "collected";
+  const a = n.analysis || {};
+  const logs = Array.isArray(n.practiceLogs) ? n.practiceLogs : [];
+  const vars = Array.isArray(n.practiceVars) ? n.practiceVars : [];
+  const steps = Array.isArray(a.actionSteps) ? a.actionSteps : [];
+  const goodLogs = logs.filter((l) => l.rating === "很顺畅有效").length;
+  if (n.mastery === "mastered" || goodLogs >= 2) return "mastered";
+  if (logs.length > 0 || vars.length > 0 || steps.some((s) => s.done)) return "practicing";
+  const hasAnalysis = !!(
+    (a.essence || "").trim() ||
+    (a.formula || "").trim() ||
+    (a.coreInsight || "").trim() ||
+    (a.myRewrite || "").trim() ||
+    (n.aiAnalysis || "").trim()
+  );
+  return hasAnalysis ? "analyzed" : "collected";
+}
+
+function getMasteryMeta(level) {
+  if (level === "mastered") return { label: "已内化掌握", cls: "tag-good" };
+  if (level === "practicing") return { label: "实操中", cls: "tag-accent" };
+  if (level === "analyzed") return { label: "已拆解精华", cls: "tag-caution" };
+  return { label: "仅收集", cls: "" };
+}
+
+function normalizeTheoryNote(raw) {
+  const n = raw && typeof raw === "object" ? raw : {};
+  const a = n.analysis && typeof n.analysis === "object" ? n.analysis : {};
+  const steps = Array.isArray(a.actionSteps)
+    ? a.actionSteps
+        .filter((s) => s && String(s.text || "").trim())
+        .map((s) => ({ id: s.id || uid("st"), text: String(s.text).trim(), done: !!s.done }))
+    : [];
+  const practiceVars = Array.isArray(n.practiceVars)
+    ? n.practiceVars
+        .filter((v) => v && String(v.text || "").trim())
+        .map((v) => ({ id: v.id || uid("pv"), scene: v.scene || "通用场景", text: String(v.text).trim(), date: v.date || todayStr() }))
+    : [];
+  const practiceLogs = Array.isArray(n.practiceLogs)
+    ? n.practiceLogs
+        .filter((l) => l && (String(l.note || "").trim() || l.rating))
+        .map((l) => ({
+          id: l.id || uid("pl"),
+          date: l.date || todayStr(),
+          scene: l.scene || "通用场景",
+          rating: l.rating || "需微调",
+          note: String(l.note || "").trim()
+        }))
+    : [];
+
+  const normalized = {
+    id: n.id || uid("tn"),
+    title: String(n.title || "未命名素材"),
+    kind: n.kind || "理论观点",
+    stage: n.stage || "通用",
+    source: String(n.source || ""),
+    verdict: n.verdict || "待分析",
+    tags: Array.isArray(n.tags) ? n.tags.filter(Boolean).map(String) : [],
+    content: String(n.content || ""),
+    axioms: Array.isArray(n.axioms) ? n.axioms.filter(Boolean).map(String) : [],
+    analysis: {
+      essence: String(a.essence || ""),
+      formula: String(a.formula || ""),
+      coreInsight: String(a.coreInsight || ""),
+      trapCheck: String(a.trapCheck || ""),
+      myRewrite: String(a.myRewrite || ""),
+      triggerWhen: String(a.triggerWhen || ""),
+      actionSteps: steps,
+      successSignal: String(a.successSignal || "")
+    },
+    practiceVars,
+    practiceLogs,
+    aiAnalysis: String(n.aiAnalysis || ""),
+    favorite: !!n.favorite,
+    mastery: n.mastery === "mastered" ? "mastered" : "collected",
+    date: n.date || todayStr()
+  };
+  normalized.mastery = computeNoteMastery(normalized);
+  return normalized;
+}
+
+/* ============================================================================
    Store: Load / Save / Migrate / Export
    ============================================================================ */
 const Store = {
@@ -2945,7 +3119,7 @@ const Store = {
       dateChecklist: raw.dateChecklist && typeof raw.dateChecklist === "object" ? raw.dateChecklist : {},
       reviews: Array.isArray(raw.reviews) ? raw.reviews : [],
       principles: Array.isArray(raw.principles) ? raw.principles : [],
-      theoryNotes: Array.isArray(raw.theoryNotes) ? raw.theoryNotes : [],
+      theoryNotes: Array.isArray(raw.theoryNotes) ? raw.theoryNotes.map(normalizeTheoryNote) : [],
       aiConfig: { ...base.aiConfig, ...(raw.aiConfig || {}) },
       ui: { ...base.ui, ...(raw.ui || {}) }
     };
@@ -3044,14 +3218,37 @@ const Store = {
       lines.push(`## 五、自行收集的文案理论与拆解 (${tNotes.length})`);
       tNotes.forEach((n, idx) => {
         const axNames = (n.axioms || []).map((id) => getAxiomById(id)?.title).filter(Boolean).join("、");
+        const mMeta = getMasteryMeta(computeNoteMastery(n));
         lines.push(`### ${idx + 1}. ${n.title || n.kind}（${n.date || ""}）`);
-        lines.push(`- 类型：${n.kind} ｜ 评级：${n.verdict || "待分析"} ｜ 阶段：${n.stage || "通用"}${n.source ? ` ｜ 来源：${n.source}` : ""}`);
+        lines.push(`- 类型：${n.kind} ｜ 评级：${n.verdict || "待分析"} ｜ 阶段：${n.stage || "通用"} ｜ 进度：${mMeta.label}${n.source ? ` ｜ 来源：${n.source}` : ""}`);
         if (axNames) lines.push(`- 关联公理：${axNames}`);
         if (n.tags?.length) lines.push(`- 标签：${n.tags.join("、")}`);
         if (n.content) lines.push(`- **原文**：${n.content}`);
+        if (n.analysis?.essence) lines.push(`- **一句话精华**：${n.analysis.essence}`);
+        if (n.analysis?.formula) lines.push(`- **可复用公式**：${n.analysis.formula}`);
         if (n.analysis?.coreInsight) lines.push(`- **底层机制/核心亮点**：${n.analysis.coreInsight}`);
         if (n.analysis?.trapCheck) lines.push(`- **前提与风险边界**：${n.analysis.trapCheck}`);
-        if (n.analysis?.myRewrite) lines.push(`- **我的自然改写/微动作**：${n.analysis.myRewrite}`);
+        if (n.analysis?.myRewrite) lines.push(`- **我的自然改写**：${n.analysis.myRewrite}`);
+        if (n.analysis?.triggerWhen) lines.push(`- **触发时机**：${n.analysis.triggerWhen}`);
+        if (n.analysis?.actionSteps?.length) {
+          lines.push(`- **实操步骤**：`);
+          n.analysis.actionSteps.forEach((st) => {
+            lines.push(`  - [${st.done ? "x" : " "}] ${st.text}`);
+          });
+        }
+        if (n.analysis?.successSignal) lines.push(`- **验证标准**：${n.analysis.successSignal}`);
+        if (n.practiceVars?.length) {
+          lines.push(`- **实战仿写句库 (${n.practiceVars.length})**：`);
+          n.practiceVars.forEach((pv) => {
+            lines.push(`  - [${pv.scene}] ${pv.text}`);
+          });
+        }
+        if (n.practiceLogs?.length) {
+          lines.push(`- **实战打卡日志 (${n.practiceLogs.length})**：`);
+          n.practiceLogs.forEach((pl) => {
+            lines.push(`  - ${pl.date} · ${pl.scene} · ${pl.rating}：${pl.note || "（无备注）"}`);
+          });
+        }
         if (n.aiAnalysis) lines.push(`- **AI 深度拆解**：\n${n.aiAnalysis}`);
         lines.push(``);
       });
@@ -3080,12 +3277,27 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
   const riskHits = riskLexicon.filter((w) => txt.includes(w));
   const healthyHits = healthyLexicon.filter((w) => txt.includes(w));
 
+  // Detect concrete copywriting / communication structures
+  const techniqueRules = [
+    { label: "情绪共情/被看见", test: /感受|被听见|理解|共鸣|接住|委屈|开心|累|治愈/ },
+    { label: "具体细节画面感", test: /具体|画面|细节|眼神|晚风|咖啡|热汤|那一下|瞬间/ },
+    { label: "二选一轻提问", test: /还是|哪一种|属于.+派|要不要|方便.+吗/ },
+    { label: "NVC 感受与请求", test: /我希望|你愿意|能不能|商量|需要|观察|请求/ },
+    { label: "主体性与边界声明", test: /边界|不舒服|介意|节奏|独立|底线|拒绝|止损|平等/ },
+    { label: "对比反差金句", test: /不是.+而是|与其.+不如|真正.+不是/ },
+    { label: "稀缺/焦虑操控(警示)", test: /故意|冷落|吊着|抓不住|拿捏|制造焦虑|欲擒故纵|高冷人设/ },
+    { label: "绝对化评判(警示)", test: /百分百|绝对|必须|绝不|永远|从不|废物测试|服从性|驯化/ }
+  ];
+  const techniques = techniqueRules
+    .filter((r) => r.test.test(txt))
+    .map((r) => r.label);
+
   // Infer suggested axioms
   const axiomRules = [
     { id: "mutual-filter", kws: ["双向", "平等", "筛选", "止损", "底线", "讨好", "跪舔", "拿捏", "打压", "尊重", "兼容"] },
     { id: "authentic-attraction", kws: ["真诚", "倾听", "共鸣", "主体性", "人设", "好奇", "放松", "舒适", "幽默", "段子", "开场", "破冰", "聊天"] },
     { id: "behavioral-signals", kws: ["冷落", "不回", "秒回", "故意", "行为", "趋势", "改期", "行动", "频率", "吊着", "信号", "暧昧", "忽冷忽热"] },
-    { id: "stage-matching", kws: ["邀约", "见面", "约会", "表白", "越级", "节奏", "推进", "确认", "初识", "线下"] },
+    { id: "stage-matching", kws: ["邀约", "见面", "约会", "表白", "越级", "节奏", "推进", "确认", "初识", "线下", "收尾", "意犹未尽"] },
     { id: "emotional-decoupling", kws: ["焦虑", "情绪", "上头", "脑补", "冷静", "事实", "内耗", "委屈", "查岗", "制造焦虑", "抓不住"] },
     { id: "long-term-repair", kws: ["伴侣", "吵架", "冲突", "修复", "边界", "独立", "分工", "冷战", "沟通", "需要", "感受", "商量", "长期"] }
   ];
@@ -3102,7 +3314,7 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
   if (/头像|简介|展示|脱单渠道|自我提升|认识新人/.test(txt)) suggestedStage = "S0";
   else if (/破冰|开场|初识|第一句|打招呼/.test(txt)) suggestedStage = "S1";
   else if (/秒回|晚回|邀约|冷落|吊着|暧昧|查户口/.test(txt)) suggestedStage = "S2";
-  else if (/约会|见面|冷场|散步|咖啡|肢体/.test(txt)) suggestedStage = "S3";
+  else if (/约会|见面|冷场|散步|咖啡|肢体|意犹未尽/.test(txt)) suggestedStage = "S3";
   else if (/表白|确认关系|止损|拒绝|断联/.test(txt)) suggestedStage = "S4";
   else if (/伴侣|吵架|冷战|修复|长期|分工|纪念日|婚/.test(txt)) suggestedStage = "S5";
 
@@ -3117,6 +3329,91 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
     suggestedVerdict = "值得吸收";
   }
 
+  // Compute 5-dimension 1-5 health & actionability scores
+  const clamp5 = (v) => Math.max(1, Math.min(5, Math.round(v)));
+  const rLen = riskHits.length;
+  const hLen = healthyHits.length;
+  const hasActionVerb = /具体|试着|先|问|说|停顿|约|记录|复述|商量|留出|表达/.test(txt);
+  const hasAbsolutism = /百分百|必须|绝不|永远|从不|必杀技/.test(txt);
+  const dimScores = {
+    subjectivity: clamp5(3 + (healthyHits.includes("平等") || healthyHits.includes("主体性") || healthyHits.includes("边界") ? 1.5 : 0) + (hLen >= 2 ? 0.5 : 0) - rLen * 1.1),
+    safety: clamp5(3 + (healthyHits.includes("尊重") || healthyHits.includes("安全感") || healthyHits.includes("坦诚") || healthyHits.includes("舒适") ? 1.4 : 0) - rLen * 1.3),
+    actionability: clamp5(2.3 + (hasActionVerb ? 1.3 : 0) + (txt.length >= 30 ? 0.7 : 0) + (techniques.some((t) => /二选一|NVC|具体细节/.test(t)) ? 0.7 : 0)),
+    naturalness: clamp5(3.1 + (techniques.includes("情绪共情/被看见") || techniques.includes("具体细节画面感") ? 1.1 : 0) - (techniques.includes("稀缺/焦虑操控(警示)") ? 1.4 : 0) - (hasAbsolutism ? 0.8 : 0)),
+    longterm: clamp5(3 + (healthyHits.includes("修复") || healthyHits.includes("稳定") || healthyHits.includes("沟通") || healthyHits.includes("双向") ? 1.4 : 0) - rLen * 1.2)
+  };
+  const dimLabels = ["主体平等", "情绪安全", "实操落地", "表达自然", "长期兼容"];
+  const dimValues = [dimScores.subjectivity, dimScores.safety, dimScores.actionability, dimScores.naturalness, dimScores.longterm];
+
+  // Tailored starter templates (essence / formula / trigger / steps / success)
+  let suggestedEssence = "";
+  let suggestedFormula = "";
+  let suggestedTrigger = "";
+  let suggestedSteps = [];
+  let suggestedSuccess = "";
+
+  if (suggestedVerdict === "警惕毒鸡汤/操控") {
+    suggestedEssence = "剥除焦虑诱导与打压后，只保留「维持自身生活节奏与清晰边界」的健康内核。";
+    suggestedFormula = "[维持真实生活重心] + [不刻意冷落/不讨好迎合] + [遇越界平静表明边界]";
+    suggestedTrigger = "当焦虑感让人想靠「故意装冷漠/试探对方」找回控制感，或遭遇他人轻度打压时。";
+    suggestedSteps = [
+      "暂停模仿操控动作，先用 1 分钟区分「我想保护边界」还是「我在害怕失去」",
+      "按真实日程坦然回复消息，不掐表表演高冷，也不卑微讨好",
+      "连续观察对方 2–3 周的持续行为投入，让事实而非套路替你筛选"
+    ];
+    suggestedSuccess = "不再陷入「回太快掉价」的内耗，关系只留下尊重且双向奔赴的人。";
+  } else if (suggestedStage === "S1" || techniques.includes("情绪共情/被看见") || techniques.includes("二选一轻提问")) {
+    suggestedEssence = "用具体细节接住对方当下的情绪感受，替代干巴巴的自我表演或查户口。";
+    suggestedFormula = "[捕捉具体细节/画面] + [复述或共情情绪感受] + [轻松开放延展或二选一提问]";
+    suggestedTrigger = "初识破冰、回复简短快冷场，或对方刚发完一段生活日常/小吐槽时。";
+    suggestedSteps = [
+      "先克制说教或抢话题，圈出对方原文里的 1 个情绪词或具体场景",
+      "按公式改写出 1 句自然口语，读一遍确认不油腻、不带评判",
+      "发出后留出轻松空间，观察对方是否开始主动补充细节或反问你"
+    ];
+    suggestedSuccess = "对话自然流向体验与感受，对方回复变具体且相处感到放松。";
+  } else if (suggestedStage === "S2") {
+    suggestedEssence = "看长期行为趋势不猜单条信息，并在氛围顺畅时发出低压力、可退出的具体邀约。";
+    suggestedFormula = "[具体时间窗口] + [贴合共同兴趣的轻活动] + [可控短时长 1.5–2h 轻松出口]";
+    suggestedTrigger = "线上来回互动顺畅（3–7 天），或需要判断对方是否愿意推进现实见面时。";
+    suggestedSteps = [
+      "写下对方最近提到的 1 个兴趣点（咖啡/展/散步/小馆）作为锚点",
+      "套用公式发出具体邀约，不把规划压力甩给对方说「你定吧」",
+      "若遇模糊推脱且无替代时间，轻松接住不追问，记录为黄/红灯事实"
+    ];
+    suggestedSuccess = "对方爽快答应或诚意给出替代时间；即便被拒也体面零内耗。";
+  } else if (suggestedStage === "S3") {
+    suggestedEssence = "在线下共同体验中保持松弛倾听，并在愉悦峰值自然收尾、留下轻量期待。";
+    suggestedFormula = "[1.5–2h 轻互动体验] + [真诚说出 1 个当下开心细节] + [温和收尾并留出下次伏笔]";
+    suggestedTrigger = "准备线下约会行程、约会中途冷场，或接近 2 小时氛围正佳时。";
+    suggestedSteps = [
+      "出发前提前想好 1 个轻松主活动 + 1 家备选安静店和预计结束时间",
+      "聊天中多做「停顿 2 秒 + 好奇追问感受」，允许舒适的短暂停顿",
+      "到家后 2 小时内发 1 条具体无压的正向反馈，巩固良好峰终记忆"
+    ];
+    suggestedSuccess = "见面后彼此感觉轻松充电，而不是紧绷疲惫，并自然期待下次见面。";
+  } else if (suggestedStage === "S5" || techniques.includes("NVC 感受与请求")) {
+    suggestedEssence = "把情绪化指责转译为「客观观察 + 真实感受 + 底层需要 + 具体小请求」。";
+    suggestedFormula = "[客观发生的事实] + [我此刻的感受] + [因为我看重某种需要] + [具体可执行的请求]";
+    suggestedTrigger = "感到委屈失望、遇到生活习惯分歧，或冲突升温准备沟通修复时。";
+    suggestedSteps = [
+      "若情绪 ≥ 7 分，先暂停 20 分钟降温并承诺具体回聊时间",
+      "去掉「你总是/你从不」，按公式写下 1 句平静坦诚的表达",
+      "沟通后共同约定 1 条可验证的小规则，记录进冲突修复协议"
+    ];
+    suggestedSuccess = "对方能听见你的感受而不是启动防御辩解，双方一起对抗问题。";
+  } else {
+    suggestedEssence = "提炼出这条素材中「平等尊重 + 可观察行动」的核心原则，落地为一个低成本微实验。";
+    suggestedFormula = "[具体适用场景] + [我的真实立场/感受] + [尊重彼此节奏的小动作]";
+    suggestedTrigger = "日常互动遇到与本条素材相似的困惑或沟通卡点时。";
+    suggestedSteps = [
+      "去掉夸张修辞，用自己的大白话把核心观点改写成 1 句口语",
+      "在「填空仿写实验室」为 1 个真实场景写好可执行版本",
+      "真实尝试 1 次后回来打卡记录对方反应与自己的体感"
+    ];
+    suggestedSuccess = "用起来真实不违和，且能让互动更清晰、更平等或更安心。";
+  }
+
   let summary = "";
   if (!txt.trim()) {
     summary = "请先粘贴文案或理论原文，再执行离线快筛。";
@@ -3125,9 +3422,9 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
   } else if (suggestedVerdict === "辩证取舍") {
     summary = `离线规则快筛同时看到了${riskHits.length ? `风险词（${riskHits.join("、")}）` : "待辨析表述"}${healthyHits.length ? `与健康信号（${healthyHits.join("、")}）` : ""}。建议剥离其中的绝对化或技巧外壳，只保留尊重双方边界与节奏的内核。`;
   } else if (suggestedVerdict === "值得吸收") {
-    summary = `离线规则快筛识别到多个健康关系关键词（${healthyHits.slice(0, 6).join("、")}），且未命中明显操控/焦虑诱导词。符合「真诚内核 + 平等边界」导向，建议结合自己的实际阶段改写成一句可执行动作。`;
+    summary = `离线规则快筛识别到多个健康关系关键词（${healthyHits.slice(0, 6).join("、")}），且未命中明显操控/焦虑诱导词。符合「真诚内核 + 平等边界」导向，建议套用下方公式与步骤做 1 次实操验证。`;
   } else {
-    summary = "离线规则快筛未命中明显的风险词或典型心理关键词。这并不代表它无效，建议结合下方的 3 个自检问题手动判断，或交给 AI 做更细致的语境拆解。";
+    summary = "离线规则快筛未命中明显的风险词或典型心理关键词。这并不代表它无效，建议结合下方的 3 个自检问题与骨架模板手动拆解，或交给 AI 做更细致的语境分析。";
   }
 
   const checkQuestions = [
@@ -3139,9 +3436,18 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
   return {
     riskHits,
     healthyHits,
+    techniques,
+    dimScores,
+    dimLabels,
+    dimValues,
     suggestedVerdict,
     suggestedAxioms,
     suggestedStage,
+    suggestedEssence,
+    suggestedFormula,
+    suggestedTrigger,
+    suggestedSteps,
+    suggestedSuccess,
     summary,
     checkQuestions
   };
@@ -3262,7 +3568,7 @@ ${this.sanitize(draftText)}
 
   buildTheoryAnalyzePrompt(note) {
     const axNames = (note.axioms || []).map((id) => getAxiomById(id)?.title).filter(Boolean).join("、") || "请帮我判断";
-    return `请基于「六大第一性原理公理」帮我深度拆解以下我收集的恋爱文案 / 理论观点（已脱敏）：
+    return `请基于「六大第一性原理公理」帮我深度拆解以下我收集的恋爱文案 / 理论观点（已脱敏），目标是让我既看懂本质，又能直接去实操：
 
 - 标题：${this.sanitize(note.title || note.kind || "未命名素材")}
 - 素材类型：${note.kind || "理论观点"} ｜ 适用阶段初判：${note.stage || "通用"}${note.source ? ` ｜ 来源：${this.sanitize(note.source)}` : ""}
@@ -3271,17 +3577,44 @@ ${this.sanitize(draftText)}
 【原文内容】
 ${this.sanitize(note.content || "")}
 
-请严格反对 PUA、操纵、冷暴力与刻板性别角色假设，按以下结构输出：
+请严格反对 PUA、操纵、冷暴力与刻板性别角色假设，按以下 6 部分输出：
 ### 1. 真伪与健康度评级
 （在「值得吸收 / 辩证取舍 / 警惕毒鸡汤或操控」中明确选一项，并给出 2 句核心理由）
-### 2. 底层心理机制与对应公理
-（拆解它到底为什么让人「听起来有道理」，对应哪条第一性原理公理）
-### 3. 适用阶段、前提条件与反噬风险
-（它在什么情况下有效、什么情况下会破坏安全感或造成自我消耗）
-### 4. 去油腻、可落地的 2 种自然改写或微行动
-- 版本 A：真诚平等表达 / 可执行小动作
-- 版本 B：边界更清晰的替代思路
-### 5. 一句话总结（可直接沉淀到「个人原则库」）`;
+### 2. 一句话精华
+（去掉修辞外壳，提炼出 1 句最核心、可直接记住的真相）
+### 3. 底层心理机制与对应公理
+（拆解它到底为什么让人「听起来有道理」或「哪里有毒」，对应哪条第一性原理公理）
+### 4. 可复用表达公式（带 \`[填空位]\`）
+（写成我套用就能用的公式，例如 \`[捕捉具体细节] + [复述情绪感受] + [轻松开放延展]\`）
+### 5. 适用边界与翻车预警
+（在什么情况下有效、什么情况下会显得油腻/讨好/越界或造成自我消耗）
+### 6. 去油腻示范仿写 & 3 步实操剧本
+- 仿写 A（日常自然版）：
+- 仿写 B（轻松升温/推进版）：
+- 仿写 C（清晰边界/替代版）：
+- **触发时机**：什么时候用
+- **执行步骤**：1) … 2) … 3) …
+- **验证标准**：怎么判断这次实操用对了`;
+  },
+
+  buildTheoryRoleplayPrompt(note) {
+    const a = note.analysis || {};
+    const essence = a.essence || a.coreInsight || "真诚平等地沟通并尊重彼此边界";
+    const formula = a.formula || "[捕捉细节] + [表达真实感受] + [轻松推进或立边界]";
+    const trigger = a.triggerWhen || `与「${note.title}」相关的常见互动场景`;
+    return `请你和我进行一轮专门练习某条恋爱精华的实战角色扮演。
+
+【本次要刻意练习的精华】
+- 主题：${this.sanitize(note.title || "自定义练习")}（阶段：${note.stage || "通用"}）
+- 一句话精华：${this.sanitize(essence)}
+- 可复用公式：${this.sanitize(formula)}
+- 触发场景：${this.sanitize(trigger)}
+
+【陪练规则】
+1. 请你扮演这个场景里真实、平等、普通的一方（不要刻意刁难，也不要无底线顺从）。
+2. 先用 1–2 句自然口语抛出现实开场，等我尝试套用上述精华/公式来回应。
+3. 每次只回复 1–3 句符合微信或面谈口吻的真实回应，不跳出角色说教。
+4. 当我说「结束复盘」时，请切换为第一性原理恋爱教练，评估我有没有真正用出这条精华（打分 0–100），指出 2 个亮点、2 个改进点和更自然的示范表达。`;
   },
 
   async chat(messages) {
@@ -3356,6 +3689,7 @@ const uiState = {
   theoryLibVerdict: "ALL",
   theoryLibAxiom: "ALL",
   theoryLibFavOnly: false,
+  theoryLibMastery: "ALL",
   practiceTab: "drills",
   drillFilter: "ALL",
   prepTab: "channel",
@@ -3376,6 +3710,7 @@ const uiState = {
   partnerCheckupDraft: { safety: 4, heard: 4, boundary: 4, fairness: 4, repair: 3, intimacy: 4, vision: 4, space: 4 },
   aiTab: "diagnose",
   roleplayScenarioId: "rp1",
+  customRoleplayScenario: null,
   roleplayMessages: [],
   roleplayFeedback: "",
   aiLastDiagnose: "",
@@ -4048,13 +4383,74 @@ function getVerdictTagClass(verdict) {
   return "";
 }
 
+function formatFormulaHtml(formula) {
+  const safe = escapeHtml(String(formula || ""));
+  return safe.replace(/\[([^\]]+)\]/g, '<span class="tag tag-accent" style="margin:1px 2px;font-weight:600;">[$1]</span>');
+}
+
+function renderMiniScoreBars(scan) {
+  return `
+    <div class="grid grid-2" style="gap:8px 16px;">
+      ${scan.dimLabels.map((lab, i) => {
+        const val = scan.dimValues[i] || 3;
+        const pct = (val / 5) * 100;
+        const fillCls = val >= 4 ? "" : val === 3 ? "caution" : "danger";
+        return `
+          <div>
+            <div class="row-between xs" style="margin-bottom:3px;"><span>${escapeHtml(lab)}</span><strong class="mono">${val}/5</strong></div>
+            <div class="progress-track"><div class="progress-fill ${fillCls}" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      }).join("")}
+    </div>
+  `;
+}
+
+function pushNoteToQuest(note) {
+  const st = /^S[0-5]$/.test(note.stage) ? note.stage : "S1";
+  const summaryAction = note.analysis?.essence || note.analysis?.myRewrite || note.title;
+  const q = {
+    id: uid("q"),
+    stage: st,
+    title: `实操：${note.title}`,
+    desc: String(summaryAction).slice(0, 72),
+    custom: true
+  };
+  appState.customQuests = Array.isArray(appState.customQuests) ? appState.customQuests : [];
+  appState.customQuests.unshift(q);
+  appState.pinnedQuests = [q.id, ...(appState.pinnedQuests || [])].slice(0, 4);
+  Store.save();
+  showToast("已推送并置顶到总览「今日微行动焦点」", "good");
+}
+
+function sendNoteToReview(note, logCtx = null) {
+  const a = note.analysis || {};
+  uiState.reviewEditId = null;
+  appState.ui.activeReviewDraft = {
+    mode: "deep",
+    type: note.stage === "S5" ? "伴侣冲突" : note.stage === "S3" ? "线下约会" : "线上聊天",
+    title: `实操验证：${note.title}`,
+    mood: 5,
+    facts: logCtx ? `${logCtx.date} 在「${logCtx.scene}」中实操了该条精华：${logCtx.note || ""}` : "",
+    story: logCtx ? `本次体感评级：${logCtx.rating}` : "",
+    axioms: (note.axioms || []).slice(),
+    biases: [],
+    nextExperiment: a.formula
+      ? `继续打磨公式：${a.formula}`
+      : (a.myRewrite || a.essence || "")
+  };
+  navigate("review", { reviewTab: "new", reviewMode: "deep" });
+}
+
 function renderTheoryLibraryTab(container) {
   const notes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
-  const worthyCount = notes.filter((n) => n.verdict === "值得吸收").length;
+  const worthyOrMixCount = notes.filter((n) => n.verdict === "值得吸收" || n.verdict === "辩证取舍").length;
   const riskCount = notes.filter((n) => n.verdict === "警惕毒鸡汤/操控").length;
-  const analyzedCount = notes.filter(
-    (n) => (n.analysis?.coreInsight || n.analysis?.myRewrite || n.aiAnalysis || "").trim().length > 0
-  ).length;
+  const practicedNotesCount = notes.filter((n) => {
+    const m = computeNoteMastery(n);
+    return m === "practicing" || m === "mastered";
+  }).length;
+  const totalLogsCount = notes.reduce((s, n) => s + (n.practiceLogs?.length || 0), 0);
 
   const editing = uiState.theoryLibEditId
     ? notes.find((n) => n.id === uiState.theoryLibEditId) || null
@@ -4069,9 +4465,19 @@ function renderTheoryLibraryTab(container) {
     tags: [],
     content: "",
     axioms: [],
-    analysis: { coreInsight: "", trapCheck: "", myRewrite: "" }
+    analysis: {
+      essence: "",
+      formula: "",
+      coreInsight: "",
+      trapCheck: "",
+      myRewrite: "",
+      triggerWhen: "",
+      actionSteps: [],
+      successSignal: ""
+    }
   };
   const selectedAxioms = new Set(draft.axioms || []);
+  const draftStepsText = (draft.analysis?.actionSteps || []).map((s) => s.text).join("\n");
   const kinds = ["文案金句", "理论观点", "文章/视频摘录", "反面教材"];
   const verdicts = ["待分析", "值得吸收", "辩证取舍", "警惕毒鸡汤/操控"];
   const stages = ["通用", "S0", "S1", "S2", "S3", "S4", "S5"];
@@ -4084,22 +4490,22 @@ function renderTheoryLibraryTab(container) {
           <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;">${notes.length}</div>
         </div>
         <div class="card">
-          <div class="xs muted">值得吸收</div>
-          <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--good);">${worthyCount}</div>
+          <div class="xs muted">值得吸收 / 辩证</div>
+          <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--good);">${worthyOrMixCount}</div>
         </div>
         <div class="card">
           <div class="xs muted">警惕毒鸡汤/操控</div>
           <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--danger);">${riskCount}</div>
         </div>
         <div class="card">
-          <div class="xs muted">已拆解内化</div>
-          <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--accent);">${analyzedCount}</div>
+          <div class="xs muted">已实操 / 掌握</div>
+          <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;color:var(--accent);">${practicedNotesCount} <span class="xs muted" style="font-weight:400;">· ${totalLogsCount}次打卡</span></div>
         </div>
       </div>
 
       <div class="row-between">
         <div class="note-strip small" style="flex:1;min-width:220px;">
-          收集看到的恋爱文案、书摘、视频观点或可疑话术，用<strong>六大第一性原理公理</strong>去伪存真：吸收内核，拆穿操控，改写成你自己的自然动作。
+          闭环路径：<strong>收集原文 → 5 层拆解精华与公式 → 填空仿写与步骤剧本 → 实战打卡与模拟对练 → 沉淀原则/复盘</strong>。
         </div>
         <button class="btn btn-primary" id="btn-tn-toggle-form" type="button">
           ${showForm && !editing ? "收起录入区" : "+ 收集新文案 / 理论"}
@@ -4109,85 +4515,121 @@ function renderTheoryLibraryTab(container) {
       ${showForm ? `
         <section class="card stack-sm" id="tn-composer-card">
           <div class="row-between">
-            <h2 class="section-title" style="margin:0;">${editing ? "编辑收集素材与拆解" : "收集新文案 / 理论并拆解"}</h2>
+            <h2 class="section-title" style="margin:0;">${editing ? "编辑收集素材与拆解剧本" : "收集新文案 / 理论 → 深度拆解"}</h2>
             <button class="btn btn-sm btn-ghost" id="btn-tn-cancel" type="button">取消</button>
           </div>
-          <form id="tn-form" class="stack-sm">
-            <div class="grid grid-3">
-              <div class="field">
-                <label for="tn-title">标题（概括这条素材）</label>
-                <input id="tn-title" type="text" required value="${escapeHtml(draft.title)}" placeholder="例如：别把倾听变成情绪垃圾桶" />
+          <form id="tn-form" class="stack">
+            <div class="stack-sm">
+              <div class="xs" style="color:var(--accent);font-weight:600;letter-spacing:0.04em;">PART A · 收集原文与离线快筛</div>
+              <div class="grid grid-3">
+                <div class="field">
+                  <label for="tn-title">标题（概括这条素材）</label>
+                  <input id="tn-title" type="text" required value="${escapeHtml(draft.title)}" placeholder="例如：别把倾听变成情绪垃圾桶" />
+                </div>
+                <div class="field">
+                  <label for="tn-kind">素材类型</label>
+                  <select id="tn-kind">
+                    ${kinds.map((k) => `<option value="${k}" ${draft.kind === k ? "selected" : ""}>${k}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tn-stage">适用阶段</label>
+                  <select id="tn-stage">
+                    ${stages.map((st) => `<option value="${st}" ${draft.stage === st ? "selected" : ""}>${st === "通用" ? "通用（全阶段）" : `${st} · ${getStageById(st).name}`}</option>`).join("")}
+                  </select>
+                </div>
               </div>
-              <div class="field">
-                <label for="tn-kind">素材类型</label>
-                <select id="tn-kind">
-                  ${kinds.map((k) => `<option value="${k}" ${draft.kind === k ? "selected" : ""}>${k}</option>`).join("")}
-                </select>
+
+              <div class="grid grid-3">
+                <div class="field">
+                  <label for="tn-source">来源备注（可选）</label>
+                  <input id="tn-source" type="text" value="${escapeHtml(draft.source || "")}" placeholder="如：小红书 / 某书第 3 章 / 播客" />
+                </div>
+                <div class="field">
+                  <label for="tn-verdict">健康度评级</label>
+                  <select id="tn-verdict">
+                    ${verdicts.map((v) => `<option value="${v}" ${draft.verdict === v ? "selected" : ""}>${v}</option>`).join("")}
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="tn-tags">标签（空格或逗号分隔）</label>
+                  <input id="tn-tags" type="text" value="${escapeHtml((draft.tags || []).join("，"))}" placeholder="例如：破冰，反PUA，边界" />
+                </div>
               </div>
+
               <div class="field">
-                <label for="tn-stage">适用阶段</label>
-                <select id="tn-stage">
-                  ${stages.map((st) => `<option value="${st}" ${draft.stage === st ? "selected" : ""}>${st === "通用" ? "通用（全阶段）" : `${st} · ${getStageById(st).name}`}</option>`).join("")}
-                </select>
+                <label for="tn-content">原文内容（文案 / 理论 / 观点摘录）</label>
+                <textarea id="tn-content" required style="min-height:100px;" placeholder="把你看到的那句话、那段理论或话术粘贴在这里…">${escapeHtml(draft.content || "")}</textarea>
+              </div>
+
+              <div class="row" style="gap:8px;">
+                <button class="btn btn-sm btn-primary" id="btn-tn-offline-scan" type="button">离线第一性原理深度快筛</button>
+                <span class="xs muted">纯本地规则分析 5 维得分与结构手法，并生成可填入的拆解与实操骨架（绝不覆盖你已填写的内容）。</span>
+              </div>
+              <div id="tn-scan-result"></div>
+
+              <div class="field">
+                <label>关联第一性原理公理（可多选）</label>
+                <div class="row" style="gap:6px;" id="tn-axiom-chips">
+                  ${AXIOMS.map((ax) => `
+                    <button class="chip-select ${selectedAxioms.has(ax.id) ? "selected" : ""}" data-tn-ax="${ax.id}" type="button">${escapeHtml(ax.title)}</button>
+                  `).join("")}
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-3">
-              <div class="field">
-                <label for="tn-source">来源备注（可选）</label>
-                <input id="tn-source" type="text" value="${escapeHtml(draft.source || "")}" placeholder="如：小红书 / 某书第 3 章 / 播客" />
-              </div>
-              <div class="field">
-                <label for="tn-verdict">健康度评级</label>
-                <select id="tn-verdict">
-                  ${verdicts.map((v) => `<option value="${v}" ${draft.verdict === v ? "selected" : ""}>${v}</option>`).join("")}
-                </select>
-              </div>
-              <div class="field">
-                <label for="tn-tags">标签（空格或逗号分隔）</label>
-                <input id="tn-tags" type="text" value="${escapeHtml((draft.tags || []).join("，"))}" placeholder="例如：破冰，反PUA，边界" />
-              </div>
-            </div>
+            <div class="stack-sm" style="padding-top:12px;border-top:1px solid var(--border);">
+              <div class="xs" style="color:var(--accent);font-weight:600;letter-spacing:0.04em;">PART B · 5 层精华拆解与实操剧本</div>
 
-            <div class="field">
-              <label for="tn-content">原文内容（文案 / 理论 / 观点摘录）</label>
-              <textarea id="tn-content" required style="min-height:108px;" placeholder="把你看到的那句话、那段理论或话术粘贴在这里…">${escapeHtml(draft.content || "")}</textarea>
-            </div>
-
-            <div class="row" style="gap:8px;">
-              <button class="btn btn-sm" id="btn-tn-offline-scan" type="button">离线第一性原理快筛</button>
-              <span class="xs muted">纯本地规则初筛（零联网），自动识别操控风险词并推荐评级、阶段与关联公理。</span>
-            </div>
-            <div id="tn-scan-result"></div>
-
-            <div class="field">
-              <label>关联第一性原理公理（可多选）</label>
-              <div class="row" style="gap:6px;" id="tn-axiom-chips">
-                ${AXIOMS.map((ax) => `
-                  <button class="chip-select ${selectedAxioms.has(ax.id) ? "selected" : ""}" data-tn-ax="${ax.id}" type="button">${escapeHtml(ax.title)}</button>
-                `).join("")}
-              </div>
-            </div>
-
-            <div class="grid grid-2">
               <div class="field">
-                <label for="tn-core">底层机制 / 核心亮点（为什么有道理或为什么有毒）</label>
-                <textarea id="tn-core" placeholder="剥离表面修辞，写下它背后触动的心理机制…">${escapeHtml(draft.analysis?.coreInsight || "")}</textarea>
+                <label for="tn-essence">① 一句话精华（剥离修辞后真正有用的核心真相）</label>
+                <input id="tn-essence" type="text" value="${escapeHtml(draft.analysis?.essence || "")}" placeholder="例如：聊天不是表演段子，而是让对方的具体感受被准确接住。" />
               </div>
-              <div class="field">
-                <label for="tn-trap">前提条件与风险边界（什么时候不能照搬）</label>
-                <textarea id="tn-trap" placeholder="例如：只适合已有安全感的伴侣期，初识期使用会越界…">${escapeHtml(draft.analysis?.trapCheck || "")}</textarea>
-              </div>
-            </div>
 
-            <div class="field">
-              <label for="tn-rewrite">我的自然改写 / 可执行微动作</label>
-              <textarea id="tn-rewrite" style="min-height:70px;" placeholder="把它翻译成你平时真实、真诚、不油腻的说话方式或具体行动…">${escapeHtml(draft.analysis?.myRewrite || "")}</textarea>
+              <div class="field">
+                <label for="tn-formula">② 可复用公式（用 [方括号] 标出可替换填空位）</label>
+                <input id="tn-formula" type="text" value="${escapeHtml(draft.analysis?.formula || "")}" placeholder="例如：[捕捉对方具体细节] + [复述情绪感受] + [轻松开放延展]" />
+              </div>
+
+              <div class="grid grid-2">
+                <div class="field">
+                  <label for="tn-core">③ 底层心理机制（为什么有道理 / 为什么有毒）</label>
+                  <textarea id="tn-core" placeholder="写下它背后触动的心理机制…">${escapeHtml(draft.analysis?.coreInsight || "")}</textarea>
+                </div>
+                <div class="field">
+                  <label for="tn-trap">④ 适用边界与翻车预警（什么时候不能照搬）</label>
+                  <textarea id="tn-trap" placeholder="例如：只适合已有安全感的阶段，滥用会显得讨好或油腻…">${escapeHtml(draft.analysis?.trapCheck || "")}</textarea>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="tn-rewrite">⑤ 我的自然改写示范（用平时真实不油腻的口语说一遍）</label>
+                <textarea id="tn-rewrite" style="min-height:68px;" placeholder="把这条精华翻译成你会真正发出口的一句话或动作…">${escapeHtml(draft.analysis?.myRewrite || "")}</textarea>
+              </div>
+
+              <div class="card-flat stack-sm">
+                <div class="xs muted" style="font-weight:600;">实操剧本（让精华真正落地）</div>
+                <div class="grid grid-2">
+                  <div class="field">
+                    <label for="tn-trigger">触发时机（什么情境下掏出来用）</label>
+                    <input id="tn-trigger" type="text" value="${escapeHtml(draft.analysis?.triggerWhen || "")}" placeholder="例如：对方刚吐槽完加班或回复偏短时" />
+                  </div>
+                  <div class="field">
+                    <label for="tn-success">验证标准（怎么判断这次实操用对了）</label>
+                    <input id="tn-success" type="text" value="${escapeHtml(draft.analysis?.successSignal || "")}" placeholder="例如：对方回复变具体且气氛更放松" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="tn-steps">实操执行步骤（每行写 1 步，保存后可在卡片直接勾选打卡）</label>
+                  <textarea id="tn-steps" style="min-height:78px;" placeholder="第一步：先圈出对方话里的 1 个情绪词或细节&#10;第二步：套用公式发 1 句自然回应&#10;第三步：观察对方是否主动补充或反问">${escapeHtml(draftStepsText)}</textarea>
+                </div>
+              </div>
             </div>
 
             <div class="row" style="padding-top:4px;gap:8px;">
               <button class="btn btn-primary" type="submit">${editing ? "保存修改" : "保存笔记"}</button>
-              <button class="btn" id="btn-tn-save-ai" type="button">保存并 AI 深度拆解 / 复制 Prompt</button>
+              <button class="btn" id="btn-tn-save-practice" type="button">保存并立即进入实操台</button>
+              <button class="btn" id="btn-tn-save-ai" type="button">保存并 AI 深度拆解</button>
               <button class="btn btn-ghost" id="btn-tn-cancel-bottom" type="button">取消</button>
             </div>
           </form>
@@ -4196,8 +4638,15 @@ function renderTheoryLibraryTab(container) {
 
       <section class="card stack-sm">
         <div class="row-between" style="gap:10px;">
-          <input id="tn-search" type="text" value="${escapeHtml(uiState.theoryLibSearch)}" placeholder="搜索标题、原文、来源、拆解或标签…" aria-label="搜索已收集的文案与理论" style="flex:1;min-width:200px;" />
+          <input id="tn-search" type="text" value="${escapeHtml(uiState.theoryLibSearch)}" placeholder="搜索标题、原文、公式、精华、来源或标签…" aria-label="搜索已收集的文案与理论" style="flex:1;min-width:200px;" />
           <div class="row" style="gap:8px;">
+            <select id="tn-f-mastery" aria-label="按掌握进度筛选" style="width:auto;">
+              <option value="ALL" ${uiState.theoryLibMastery === "ALL" ? "selected" : ""}>全部进度</option>
+              <option value="collected" ${uiState.theoryLibMastery === "collected" ? "selected" : ""}>仅收集</option>
+              <option value="analyzed" ${uiState.theoryLibMastery === "analyzed" ? "selected" : ""}>已拆解精华</option>
+              <option value="practicing" ${uiState.theoryLibMastery === "practicing" ? "selected" : ""}>实操中</option>
+              <option value="mastered" ${uiState.theoryLibMastery === "mastered" ? "selected" : ""}>已内化掌握</option>
+            </select>
             <select id="tn-f-verdict" aria-label="按评级筛选" style="width:auto;">
               <option value="ALL">全部评级</option>
               ${verdicts.map((v) => `<option value="${v}" ${uiState.theoryLibVerdict === v ? "selected" : ""}>${v}</option>`).join("")}
@@ -4220,7 +4669,6 @@ function renderTheoryLibraryTab(container) {
     </div>
   `;
 
-  // Toggle composer
   container.querySelector("#btn-tn-toggle-form").addEventListener("click", () => {
     if (uiState.theoryLibEditId) {
       uiState.theoryLibEditId = null;
@@ -4266,14 +4714,28 @@ function renderTheoryLibraryTab(container) {
         <div class="note-strip ${stripTone} stack-sm">
           <div class="row-between">
             <div class="row" style="gap:6px;">
-              <strong class="small">离线快筛结果：</strong>
+              <strong class="small">离线深度快筛：</strong>
               <span class="tag ${verdictCls}">${escapeHtml(scan.suggestedVerdict)}</span>
               <span class="tag">推荐阶段：${escapeHtml(scan.suggestedStage)}</span>
               <span class="tag tag-accent">${escapeHtml(axNames)}</span>
             </div>
-            <button class="btn btn-sm btn-primary" id="btn-tn-apply-scan" type="button">一键应用推荐</button>
+            <div class="row" style="gap:6px;">
+              <button class="btn btn-sm" id="btn-tn-apply-scan" type="button">应用评级/阶段/公理</button>
+              <button class="btn btn-sm btn-primary" id="btn-tn-fill-skeleton" type="button">一键填入拆解与实操骨架</button>
+            </div>
           </div>
+          ${renderMiniScoreBars(scan)}
+          ${scan.techniques.length ? `
+            <div class="row" style="gap:6px;">
+              <span class="xs muted" style="font-weight:600;">识别到的结构手法：</span>
+              ${scan.techniques.map((t) => `<span class="tag ${/警示/.test(t) ? "tag-danger" : "tag-good"}">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          ` : ""}
           <div class="small">${escapeHtml(scan.summary)}</div>
+          <div class="card-flat small stack-sm">
+            <div><strong>推荐公式：</strong>${formatFormulaHtml(scan.suggestedFormula)}</div>
+            <div class="xs secondary"><strong>推荐实操步骤：</strong>${scan.suggestedSteps.map((s, i) => `${i + 1}) ${escapeHtml(s)}`).join(" ｜ ")}</div>
+          </div>
           <div class="xs secondary">
             <strong>3 个自检问题：</strong>
             <ul style="margin:4px 0 0;padding-left:18px;">
@@ -4296,6 +4758,29 @@ function renderTheoryLibraryTab(container) {
         });
         showToast("已应用推荐评级、阶段与关联公理", "good");
       });
+
+      resBox.querySelector("#btn-tn-fill-skeleton").addEventListener("click", () => {
+        const fillIfEmpty = (sel, val) => {
+          const el = container.querySelector(sel);
+          if (el && !el.value.trim() && val) el.value = val;
+        };
+        container.querySelector("#tn-verdict").value = scan.suggestedVerdict;
+        container.querySelector("#tn-stage").value = scan.suggestedStage;
+        if (scan.suggestedVerdict === "警惕毒鸡汤/操控") {
+          container.querySelector("#tn-kind").value = "反面教材";
+        }
+        selectedAxioms.clear();
+        scan.suggestedAxioms.forEach((id) => selectedAxioms.add(id));
+        container.querySelectorAll("[data-tn-ax]").forEach((chip) => {
+          chip.classList.toggle("selected", selectedAxioms.has(chip.dataset.tnAx));
+        });
+        fillIfEmpty("#tn-essence", scan.suggestedEssence);
+        fillIfEmpty("#tn-formula", scan.suggestedFormula);
+        fillIfEmpty("#tn-trigger", scan.suggestedTrigger);
+        fillIfEmpty("#tn-steps", scan.suggestedSteps.join("\n"));
+        fillIfEmpty("#tn-success", scan.suggestedSuccess);
+        showToast("已填入空白处的拆解与实操骨架（未覆盖已有内容）", "good");
+      });
     });
 
     const collectAndSave = () => {
@@ -4306,12 +4791,20 @@ function renderTheoryLibraryTab(container) {
         return null;
       }
       const tagsRaw = container.querySelector("#tn-tags").value;
-      const tags = tagsRaw
-        .split(/[,，\s]+/)
-        .map((t) => t.trim())
-        .filter(Boolean)
-        .slice(0, 8);
-      const item = {
+      const tags = tagsRaw.split(/[,，\s]+/).map((t) => t.trim()).filter(Boolean).slice(0, 8);
+      const oldStepsMap = {};
+      (editing?.analysis?.actionSteps || []).forEach((s) => { oldStepsMap[s.text] = s; });
+      const stepsRaw = container.querySelector("#tn-steps").value
+        .split(/\r?\n/)
+        .map((s) => s.replace(/^[-*\d.)、\s]+/, "").trim())
+        .filter(Boolean);
+      const actionSteps = stepsRaw.map((txt) => (
+        oldStepsMap[txt]
+          ? { ...oldStepsMap[txt] }
+          : { id: uid("st"), text: txt, done: false }
+      ));
+
+      const item = normalizeTheoryNote({
         id: editing ? editing.id : uid("tn"),
         title,
         kind: container.querySelector("#tn-kind").value,
@@ -4322,14 +4815,23 @@ function renderTheoryLibraryTab(container) {
         content,
         axioms: Array.from(selectedAxioms),
         analysis: {
+          essence: container.querySelector("#tn-essence").value.trim(),
+          formula: container.querySelector("#tn-formula").value.trim(),
           coreInsight: container.querySelector("#tn-core").value.trim(),
           trapCheck: container.querySelector("#tn-trap").value.trim(),
-          myRewrite: container.querySelector("#tn-rewrite").value.trim()
+          myRewrite: container.querySelector("#tn-rewrite").value.trim(),
+          triggerWhen: container.querySelector("#tn-trigger").value.trim(),
+          actionSteps,
+          successSignal: container.querySelector("#tn-success").value.trim()
         },
+        practiceVars: editing ? (editing.practiceVars || []) : [],
+        practiceLogs: editing ? (editing.practiceLogs || []) : [],
         aiAnalysis: editing ? (editing.aiAnalysis || "") : "",
         favorite: editing ? !!editing.favorite : false,
+        mastery: editing ? editing.mastery : "collected",
         date: editing ? (editing.date || todayStr()) : todayStr()
-      };
+      });
+
       appState.theoryNotes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
       if (editing) {
         const idx = appState.theoryNotes.findIndex((x) => x.id === editing.id);
@@ -4347,8 +4849,15 @@ function renderTheoryLibraryTab(container) {
       e.preventDefault();
       const saved = collectAndSave();
       if (!saved) return;
-      showToast(editing ? "素材已更新" : "已保存到你的文案理论库", "good");
+      showToast(editing ? "素材与实操剧本已更新" : "已保存到文案理论库", "good");
       renderTheory(document.getElementById("main-content"));
+    });
+
+    container.querySelector("#btn-tn-save-practice").addEventListener("click", () => {
+      const saved = collectAndSave();
+      if (!saved) return;
+      renderTheory(document.getElementById("main-content"));
+      openTheoryPracticeModal(saved, "rewrite");
     });
 
     container.querySelector("#btn-tn-save-ai").addEventListener("click", () => {
@@ -4362,28 +4871,27 @@ function renderTheoryLibraryTab(container) {
   const listWrap = container.querySelector("#tn-list-wrap");
   renderTheoryNotesList(listWrap);
 
-  // Focus-safe search handler: re-renders ONLY #tn-list-wrap
   container.querySelector("#tn-search").addEventListener("input", (e) => {
     uiState.theoryLibSearch = e.target.value;
     renderTheoryNotesList(listWrap);
   });
-
+  container.querySelector("#tn-f-mastery").addEventListener("change", (e) => {
+    uiState.theoryLibMastery = e.target.value;
+    renderTheoryNotesList(listWrap);
+  });
   container.querySelector("#tn-f-verdict").addEventListener("change", (e) => {
     uiState.theoryLibVerdict = e.target.value;
     renderTheoryNotesList(listWrap);
   });
-
   container.querySelector("#tn-f-axiom").addEventListener("change", (e) => {
     uiState.theoryLibAxiom = e.target.value;
     renderTheoryNotesList(listWrap);
   });
-
   container.querySelector("#btn-tn-fav-filter").addEventListener("click", (e) => {
     uiState.theoryLibFavOnly = !uiState.theoryLibFavOnly;
     e.currentTarget.classList.toggle("selected", uiState.theoryLibFavOnly);
     renderTheoryNotesList(listWrap);
   });
-
   container.querySelectorAll("[data-tn-fkind]").forEach((btn) => {
     btn.addEventListener("click", () => {
       uiState.theoryLibKind = btn.dataset.tnFkind;
@@ -4399,6 +4907,8 @@ function renderTheoryNotesList(wrap) {
   const all = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
   const q = (uiState.theoryLibSearch || "").trim().toLowerCase();
   const filtered = all.filter((n) => {
+    const m = computeNoteMastery(n);
+    if (uiState.theoryLibMastery !== "ALL" && m !== uiState.theoryLibMastery) return false;
     if (uiState.theoryLibKind !== "ALL" && n.kind !== uiState.theoryLibKind) return false;
     if (uiState.theoryLibVerdict !== "ALL" && n.verdict !== uiState.theoryLibVerdict) return false;
     if (uiState.theoryLibAxiom !== "ALL" && !(n.axioms || []).includes(uiState.theoryLibAxiom)) return false;
@@ -4406,8 +4916,11 @@ function renderTheoryNotesList(wrap) {
     if (q) {
       const hay = [
         n.title, n.source, n.content, n.kind, n.verdict, n.stage,
-        n.analysis?.coreInsight, n.analysis?.trapCheck, n.analysis?.myRewrite,
-        n.aiAnalysis, ...(n.tags || [])
+        n.analysis?.essence, n.analysis?.formula, n.analysis?.coreInsight,
+        n.analysis?.trapCheck, n.analysis?.myRewrite, n.analysis?.triggerWhen,
+        n.analysis?.successSignal, n.aiAnalysis, ...(n.tags || []),
+        ...(n.analysis?.actionSteps || []).map((s) => s.text),
+        ...(n.practiceVars || []).map((v) => `${v.scene} ${v.text}`)
       ].join(" ").toLowerCase();
       if (!hay.includes(q)) return false;
     }
@@ -4418,15 +4931,24 @@ function renderTheoryNotesList(wrap) {
     wrap.innerHTML = `
       <section class="card" style="text-align:center;padding:38px 20px;">
         <h3 class="serif" style="margin:0 0 8px;">${all.length ? "没有匹配的素材" : "还没有收集任何文案或理论"}</h3>
-        <p class="small muted" style="margin:0;">${all.length ? "试试清空搜索关键词或放宽筛选条件。" : "点击上方「+ 收集新文案 / 理论」，把看到的好句子或需要拆穿的套路存下来吧。"}</p>
+        <p class="small muted" style="margin:0;">${all.length ? "试试清空搜索关键词或放宽筛选条件。" : "点击上方「+ 收集新文案 / 理论」，把看到的好句子或需要拆穿的套路存下来并转成实操吧。"}</p>
       </section>
     `;
     return;
   }
 
   wrap.innerHTML = filtered.map((n) => {
+    const a = n.analysis || {};
     const vCls = getVerdictTagClass(n.verdict);
-    const hasInsight = !!(n.analysis?.coreInsight || n.analysis?.trapCheck || n.analysis?.myRewrite);
+    const mLevel = computeNoteMastery(n);
+    const mMeta = getMasteryMeta(mLevel);
+    const logCount = n.practiceLogs?.length || 0;
+    const varCount = n.practiceVars?.length || 0;
+    const steps = a.actionSteps || [];
+    const doneSteps = steps.filter((s) => s.done).length;
+    const hasDissection = !!(a.essence || a.formula || a.coreInsight || a.trapCheck);
+    const hasPlaybook = !!(a.triggerWhen || steps.length || a.successSignal || a.myRewrite);
+
     return `
       <article class="card stack-sm" data-note-card="${escapeHtml(n.id)}">
         <div class="row-between">
@@ -4434,6 +4956,7 @@ function renderTheoryNotesList(wrap) {
             <span class="tag">${escapeHtml(n.kind)}</span>
             <span class="tag ${vCls}">${escapeHtml(n.verdict || "待分析")}</span>
             <span class="tag tag-accent">${escapeHtml(n.stage || "通用")}</span>
+            <span class="tag ${mMeta.cls}">${escapeHtml(mMeta.label)}${logCount ? ` · ${logCount}次` : ""}</span>
             <span class="xs muted mono">${escapeHtml(n.date || "")}</span>
             ${n.source ? `<span class="xs muted">· ${escapeHtml(n.source)}</span>` : ""}
           </div>
@@ -4450,16 +4973,44 @@ function renderTheoryNotesList(wrap) {
           <div class="small" style="white-space:pre-wrap;color:var(--text-main);">${escapeHtml(n.content)}</div>
         </div>
 
-        ${hasInsight ? `
+        ${hasDissection ? `
           <div class="stack-sm">
-            ${n.analysis?.coreInsight ? `<div class="small"><strong>底层机制 / 核心亮点：</strong>${escapeHtml(n.analysis.coreInsight)}</div>` : ""}
-            ${n.analysis?.trapCheck ? `<div class="small secondary"><strong>前提与风险边界：</strong>${escapeHtml(n.analysis.trapCheck)}</div>` : ""}
-            ${n.analysis?.myRewrite ? `
+            ${a.essence ? `<div class="small"><strong>一句话精华：</strong><span style="color:var(--text-main);font-weight:600;">${escapeHtml(a.essence)}</span></div>` : ""}
+            ${a.formula ? `
               <div class="note-strip ${n.verdict === "警惕毒鸡汤/操控" ? "warm" : ""} row-between" style="align-items:flex-start;">
-                <div class="small" style="flex:1;min-width:180px;"><strong>我的自然改写 / 微动作：</strong>${escapeHtml(n.analysis.myRewrite)}</div>
+                <div class="small" style="flex:1;min-width:180px;"><strong>可复用公式：</strong>${formatFormulaHtml(a.formula)}</div>
+                <button class="btn btn-sm btn-ghost" data-tn-copy-fm="${escapeHtml(n.id)}" type="button">复制公式</button>
+              </div>
+            ` : ""}
+            ${a.coreInsight ? `<div class="small secondary"><strong>底层机制：</strong>${escapeHtml(a.coreInsight)}</div>` : ""}
+            ${a.trapCheck ? `<div class="small secondary"><strong>边界与翻车预警：</strong>${escapeHtml(a.trapCheck)}</div>` : ""}
+          </div>
+        ` : ""}
+
+        ${hasPlaybook ? `
+          <div class="card-flat stack-sm">
+            <div class="row-between">
+              <span class="xs muted" style="font-weight:600;">实操剧本速览${steps.length ? `（步骤 ${doneSteps}/${steps.length}）` : ""}</span>
+              <span class="xs muted mono">仿写句 ${varCount} · 实战打卡 ${logCount}</span>
+            </div>
+            ${a.triggerWhen ? `<div class="xs"><strong>触发时机：</strong>${escapeHtml(a.triggerWhen)}</div>` : ""}
+            ${steps.length ? `
+              <div class="stack-sm" style="gap:6px;">
+                ${steps.map((st) => `
+                  <label class="checkbox-row ${st.done ? "done" : ""}" style="padding:7px 10px;">
+                    <input type="checkbox" data-tn-step-note="${escapeHtml(n.id)}" data-tn-step-id="${escapeHtml(st.id)}" ${st.done ? "checked" : ""} />
+                    <span class="chk-title small">${escapeHtml(st.text)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            ` : ""}
+            ${a.myRewrite ? `
+              <div class="row-between" style="gap:8px;padding-top:4px;border-top:1px solid var(--border);">
+                <div class="small" style="flex:1;min-width:180px;"><strong>自然改写示范：</strong>${escapeHtml(a.myRewrite)}</div>
                 <button class="btn btn-sm btn-ghost" data-tn-copy-rw="${escapeHtml(n.id)}" type="button">复制</button>
               </div>
             ` : ""}
+            ${a.successSignal ? `<div class="xs" style="color:var(--good);"><strong>验证标准：</strong>${escapeHtml(a.successSignal)}</div>` : ""}
           </div>
         ` : ""}
 
@@ -4480,10 +5031,12 @@ function renderTheoryNotesList(wrap) {
         ` : ""}
 
         <div class="row" style="padding-top:8px;border-top:1px solid var(--border);gap:6px;">
-          <button class="btn btn-sm" data-tn-scan="${escapeHtml(n.id)}" type="button">离线快筛</button>
-          <button class="btn btn-sm btn-primary" data-tn-ai="${escapeHtml(n.id)}" type="button">AI 深度拆解 / 复制 Prompt</button>
-          <button class="btn btn-sm" data-tn-principle="${escapeHtml(n.id)}" type="button">沉淀为个人原则</button>
-          <button class="btn btn-sm btn-ghost" data-tn-polish="${escapeHtml(n.id)}" type="button">去润色</button>
+          <button class="btn btn-sm btn-primary" data-tn-practice="${escapeHtml(n.id)}" type="button">按精华去实操</button>
+          <button class="btn btn-sm" data-tn-ai="${escapeHtml(n.id)}" type="button">AI 深度拆解 / Prompt</button>
+          <button class="btn btn-sm" data-tn-quest="${escapeHtml(n.id)}" type="button">推送到今日微行动</button>
+          <button class="btn btn-sm" data-tn-review="${escapeHtml(n.id)}" type="button">实战后去复盘</button>
+          <button class="btn btn-sm btn-ghost" data-tn-principle="${escapeHtml(n.id)}" type="button">沉淀原则</button>
+          <button class="btn btn-sm btn-ghost" data-tn-scan="${escapeHtml(n.id)}" type="button">快筛</button>
           <button class="btn btn-sm btn-ghost" data-tn-edit="${escapeHtml(n.id)}" type="button">编辑</button>
           <button class="btn btn-sm btn-ghost" data-tn-del="${escapeHtml(n.id)}" type="button" style="color:var(--danger);">删除</button>
         </div>
@@ -4503,6 +5056,19 @@ function renderTheoryNotesList(wrap) {
     });
   });
 
+  wrap.querySelectorAll("[data-tn-step-id]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const n = findNote(chk.dataset.tnStepNote);
+      const st = n?.analysis?.actionSteps?.find((s) => s.id === chk.dataset.tnStepId);
+      if (!n || !st) return;
+      st.done = chk.checked;
+      n.mastery = computeNoteMastery(n);
+      Store.save();
+      renderTheoryLibraryTab(document.getElementById("theory-body"));
+      if (st.done) showToast("已完成 1 步实操动作", "good");
+    });
+  });
+
   wrap.querySelectorAll("[data-tn-copy-raw]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const n = findNote(btn.dataset.tnCopyRaw);
@@ -4510,10 +5076,17 @@ function renderTheoryNotesList(wrap) {
     });
   });
 
+  wrap.querySelectorAll("[data-tn-copy-fm]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnCopyFm);
+      if (n?.analysis?.formula) copyToClipboard(n.analysis.formula, "已复制可复用公式");
+    });
+  });
+
   wrap.querySelectorAll("[data-tn-copy-rw]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const n = findNote(btn.dataset.tnCopyRw);
-      if (n?.analysis?.myRewrite) copyToClipboard(n.analysis.myRewrite, "已复制改写表达");
+      if (n?.analysis?.myRewrite) copyToClipboard(n.analysis.myRewrite, "已复制自然改写示范");
     });
   });
 
@@ -4533,14 +5106,22 @@ function renderTheoryNotesList(wrap) {
       slot.innerHTML = `
         <div class="note-strip ${scan.suggestedVerdict === "警惕毒鸡汤/操控" ? "warm" : ""} stack-sm">
           <div class="row" style="gap:6px;">
-            <strong class="small">离线快筛：</strong>
+            <strong class="small">离线深度快筛：</strong>
             <span class="tag ${getVerdictTagClass(scan.suggestedVerdict)}">${escapeHtml(scan.suggestedVerdict)}</span>
             <span class="tag">建议阶段 ${escapeHtml(scan.suggestedStage)}</span>
             <span class="tag tag-accent">${escapeHtml(axNames)}</span>
           </div>
+          ${renderMiniScoreBars(scan)}
           <div class="small">${escapeHtml(scan.summary)}</div>
         </div>
       `;
+    });
+  });
+
+  wrap.querySelectorAll("[data-tn-practice]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnPractice);
+      if (n) openTheoryPracticeModal(n, "rewrite");
     });
   });
 
@@ -4548,6 +5129,20 @@ function renderTheoryNotesList(wrap) {
     btn.addEventListener("click", () => {
       const n = findNote(btn.dataset.tnAi);
       if (n) openTheoryAnalyzeModal(n);
+    });
+  });
+
+  wrap.querySelectorAll("[data-tn-quest]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnQuest);
+      if (n) pushNoteToQuest(n);
+    });
+  });
+
+  wrap.querySelectorAll("[data-tn-review]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnReview);
+      if (n) sendNoteToReview(n);
     });
   });
 
@@ -4560,27 +5155,17 @@ function renderTheoryNotesList(wrap) {
         : n.kind === "文案金句"
           ? "有效表达灵感"
           : "核心原则";
-      const text = (n.analysis?.myRewrite || n.analysis?.coreInsight || n.content || "").trim();
+      const text = (n.analysis?.essence || n.analysis?.myRewrite || n.analysis?.coreInsight || n.content || "").trim();
       appState.principles.unshift({
         id: uid("pr"),
         category,
-        text: n.kind === "反面教材" && !n.analysis?.myRewrite ? `警惕：${text}` : text,
+        text: n.kind === "反面教材" && !n.analysis?.essence && !n.analysis?.myRewrite ? `警惕：${text}` : text,
         axiom: (n.axioms || [])[0] || "",
         pinned: true,
         date: todayStr()
       });
       Store.save();
       showToast(`已沉淀至个人原则库「${category}」`, "good");
-    });
-  });
-
-  wrap.querySelectorAll("[data-tn-polish]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const n = findNote(btn.dataset.tnPolish);
-      if (!n) return;
-      uiState.aiPolishDraft = n.analysis?.myRewrite || n.content;
-      uiState.aiPolishGoal = "去油腻、改成平等真诚的日常表达";
-      openAIModal("polish");
     });
   });
 
@@ -4614,6 +5199,324 @@ function renderTheoryNotesList(wrap) {
   });
 }
 
+function openTheoryPracticeModal(note, initialTab = "rewrite") {
+  let activeTab = initialTab;
+  const scenes = ["初识破冰", "微信续聊", "邀约见面", "线下约会", "设立边界", "伴侣沟通"];
+  const refreshLibraryBehind = () => {
+    if (uiState.route === "theory" && uiState.theoryTab === "library") {
+      renderTheoryLibraryTab(document.getElementById("theory-body"));
+    }
+  };
+
+  const renderInner = (dlg) => {
+    const a = note.analysis || {};
+    const mMeta = getMasteryMeta(computeNoteMastery(note));
+    const vars = Array.isArray(note.practiceVars) ? note.practiceVars : [];
+    const logs = Array.isArray(note.practiceLogs) ? note.practiceLogs : [];
+    const steps = Array.isArray(a.actionSteps) ? a.actionSteps : [];
+    const formulaText = a.formula || "[捕捉具体细节] + [表达真实感受] + [轻松推进或立边界]";
+
+    dlg.innerHTML = `
+      <div class="modal-head">
+        <div style="min-width:0;">
+          <div class="row" style="gap:6px;">
+            <h2 class="serif" style="margin:0;">按精华去实操</h2>
+            <span class="tag ${mMeta.cls}">${escapeHtml(mMeta.label)}</span>
+          </div>
+          <div class="xs muted" style="margin-top:2px;">${escapeHtml(note.title)}</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+      </div>
+      <div class="modal-body stack-sm">
+        <div class="tab-strip" style="margin-bottom:4px;">
+          <button class="tab-btn ${activeTab === "rewrite" ? "active" : ""}" data-tp-tab="rewrite" type="button">填空仿写实验室 (${vars.length})</button>
+          <button class="tab-btn ${activeTab === "playbook" ? "active" : ""}" data-tp-tab="playbook" type="button">实操剧本与打卡 (${logs.length})</button>
+          <button class="tab-btn ${activeTab === "sim" ? "active" : ""}" data-tp-tab="sim" type="button">带着精华模拟对练</button>
+        </div>
+        <div id="tp-body" class="stack-sm"></div>
+      </div>
+    `;
+
+    dlg.querySelectorAll("[data-close-modal]").forEach((b) => b.addEventListener("click", closeModal));
+    dlg.querySelectorAll("[data-tp-tab]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tpTab;
+        renderInner(dlg);
+      });
+    });
+
+    const body = dlg.querySelector("#tp-body");
+
+    if (activeTab === "rewrite") {
+      body.innerHTML = `
+        <div class="note-strip ${note.verdict === "警惕毒鸡汤/操控" ? "warm" : ""} stack-sm">
+          ${a.essence ? `<div class="small"><strong>一句话精华：</strong>${escapeHtml(a.essence)}</div>` : ""}
+          <div class="small"><strong>可复用公式：</strong>${formatFormulaHtml(formulaText)}</div>
+          ${a.triggerWhen ? `<div class="xs secondary"><strong>适用触发：</strong>${escapeHtml(a.triggerWhen)}</div>` : ""}
+          ${a.trapCheck ? `<div class="xs secondary"><strong>翻车预警：</strong>${escapeHtml(a.trapCheck)}</div>` : ""}
+        </div>
+
+        <form id="tp-var-form" class="card-flat stack-sm">
+          <div class="row-between">
+            <label for="tp-var-scene" class="xs muted" style="font-weight:600;">按公式写一句你真实场景会说的话</label>
+            <select id="tp-var-scene" aria-label="套用场景" style="width:auto;">
+              ${scenes.map((s) => `<option value="${s}">${s}</option>`).join("")}
+            </select>
+          </div>
+          <textarea id="tp-var-text" aria-label="按公式仿写的实战句" required placeholder="把上面的 [方括号] 替换成你自己的具体场景与自然口语…"></textarea>
+          <div class="row" style="gap:8px;">
+            <button class="btn btn-primary btn-sm" type="submit">保存到实战仿写句库</button>
+            <button class="btn btn-sm" id="tp-var-polish" type="button">送去 AI 润色 / 复制 Prompt</button>
+          </div>
+        </form>
+
+        <div class="stack-sm">
+          <div class="xs muted" style="font-weight:600;">已沉淀的实战仿写 (${vars.length})</div>
+          ${vars.length ? vars.map((v) => `
+            <div class="card-flat stack-sm">
+              <div class="row-between">
+                <div class="row" style="gap:6px;">
+                  <span class="tag tag-accent">${escapeHtml(v.scene)}</span>
+                  <span class="xs muted mono">${escapeHtml(v.date)}</span>
+                </div>
+                <div class="row" style="gap:4px;">
+                  <button class="btn btn-sm btn-ghost" data-pv-copy="${escapeHtml(v.id)}" type="button">复制</button>
+                  <button class="btn btn-sm btn-ghost" data-pv-polish="${escapeHtml(v.id)}" type="button">润色</button>
+                  <button class="btn btn-sm btn-ghost" data-pv-del="${escapeHtml(v.id)}" type="button" style="color:var(--danger);">删</button>
+                </div>
+              </div>
+              <div class="small">${escapeHtml(v.text)}</div>
+            </div>
+          `).join("") : `<div class="xs muted">还没有仿写句。动手替换一次方括号，理论才真正变成你的肌肉记忆。</div>`}
+        </div>
+      `;
+
+      body.querySelector("#tp-var-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const scene = body.querySelector("#tp-var-scene").value;
+        const text = body.querySelector("#tp-var-text").value.trim();
+        if (!text) return;
+        note.practiceVars = Array.isArray(note.practiceVars) ? note.practiceVars : [];
+        note.practiceVars.unshift({ id: uid("pv"), scene, text, date: todayStr() });
+        note.mastery = computeNoteMastery(note);
+        Store.save();
+        refreshLibraryBehind();
+        showToast("已存入实战仿写句库", "good");
+        renderInner(dlg);
+      });
+
+      body.querySelector("#tp-var-polish").addEventListener("click", () => {
+        const draft = body.querySelector("#tp-var-text").value.trim() || a.myRewrite || note.content;
+        uiState.aiPolishDraft = draft;
+        uiState.aiPolishGoal = `按「${note.title}」的精华润色成自然平等表达`;
+        openAIModal("polish");
+      });
+
+      body.querySelectorAll("[data-pv-copy]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = (note.practiceVars || []).find((x) => x.id === b.dataset.pvCopy);
+          if (item) copyToClipboard(item.text, "已复制实战仿写");
+        });
+      });
+
+      body.querySelectorAll("[data-pv-polish]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = (note.practiceVars || []).find((x) => x.id === b.dataset.pvPolish);
+          if (!item) return;
+          uiState.aiPolishDraft = item.text;
+          uiState.aiPolishGoal = `润色「${item.scene}」场景下的自然表达`;
+          openAIModal("polish");
+        });
+      });
+
+      body.querySelectorAll("[data-pv-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          note.practiceVars = (note.practiceVars || []).filter((x) => x.id !== b.dataset.pvDel);
+          note.mastery = computeNoteMastery(note);
+          Store.save();
+          refreshLibraryBehind();
+          renderInner(dlg);
+        });
+      });
+    } else if (activeTab === "playbook") {
+      const isMastered = computeNoteMastery(note) === "mastered";
+      body.innerHTML = `
+        <div class="card-flat stack-sm">
+          <div class="row-between">
+            <span class="xs muted" style="font-weight:600;">执行步骤清单 (${steps.filter((s) => s.done).length}/${steps.length})</span>
+            <button class="btn btn-sm ${isMastered ? "btn-primary" : ""}" id="tp-toggle-mastered" type="button">${isMastered ? "已内化掌握（点击取消）" : "标记为已内化掌握"}</button>
+          </div>
+          ${steps.length ? steps.map((st) => `
+            <label class="checkbox-row ${st.done ? "done" : ""}">
+              <input type="checkbox" data-tp-step="${escapeHtml(st.id)}" ${st.done ? "checked" : ""} />
+              <span class="chk-title small">${escapeHtml(st.text)}</span>
+            </label>
+          `).join("") : `<div class="xs muted">尚未设置执行步骤，可在下方快速补充或用「编辑 → 离线快筛骨架」生成。</div>`}
+          <form id="tp-step-form" class="row" style="flex-wrap:nowrap;">
+            <input id="tp-step-input" type="text" aria-label="新增实操步骤" placeholder="新增一条可执行小步骤…" required />
+            <button class="btn btn-sm" type="submit">添加</button>
+          </form>
+          ${a.successSignal ? `<div class="xs" style="color:var(--good);"><strong>验证标准：</strong>${escapeHtml(a.successSignal)}</div>` : ""}
+        </div>
+
+        <form id="tp-log-form" class="card-flat stack-sm">
+          <div class="xs muted" style="font-weight:600;">记录一次真实实战打卡（累计 2 次「很顺畅有效」自动晋级为已掌握）</div>
+          <div class="grid grid-2">
+            <div class="field">
+              <label for="tp-log-scene">实战场景</label>
+              <select id="tp-log-scene">
+                ${scenes.map((s) => `<option value="${s}">${s}</option>`).join("")}
+              </select>
+            </div>
+            <div class="field">
+              <label for="tp-log-rating">实战效果</label>
+              <select id="tp-log-rating">
+                <option value="很顺畅有效">很顺畅有效</option>
+                <option value="还行需微调">还行需微调</option>
+                <option value="有点生硬/踩坑">有点生硬/踩坑</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="tp-log-note">实战体感与对方反馈</label>
+            <textarea id="tp-log-note" required placeholder="记下当时说了什么、对方真实反应、下次想微调哪一点…"></textarea>
+          </div>
+          <button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start;">保存实战打卡</button>
+        </form>
+
+        <div class="stack-sm">
+          <div class="xs muted" style="font-weight:600;">历史实战打卡 (${logs.length})</div>
+          ${logs.length ? logs.map((l) => `
+            <div class="card-flat stack-sm">
+              <div class="row-between">
+                <div class="row" style="gap:6px;">
+                  <span class="tag ${l.rating === "很顺畅有效" ? "tag-good" : l.rating === "有点生硬/踩坑" ? "tag-danger" : "tag-caution"}">${escapeHtml(l.rating)}</span>
+                  <span class="tag">${escapeHtml(l.scene)}</span>
+                  <span class="xs muted mono">${escapeHtml(l.date)}</span>
+                </div>
+                <div class="row" style="gap:4px;">
+                  <button class="btn btn-sm btn-ghost" data-pl-review="${escapeHtml(l.id)}" type="button">写深度复盘</button>
+                  <button class="btn btn-sm btn-ghost" data-pl-del="${escapeHtml(l.id)}" type="button" style="color:var(--danger);">删</button>
+                </div>
+              </div>
+              <div class="small">${escapeHtml(l.note)}</div>
+            </div>
+          `).join("") : `<div class="xs muted">还没有实战打卡记录。在真实聊天或约会用完 1 次就来记两句！</div>`}
+        </div>
+      `;
+
+      body.querySelector("#tp-toggle-mastered").addEventListener("click", () => {
+        note.mastery = computeNoteMastery(note) === "mastered" ? "collected" : "mastered";
+        note.mastery = computeNoteMastery(note);
+        Store.save();
+        refreshLibraryBehind();
+        renderInner(dlg);
+      });
+
+      body.querySelectorAll("[data-tp-step]").forEach((chk) => {
+        chk.addEventListener("change", () => {
+          const st = note.analysis.actionSteps.find((s) => s.id === chk.dataset.tpStep);
+          if (!st) return;
+          st.done = chk.checked;
+          note.mastery = computeNoteMastery(note);
+          Store.save();
+          refreshLibraryBehind();
+          renderInner(dlg);
+        });
+      });
+
+      body.querySelector("#tp-step-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const inp = body.querySelector("#tp-step-input");
+        const txt = inp.value.trim();
+        if (!txt) return;
+        note.analysis.actionSteps.push({ id: uid("st"), text: txt, done: false });
+        Store.save();
+        refreshLibraryBehind();
+        renderInner(dlg);
+      });
+
+      body.querySelector("#tp-log-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const scene = body.querySelector("#tp-log-scene").value;
+        const rating = body.querySelector("#tp-log-rating").value;
+        const txt = body.querySelector("#tp-log-note").value.trim();
+        if (!txt) return;
+        note.practiceLogs = Array.isArray(note.practiceLogs) ? note.practiceLogs : [];
+        note.practiceLogs.unshift({ id: uid("pl"), date: todayStr(), scene, rating, note: txt });
+        note.mastery = computeNoteMastery(note);
+        Store.save();
+        refreshLibraryBehind();
+        showToast("已记录本次实战打卡", "good");
+        renderInner(dlg);
+      });
+
+      body.querySelectorAll("[data-pl-review]").forEach((b) => {
+        b.addEventListener("click", () => {
+          const l = (note.practiceLogs || []).find((x) => x.id === b.dataset.plReview);
+          closeModal();
+          sendNoteToReview(note, l || null);
+        });
+      });
+
+      body.querySelectorAll("[data-pl-del]").forEach((b) => {
+        b.addEventListener("click", () => {
+          note.practiceLogs = (note.practiceLogs || []).filter((x) => x.id !== b.dataset.plDel);
+          note.mastery = computeNoteMastery(note);
+          Store.save();
+          refreshLibraryBehind();
+          renderInner(dlg);
+        });
+      });
+    } else {
+      const rpPrompt = AIEngine.buildTheoryRoleplayPrompt(note);
+      body.innerHTML = `
+        <div class="note-strip stack-sm">
+          <div class="small"><strong>模拟对练任务：</strong>把「${escapeHtml(note.title)}」的精华放到真实对话里试跑一遍，不用怕说错话。</div>
+          ${a.essence ? `<div class="xs"><strong>一句话精华：</strong>${escapeHtml(a.essence)}</div>` : ""}
+          <div class="xs"><strong>可复用公式：</strong>${formatFormulaHtml(formulaText)}</div>
+        </div>
+        <div class="row" style="gap:8px;">
+          <button class="btn btn-primary" id="tp-sim-launch" type="button">进入 AI 多轮角色陪练</button>
+          <button class="btn" id="tp-sim-copy" type="button">离线：复制专属模拟对练 Prompt</button>
+          <button class="btn" id="tp-sim-quest" type="button">推送到总览「今日微行动」</button>
+        </div>
+        <div class="card-flat">
+          <div class="xs muted" style="font-weight:600;margin-bottom:6px;">专属对练设定预览（离线可直接复制使用）</div>
+          <pre class="xs mono" style="white-space:pre-wrap;margin:0;color:var(--text-secondary);">${escapeHtml(rpPrompt)}</pre>
+        </div>
+      `;
+
+      body.querySelector("#tp-sim-launch").addEventListener("click", () => {
+        const persona = `你是用户专门用来练习恋爱沟通精华「${note.title}」的真实普通对话对象（阶段：${note.stage || "通用"}）。请围绕「${a.triggerWhen || "日常轻松交流"}」自然抛出 1–2 句现实开场或回应，观察用户是否真诚平等地用出「${a.essence || note.content.slice(0, 60)}」。不要刻意刁难，也不要跳出角色说教。`;
+        uiState.customRoleplayScenario = {
+          id: "__note__",
+          stage: note.stage === "通用" ? "实战" : note.stage,
+          title: `精华专项：${note.title}`,
+          persona,
+          essenceHint: a.formula || a.essence || ""
+        };
+        uiState.roleplayScenarioId = "__note__";
+        uiState.roleplayMessages = [];
+        uiState.roleplayFeedback = "";
+        openAIModal("roleplay");
+      });
+
+      body.querySelector("#tp-sim-copy").addEventListener("click", () => {
+        copyToClipboard(rpPrompt, "已复制专属模拟对练 Prompt");
+      });
+
+      body.querySelector("#tp-sim-quest").addEventListener("click", () => {
+        pushNoteToQuest(note);
+      });
+    }
+  };
+
+  openModalShell("", "lg", (modalRoot) => {
+    renderInner(modalRoot.querySelector(".modal-dialog"));
+  });
+}
+
 function openTheoryAnalyzeModal(note) {
   const promptText = AIEngine.buildTheoryAnalyzePrompt(note);
   const scan = analyzeTheoryOffline(note.content, note.kind);
@@ -4624,24 +5527,37 @@ function openTheoryAnalyzeModal(note) {
     `
     <div class="modal-head">
       <div>
-        <h2 class="serif">文案 / 理论第一性原理拆解</h2>
-        <div class="xs muted">离线快筛随时可用；填入 API Key 可直连拆解，也可一键复制 Prompt 去问外部模型并回填保存。</div>
+        <h2 class="serif">文案 / 理论深度拆解</h2>
+        <div class="xs muted">离线 5 维评估随时可用；接入 API Key 可直连拆解，也可复制 Prompt 回填保存。</div>
       </div>
       <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
     </div>
     <div class="modal-body stack-sm">
-      <div class="note-strip ${scan.suggestedVerdict === "警惕毒鸡汤/操控" ? "warm" : ""} stack-sm">
-        <div class="row" style="gap:6px;">
-          <strong class="small">离线快筛参考：</strong>
-          <span class="tag ${getVerdictTagClass(scan.suggestedVerdict)}">${escapeHtml(scan.suggestedVerdict)}</span>
-          <span class="tag">推荐阶段：${escapeHtml(scan.suggestedStage)}</span>
-          <span class="tag tag-accent">${escapeHtml(axNames)}</span>
+      <div class="grid grid-asym" style="align-items:center;">
+        <div class="card-flat">
+          ${renderRadarSVG(scan.dimLabels, scan.dimValues, 5, {
+            ariaLabel: "五维健康与实操度雷达图",
+            warm: scan.suggestedVerdict === "警惕毒鸡汤/操控"
+          })}
         </div>
-        <div class="small">${escapeHtml(scan.summary)}</div>
+        <div class="note-strip ${scan.suggestedVerdict === "警惕毒鸡汤/操控" ? "warm" : ""} stack-sm">
+          <div class="row" style="gap:6px;">
+            <strong class="small">离线快筛评级：</strong>
+            <span class="tag ${getVerdictTagClass(scan.suggestedVerdict)}">${escapeHtml(scan.suggestedVerdict)}</span>
+            <span class="tag">推荐阶段：${escapeHtml(scan.suggestedStage)}</span>
+          </div>
+          <div class="xs muted"><strong>匹配公理：</strong>${escapeHtml(axNames)}</div>
+          ${scan.techniques.length ? `
+            <div class="row" style="gap:5px;">
+              ${scan.techniques.map((t) => `<span class="tag ${/警示/.test(t) ? "tag-danger" : "tag-good"}">${escapeHtml(t)}</span>`).join("")}
+            </div>
+          ` : ""}
+          <div class="small">${escapeHtml(scan.summary)}</div>
+        </div>
       </div>
 
       <div class="row" style="gap:8px;">
-        <button class="btn btn-primary btn-sm" id="btn-tnm-run" type="button">${AIEngine.isReady() ? "直接调用 AI 深度拆解" : "先配置 API Key"}</button>
+        <button class="btn btn-primary btn-sm" id="btn-tnm-run" type="button">${AIEngine.isReady() ? "直接调用 AI 6 步深度拆解" : "先配置 API Key"}</button>
         <button class="btn btn-sm" id="btn-tnm-copy" type="button">离线：一键复制拆解 Prompt</button>
         <button class="btn btn-sm" id="btn-tnm-save" type="button" ${latestReply ? "" : "style=\"display:none;\""}>保存拆解结果到该条笔记</button>
       </div>
@@ -4649,7 +5565,7 @@ function openTheoryAnalyzeModal(note) {
       <div id="tnm-result" class="ai-output">
         ${latestReply
           ? renderSafeMarkdown(latestReply)
-          : `<p class="muted small" style="margin:0;">点击上方按钮发起分析，或查看下方将要复制的脱敏 Prompt：</p><pre class="xs mono" style="white-space:pre-wrap;margin:8px 0 0;color:var(--text-secondary);">${escapeHtml(promptText)}</pre>`
+          : `<p class="muted small" style="margin:0;">点击上方按钮发起分析，或查看下方将要复制的 6 步拆解 Prompt：</p><pre class="xs mono" style="white-space:pre-wrap;margin:8px 0 0;color:var(--text-secondary);">${escapeHtml(promptText)}</pre>`
         }
       </div>
 
@@ -4661,6 +5577,10 @@ function openTheoryAnalyzeModal(note) {
         </div>
       </details>
     </div>
+    <div class="modal-foot">
+      <button class="btn" type="button" data-close-modal>先关掉</button>
+      <button class="btn btn-primary" id="btn-tnm-go-practice" type="button">直接按这条精华去实操</button>
+    </div>
     `,
     "lg",
     (root) => {
@@ -4668,6 +5588,7 @@ function openTheoryAnalyzeModal(note) {
       const out = root.querySelector("#tnm-result");
       const persistAnalysis = (text) => {
         note.aiAnalysis = String(text || "").trim();
+        note.mastery = computeNoteMastery(note);
         Store.save();
         showToast("已将拆解结果保存到该条笔记", "good");
         if (uiState.route === "theory" && uiState.theoryTab === "library") {
@@ -4676,7 +5597,11 @@ function openTheoryAnalyzeModal(note) {
       };
 
       root.querySelector("#btn-tnm-copy").addEventListener("click", () => {
-        copyToClipboard(promptText, "已复制第一性原理拆解 Prompt");
+        copyToClipboard(promptText, "已复制 6 步深度拆解 Prompt");
+      });
+
+      root.querySelector("#btn-tnm-go-practice").addEventListener("click", () => {
+        openTheoryPracticeModal(note, "rewrite");
       });
 
       saveBtn.addEventListener("click", () => {
@@ -6671,16 +7596,22 @@ function openAIModal(defaultTab = null) {
         }
       });
     } else if (tab === "roleplay") {
-      const sc = AI_ROLEPLAY_SCENARIOS.find((s) => s.id === uiState.roleplayScenarioId) || AI_ROLEPLAY_SCENARIOS[0];
+      const rpList = uiState.customRoleplayScenario
+        ? [uiState.customRoleplayScenario, ...AI_ROLEPLAY_SCENARIOS]
+        : AI_ROLEPLAY_SCENARIOS;
+      const sc = rpList.find((s) => s.id === uiState.roleplayScenarioId) || rpList[0];
       body.innerHTML = `
         <div class="stack-sm">
           <div class="row-between">
-            <select id="rp-select" style="flex:1;min-width:200px;">
-              ${AI_ROLEPLAY_SCENARIOS.map((s) => `<option value="${s.id}" ${s.id === sc.id ? "selected" : ""}>${s.stage} · ${escapeHtml(s.title)}</option>`).join("")}
+            <select id="rp-select" aria-label="选择陪练场景" style="flex:1;min-width:200px;">
+              ${rpList.map((s) => `<option value="${escapeHtml(s.id)}" ${s.id === sc.id ? "selected" : ""}>${escapeHtml(s.stage)} · ${escapeHtml(s.title)}</option>`).join("")}
             </select>
             <button class="btn btn-sm" id="rp-reset" type="button">重新开始</button>
           </div>
-          <div class="note-strip small"><strong>对手设定：</strong>${escapeHtml(sc.persona)}</div>
+          <div class="note-strip small">
+            <strong>对手设定：</strong>${escapeHtml(sc.persona)}
+            ${sc.essenceHint ? `<div class="xs secondary" style="margin-top:4px;"><strong>本次练习焦点：</strong>${escapeHtml(sc.essenceHint)}</div>` : ""}
+          </div>
           <div class="chat-box" id="rp-chat">
             ${uiState.roleplayMessages.length
               ? uiState.roleplayMessages.map((m) => `<div class="bubble ${m.role === "user" ? "user" : "ai"}">${escapeHtml(m.content)}</div>`).join("")
@@ -6688,7 +7619,7 @@ function openAIModal(defaultTab = null) {
             }
           </div>
           <form id="rp-form" class="row" style="flex-wrap:nowrap;">
-            <input id="rp-input" type="text" placeholder="输入你想说的话…" autocomplete="off" />
+            <input id="rp-input" type="text" aria-label="输入演练对话" placeholder="输入你想说的话…" autocomplete="off" />
             <button class="btn btn-primary btn-sm" type="submit">${ready ? "发送" : "配置 Key"}</button>
           </form>
           <div class="row" style="gap:8px;">
