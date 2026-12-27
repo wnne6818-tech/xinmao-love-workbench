@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+# Never commit personal backups or exported review diaries
+*.lovevault.json
+xinmao-backup-*.json
+xinmao-reviews-*.md
