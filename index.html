@@ -407,8 +407,8 @@
       z-index: 30;
       background: var(--bg-sidebar);
       border-top: 1px solid var(--border);
-      padding: 4px 6px calc(4px + env(safe-area-inset-bottom, 0px));
-      grid-template-columns: repeat(5, 1fr);
+      padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(6, 1fr);
       gap: 2px;
     }
 
@@ -421,8 +421,9 @@
       gap: 3px;
       border-radius: 8px;
       color: var(--text-muted);
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .mob-tab.active {
@@ -1260,6 +1261,10 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
           <span>关系空间</span>
         </button>
+        <button class="nav-btn" data-route="marriage" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="12" r="5"></circle><circle cx="14.8" cy="12" r="5"></circle></svg>
+          <span>婚姻决策与经营</span>
+        </button>
         <button class="nav-btn" data-route="practice" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
           <span>实战工具箱</span>
@@ -1347,6 +1352,10 @@
       <button class="mob-tab" data-route="relationships" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
         <span>关系</span>
+      </button>
+      <button class="mob-tab" data-route="marriage" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="12" r="5"></circle><circle cx="14.8" cy="12" r="5"></circle></svg>
+        <span>婚姻</span>
       </button>
       <button class="mob-tab" data-route="practice" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
@@ -2056,6 +2065,501 @@ const COGNITIVE_BIASES = [
   "情绪推理（难受=一定糟了）"
 ];
 
+const THEORY_ENCYCLOPEDIA = [
+  // 国外经典 (global, 6)
+  {
+    id: "th_gottman_horsemen",
+    category: "global",
+    scope: "both",
+    title: "末日四骑士 & 5:1 情绪存款比",
+    origin: "约翰·戈特曼（美国 · 婚姻实验室数十年追踪）",
+    core: "决定关系能否走远的关键不是不吵架，而是避免「批评、轻蔑、辩解、冷战」，并维持正向互动高于负向互动约 5:1。",
+    logic: "绝大多数伴侣都有 69% 左右不可彻底消除的长期分歧。真正摧毁亲密关系的不是冲突本身，而是用人格贬低和轻蔑切断安全感。温和开场、及时喊暂停和事后修复，能把冲突成本降到可控范围。",
+    apply: "当分歧出现且情绪升温时，立刻把「你这个人真自私」换成「这件事让我有点委屈，我希望我们能约定一下…」；日常多做低成本正向回应（接住对方的分享、表达具体感谢）。",
+    misuse: "不要把 5:1 当成机械记账本，或为了维持表面和平而压抑合理不满——没有真诚边界的「忍耐」最终会变成爆发。",
+    formula: "[具体事实（不含人身指责）] + [我当下的感受] + [温和且具体的请求] + [事后 1 句修复确认]",
+    axioms: ["long-term-repair", "emotional-decoupling"]
+  },
+  {
+    id: "th_attachment",
+    category: "global",
+    scope: "both",
+    title: "依恋理论与「追—逃」死循环",
+    origin: "约翰·鲍尔比 & 玛丽·安斯沃斯（英国/美国 · 发展心理学）",
+    core: "人在关系里的紧绷与疏离往往不是「不爱或太黏」，而是安全感警报系统在用「追问（焦虑）」或「抽离（回避）」自我保护。",
+    logic: "焦虑方越感受不到回应越急着追问确认，回避方越感到压迫越沉默后退，双方共同放大对方的核心恐惧，形成自我验证的死循环。看懂循环机制，才能从「指责对方变了」转向「共同处理警报」。",
+    apply: "焦虑发作时先停 60 秒做自我安抚，再直接说出需要而不是冷嘲热讽试探；回避想独处时，必须提前说明「我需要安静 1 小时，晚点 9 点我回来认真聊」。",
+    misuse: "切忌把依恋标签当免罪金牌（如「我回避所以我冷暴力是天生的」）或借此替对方的持续不尊重找借口。",
+    formula: "[识别自己启动了追/逃警报] + [暂停自动反应 20 分钟] + [说出底层的脆弱需要 + 明确重连时间]",
+    axioms: ["emotional-decoupling", "behavioral-signals"]
+  },
+  {
+    id: "th_sternberg",
+    category: "global",
+    scope: "both",
+    title: "爱情三元论（亲密 × 激情 × 承诺）",
+    origin: "罗伯特·斯滕伯格（美国 · 心理学家）",
+    core: "完整可持续的爱由「亲密（理解与信任）、激情（吸引与心动）、承诺（共同经营的决定）」三脚支撑，缺任何一脚都会倾斜。",
+    logic: "恋爱初期常被高激情蒙蔽，把多巴胺误判为适合结婚；长久伴侣若只剩承诺和分工而荒废亲密与共同体验，容易沦为冷冰冰的室友。三元论帮你准确诊断「我们现在卡在哪一维」。",
+    apply: "确定关系或考虑结婚前，单独检查三项得分：把激情暂调低 50%，你们还愿意作为朋友深度聊生活、作为合伙人扛责任吗？",
+    misuse: "不要期待激情永远维持在初恋峰值，也不要拿「有承诺就够了」当作停止表达爱意和好奇心的理由。",
+    formula: "[盘点当前亲密/激情/承诺强弱项] + [识别最薄弱的 1 条腿] + [本月补 1 个对应微动作]",
+    axioms: ["stage-matching", "long-term-repair"]
+  },
+  {
+    id: "th_nvc",
+    category: "global",
+    scope: "both",
+    title: "非暴力沟通（NVC）四要素",
+    origin: "马歇尔·卢森堡（美国 · 临床心理学家）",
+    core: "把「评判、指责、威胁」翻译成「客观观察 + 真实感受 + 底层需要 + 可执行请求」，降低对方防御才能真正解决问题。",
+    logic: "人本能抵抗被指责和被改造。当表达里混入「你总是/你从来」时，对方的大脑会自动切换为辩解模式，根本听不见你其实只是渴望被看见或被公平对待。",
+    apply: "遇事想发火或憋屈时，先写下四栏：发生了什么事实（去掉形容词）、我感觉如何、我在乎什么需要、我希望对方具体做什么。",
+    misuse: "不要把 NVC 念成毫无温度的机器人台词，也不要在面对明确恶意或底线践踏时用 NVC 代替果断立界与离开。",
+    formula: "当你[客观事实]，我感到[真实感受]，因为我很看重[底层需要]，你愿意[具体可执行请求]吗？",
+    axioms: ["long-term-repair", "emotional-decoupling"]
+  },
+  {
+    id: "th_rusbult",
+    category: "global",
+    scope: "both",
+    title: "投资模型与沉没成本陷阱",
+    origin: "卡里尔·拉什布特（美国 · 社会心理学）",
+    core: "人留在一个关系里，取决于「满意度高、替代选项低、已投入成本高」三项合力——因此高投入常让人在低满意度下依然不敢停损。",
+    logic: "很多人在糟糕关系里苦苦支撑甚至匆忙结婚，并不是因为满意，而是因为「谈了好几年、父母都知道了、分手太亏」。把过去的投入和未来的幸福切开看，才不会用错误婚姻替过去买单。",
+    apply: "做去留决定时做一个零起点测试：「假设今天我们刚认识、没有任何历史投入和外界目光，按对方现在的行为表现，我还会选 TA 吗？」",
+    misuse: "不要把「理性评估沉没成本」变成冷漠的精算主义或遇到小摩擦就轻言放弃；它只用于识别长期慢性消耗。",
+    formula: "[剥离过去时间/金钱/面子投入] + [只评估未来 1 年持续状态] + [判断是否仍高于我的安全底线]",
+    axioms: ["mutual-filter", "behavioral-signals"]
+  },
+  {
+    id: "th_suffocation",
+    category: "global",
+    scope: "marriage",
+    title: "婚姻窒息模型 & 自我扩展理论",
+    origin: "伊莱·芬克尔（美国 · 西北大学心理学教授）",
+    core: "现代人往往要求伴侣一个人同时充当「挚友、室友、心理咨询师、事业伙伴与激情恋人」，单一支点超载必然导致窒息与失望。",
+    logic: "在过去婚姻主要承担生存合作，如今被赋予了极高的自我实现期待。解药不是降低爱意，而是减少「把所有情绪和人生意义都压在一个人身上」的依赖，保留多元生活支柱与共同探索新鲜事。",
+    apply: "建立自己的社交圈、兴趣与独处充电习惯（对应「主体性平衡仪」），同时每月和伴侣尝试 1 件双方都没做过的小事来激活自我扩展。",
+    misuse: "不要借「个人空间」之名回避核心家庭责任与透明沟通；健康的独立是彼此稳固后的舒展，而非各过各的冷漠。",
+    formula: "[拆解自己对伴侣的超额期待] + [把部分需求分流回朋友/兴趣/自己] + [每月共同体验 1 件新事物]",
+    axioms: ["authentic-attraction", "long-term-repair"]
+  },
+
+  // 国内著名 (china, 6)
+  {
+    id: "th_feixiaotong",
+    category: "china",
+    scope: "marriage",
+    title: "差序格局与「小家 vs 大家」边界",
+    origin: "费孝通（中国 · 社会学家，《乡土中国》）",
+    core: "中国传统家庭关系像水波纹一圈圈外推，结婚若不主动把「核心小家庭」立为第一圈层，极易被原生家庭、亲戚人情和面子绑架。",
+    logic: "很多婚姻冲突表面是小两口吵架，实则是「各自的原生家庭谁排在第一顺位」的边界之争。清晰地孝敬父母但绝不让父母越界掌管核心小家的财务、育儿与冲突裁判，是本土婚姻稳定的基石。",
+    apply: "婚前明确三条原则：双方父母各自沟通各自家庭；核心小家的重大决定必须两人先关门达成一致再对外宣布；隐私与争吵不随意拉长辈当裁判。",
+    misuse: "设立边界不等于冷落或对立父母，核心是「情感尊重与决策独立」并存。",
+    formula: "[对内：核心小家先关门对齐] + [对外：各自温和稳住原生家庭] + [遇越界由亲生子女出面挡回去]",
+    axioms: ["mutual-filter", "long-term-repair"]
+  },
+  {
+    id: "th_wuzhihong",
+    category: "china",
+    scope: "both",
+    title: "共生绞杀与「心理断奶 / 分离个体化」",
+    origin: "武志红（中国 · 心理咨询师/作者）",
+    core: "真正的亲密不是两个人融合成「不分你我的一体」，而是两个已经完成心理断奶的独立个体，在清晰边界内彼此看见和合作。",
+    logic: "一旦陷入共生关系（「我为你牺牲这么多，你必须听我的」），爱就会变成控制与窒息。没有独立自我的人，在婚姻里既容易过度侵入伴侣空间，也容易在伴侣独立时陷入被抛弃恐慌。",
+    apply: "每次说出「我都这么为你付出了」前，先自查：这件事是我心甘情愿做的，还是我暗中希望用付出来交换控制权？",
+    misuse: "切忌把正常的情感互助与彼此依赖一概打成「病态共生」；关键看是否允许对方说「不」而关系不崩塌。",
+    formula: "[辨别这是我的课题还是对方的课题] + [撤回控制式付出] + [允许彼此保留差异且保持连接]",
+    axioms: ["emotional-decoupling", "authentic-attraction"]
+  },
+  {
+    id: "th_shenyifei",
+    category: "china",
+    scope: "marriage",
+    title: "去浪漫化与「新家庭主义」合作观",
+    origin: "沈奕斐（复旦大学社会学） / 李银河（中国家庭社会学）",
+    core: "恋爱解决的是「此刻开不开心」，婚姻解决的是「两个平等的现代人如何长期合作生活」——把爱拆回具体分工、公平与尊重。",
+    logic: "当代婚姻正从「传统角色服从」转向「平等协商的个体联盟」。用爱情童话的标准审视柴米油盐，会让人在第一次谈钱和家务时心碎；反过来，一开始就把权利义务谈透，反而给真正的爱腾出了呼吸空间。",
+    apply: "少问「TA 爱不爱我」，多聊具体运转规则：各自的家务/收入/育儿/休假/照护分工是什么？一方阶段性低谷时另一方如何顶上？",
+    misuse: "去浪漫化不是把伴侣变成冰冷同事，而是先打好公平协作地基，再在之上经营温柔与仪式感。",
+    formula: "[放下性别刻板默认分工] + [逐项明牌协商时间/财务/家务] + [每半年复盘一次公平感与精力]",
+    axioms: ["stage-matching", "mutual-filter"]
+  },
+  {
+    id: "th_liangyongan",
+    category: "china",
+    scope: "dating",
+    title: "单身力与「两个完整圆的相交」",
+    origin: "梁永安（复旦大学人文学者）",
+    core: "好的关系不是两个孤独半圆互相拼命补缺口，而是先拥有独自把日子过稳过充实的「单身力」，再和另一个完整的圆自由相交。",
+    logic: "当一个人把「脱单/结婚」当成摆脱孤独、焦虑或家庭压力的唯一救命稻草时，就失去了筛选和拒绝的底气，极易草率将就。拥有高质量独处与生活重心，才是恋爱议价力和幸福感的源头。",
+    apply: "无论是否恋爱，持续经营睡眠、健康、朋友、事业/学业和个人兴趣 4 个支点；问自己：「哪怕今年一个人，我能不能把生活过得挺不错？」",
+    misuse: "不要把「独立强大」演成封闭心门拒绝一切脆弱；完整的圆依然可以坦然渴望温暖与陪伴。",
+    formula: "[先把自己的生活圆盘稳住] + [识别我是在补缺口还是在共享丰盈] + [用平和从容的状态筛选同行者]",
+    axioms: ["authentic-attraction", "mutual-filter"]
+  },
+  {
+    id: "th_chenhaixian",
+    category: "china",
+    scope: "both",
+    title: "自我分化与关系系统循环思维",
+    origin: "陈海贤（中国 · 心理学者/咨询师，结合鲍文系统理论）",
+    core: "成熟的关系思维要完成两步：先在情绪风暴里保持「我是我、你是你」的自我分化，再放弃找单一罪魁祸首，看见双方如何共同维持坏循环。",
+    logic: "普通吵架都在争「是谁先错」，陷入线性归罪；系统视角则看到「你冷漠 → 我追问 → 你更烦 → 我更慌」。只要有一方先稳住情绪、停止投喂旧剧本，整个系统的舞步就不得不改变。",
+    apply: "冲突卡死时，试着画出一个圆环写下「当我___时，TA 会___，然后我又___」，找出你唯一能立刻主动改写的那个节点。",
+    misuse: "系统视角不适用于单方施暴或系统性剥削场景——遇伤害必须优先止损保护自己，而不是反思「我哪步触发了 TA」。",
+    formula: "[跳出谁对谁错法庭] + [画出双方的互动闭环] + [只改变我这侧的一个动作打破旧循环]",
+    axioms: ["emotional-decoupling", "long-term-repair"]
+  },
+  {
+    id: "th_homogamy",
+    category: "china",
+    scope: "marriage",
+    title: "「核心三观同质 × 日常性格互补」双轨法则",
+    origin: "本土婚恋社会学高共识总结",
+    core: "互补往往只让人初见觉得新鲜，真正决定十年后能不能舒心过日子的，是核心价值观、金钱观、底线与生活方式的高度同频。",
+    logic: "性格快慢互补（一个爱规划一个随性）可以互相补充乐趣；但消费观（及时行乐 vs 极端存钱）、诚实底线、生育意愿、对父母边界若南辕北辙，日复一日的摩擦会消耗掉所有好感。",
+    apply: "列一张 2×2 清单：把你们的「不同」分为「无害性格差异（可以笑着欣赏）」和「核心底线冲突（必须提前谈透或止损）」。",
+    misuse: "不要因为三观吻合就忽略基本吸引与温度，也不要要求对方跟自己一模一样；同频看大方向，尊重看小习惯。",
+    formula: "[拆分性格差异 vs 价值观冲突] + [核心底线要求同频] + [日常偏好保留弹性空间]",
+    axioms: ["mutual-filter", "stage-matching"]
+  },
+
+  // 民间硬核 / 高共识 (grassroots, 6)
+  {
+    id: "th_floor_principle",
+    category: "grassroots",
+    scope: "marriage",
+    title: "下限原则（看人看最低处 / 逆境显形定律）",
+    origin: "民间高共识智慧（与风险管理思维同源）",
+    core: "决定一段婚姻能不能白头到老的，往往不是对方情绪好时有多体贴（上限），而是对方失意、暴怒、缺钱、生病时怎么对待你（下限）。",
+    logic: "顺境时谁都可以温柔大方、甜言蜜语；真正的品行只在利益冲突、压力失控、没有观众的时候暴露。上限决定你能有多开心，下限决定你会不会掉进深渊。",
+    apply: "结婚前务必观察 3 个最低处样本：TA 面对服务员/弱者的态度、TA 极度疲惫或受挫时的发泄方式、利益受损时是否推卸责任或攻击你。",
+    misuse: "不要为了「测试下限」而刻意制造冲突或恶意刺激对方——真实生活里的不便、塞车、改期、生病已经足够观察。",
+    formula: "[记录 1 次对方处于低谷/愤怒时的行为] + [判断其最低处是否仍守住尊重与安全] + [以最低处决定长期信任权重]",
+    axioms: ["behavioral-signals", "mutual-filter"]
+  },
+  {
+    id: "th_dual_account",
+    category: "grassroots",
+    scope: "both",
+    title: "情绪账户 vs 现实托底的「双账户原则」",
+    origin: "高共识亲密关系复盘模型",
+    core: "别把「听得懂我、会哄我（情绪账户）」和「扛得起责任、兑现承诺（现实账户）」混成一个钱包，缺哪个账户长期都会崩。",
+    logic: "恋爱脑最容易因为对方情绪价值拉满，就替对方的不守信、逃避现实和财务混乱买单；也有人只看条件账本却忽视长期情感荒漠，过得极其压抑。两个账户必须独立核算。",
+    apply: "定期给这段关系分别打分：情绪账户（放松/被听见/幽默）几分？现实账户（守信/担责/透明/抗风险）几分？任一账户长期低于 3 分都要拉响警报。",
+    misuse: "不要把现实账户狭隘地等同于「对方当下有房有钱」，它核心衡量的是责任心、规划力、信用与协作意愿。",
+    formula: "[单独给情绪账户打分 1–5] + [单独给现实托底账户打分 1–5] + [禁止用高情绪分掩盖低信用分]",
+    axioms: ["behavioral-signals", "mutual-filter"]
+  },
+  {
+    id: "th_costly_signal",
+    category: "grassroots",
+    scope: "dating",
+    title: "「只看做了什么，不看说了什么」高成本信号法",
+    origin: "高共识社会观察（与信号博弈论同源）",
+    core: "语言几乎零成本（画饼、晚安、甜言蜜语谁都会），真正有信息量的只有需要付出时间、行动、一致性与风险成本的行为信号。",
+    logic: "大多数内耗都来自「把对方的低成本嘴上承诺，当成高确定性真心」。看连续 4–8 周的兑现率、主动落实率与细节投入，比逐字解读 100 句微信更准。",
+    apply: "每次心动上头时把耳朵关掉 50%：去掉所有好听的话，只写下过去 1 个月对方「实际做成的 3 件具体事」再做判断。",
+    misuse: "别把「高成本」庸俗化成逼对方花大钱买礼物；最稀缺的高成本信号其实是稳定的时间投入、诚实面对分歧和持续的尊重。",
+    formula: "[遮蔽口头承诺与甜言蜜语] + [列出近 30 天实际落地行动] + [按持续兑现率决定投入深度]",
+    axioms: ["behavioral-signals", "emotional-decoupling"]
+  },
+  {
+    id: "th_24h_repair",
+    category: "grassroots",
+    scope: "both",
+    title: "「吵架后的 24 小时」修复力试金石",
+    origin: "民间高共识实践法则",
+    core: "吵架当下谁都可能说重话或发闷气，真正检验一个人值不值得托付的，是情绪冷却后的 24 小时里，TA 会不会主动复盘、认错并改行动。",
+    logic: "健康冲突会变成「关系升级的契机」：各自退一步、道歉具体到事、约定下次怎么做。而有毒模式要么冷战拖一周等对方先跪舔求和，要么敷衍翻篇下次原样再犯。",
+    apply: "每次发生分歧后重点观察 3 件事：TA 是谁先冷暴力还是愿意约时间聊？道歉是「算我错了行吧」还是「我知道哪里伤到你了」？下次同类事有没有微调？",
+    misuse: "24 小时不是「逼对方半夜不睡觉必须吵出结果」；如果当晚太累，约定好「明晚饭后 20 分钟心平气和收尾」同样算极佳修复。",
+    formula: "[情绪上头先约定冷静时长] + [24 小时内重启复盘只谈事] + [观察是否有真诚致歉 + 具体行动微调]",
+    axioms: ["long-term-repair", "behavioral-signals"]
+  },
+  {
+    id: "th_three_stress",
+    category: "grassroots",
+    scope: "marriage",
+    title: "「自由行 / 生病照料 / 谈钱」婚前三大压力测试",
+    origin: "高共识婚前实操检验法",
+    core: "日常吃喝看电影很难暴露真实协作力。婚前至少一起完整经历「多日自由行、一方生病照料、一次具体的谈钱分工」三场压力测试。",
+    logic: "这三件事分别精准压测：① 计划与突发应变能力（自由行走丢/误车时甩锅还是合作）；② 脆弱期照护意愿与同理心（生病时嫌麻烦还是搭把手）；③ 利益分配与底线意识（谈钱时算计防备还是透明坦诚）。",
+    apply: "不要等到订完酒席才发现这些问题。至少在订婚前半年内，有意识观察并复盘这 3 件事发生时的双人协作感受。",
+    misuse: "不要演戏装病或故意设陷阱坑对方；随着相处自然发生时认真观察记录即可。",
+    formula: "[选定 1 项真实压力场景] + [复盘过程中是否互相指责或甩锅] + [评估如果未来 30 年都这样协作我是否愿意]",
+    axioms: ["stage-matching", "behavioral-signals"]
+  },
+  {
+    id: "th_no_change_test",
+    category: "grassroots",
+    scope: "marriage",
+    title: "「如果对方一辈子都不改」现状接受度测试",
+    origin: "高共识婚姻决策铁律",
+    core: "永远按「对方现在的样子」决定要不要结婚，而不是按「我认为 TA 婚后肯定会改好的样子」去签一张终身合伙协议。",
+    logic: "「结婚/生娃就能让 TA 变成熟/顾家/戒掉坏习惯」是全人类最昂贵的幻觉之一。婚姻不仅不会自动修复缺点，反而会用压力把原有缺点放大 3 倍。",
+    apply: "列出对方目前让你最介意的 2–3 个习惯或短板，闭眼诚实回答：「假如未来 10 年 TA 完全维持现状一丁点不改，我能平静接受吗？」不能，就立刻暂停推进。",
+    misuse: "人确实可能因为自己愿意而慢慢成长，但那是婚后的「惊喜红利」，绝不能当成婚前「必兑现的抵押品」。",
+    formula: "[写出对方当下最令我介意的 2 个真实短板] + [假设 10 年完全不改变] + [若无法接受则停下来谈透或止损]",
+    axioms: ["mutual-filter", "emotional-decoupling"]
+  }
+];
+
+const MARRIAGE_AXIOMS = [
+  {
+    id: "m-partner",
+    code: "MARRIAGE AXIOM 01",
+    title: "合伙人本质公理",
+    tagline: "恋爱看此刻心动，婚姻是长期身心、财务与抗风险的无限责任合伙。",
+    myth: "只要感情够深、婚礼够隆重，所有现实问题结完婚自然会水到渠成。",
+    truth: "爱情是婚姻的润滑剂，但公平的协作规则、信用透明与彼此担责才是承重墙。",
+    mechanism: "结婚同时绑定了居住、财务、法律、医疗与可能的多代家庭责任。任何在「无限责任合伙」里不谈分工与权责的决定，都是在用好运气赌概率。",
+    rules: [
+      "把伴侣同时放在「爱人」和「未来十年的核心合伙人」两个视角下审视。",
+      "重大决定前先核对信任、透明、抗风险与分工意愿这 4 条承重柱。",
+      "出现分歧时共同对抗「问题」，而非互相甩锅指责彼此。"
+    ],
+    selfCheck: "如果剥离心动滤镜，我愿意和这个人共同签一份长达 10 年、需要彼此托底的人生合伙协议吗？"
+  },
+  {
+    id: "m-floor",
+    code: "MARRIAGE AXIOM 02",
+    title: "下限决定论公理",
+    tagline: "上限决定顺境多浪漫，下限决定逆境会不会被拖进深渊。",
+    myth: "TA 平时对我特别好、经常送礼物哄我，偶尔发脾气砸东西/说狠话只是太在乎。",
+    truth: "暴怒、缺钱、疲惫、利益冲突与生病时是否仍守住基本尊重与安全，才是婚姻真实的底盘。",
+    mechanism: "安全风险具有「非对称毁灭性」：一万次贴心也抵消不了一次暴力、隐瞒巨债或长期精神摧毁。评分体系里硬红线绝不能与高分项取平均。",
+    rules: [
+      "凡触及暴力、威胁、赌博成瘾、重大隐瞒债务、长期煤气灯操控，一律红灯一票否决。",
+      "观察对方在低谷、尴尬、疲惫及面对弱者时的真实言行。",
+      "永远把「情绪好时有多甜」和「情绪差时有多安全」分开记录。"
+    ],
+    selfCheck: "在我见过的最差情境里，这个人有没有让我感到恐惧、羞辱或彻底无法信任？"
+  },
+  {
+    id: "m-nuclear",
+    code: "MARRIAGE AXIOM 03",
+    title: "核心小家庭优先公理",
+    tagline: "婚姻成败取决于两个人能否把「我们的小家」排在各自原生家庭之前。",
+    myth: "孝顺就是父母说什么小两口都必须听，吵架就找各自爸妈评理站队。",
+    truth: "尊重孝顺父母与保护小家庭决策独立并不矛盾；父母界限不清是本土婚姻最常见内耗源。",
+    mechanism: "正如「差序格局」揭示的，婚姻需要主动重新划分边界圈层。若一方在亲属越界时长期袖手旁观，伴侣很快会从「共同战线」变成「孤立外人」。",
+    rules: [
+      "小家庭的财务、居住与育儿大事，两人先关门达成共识再共同对外沟通。",
+      "遵循「各自原生家庭各自温和沟通、各自挡回越界要求」的原则。",
+      "夫妻私下争吵不随意拖长辈下场审判，避免小事升级为两家对立。"
+    ],
+    selfCheck: "当父母期待与我们小家庭的利益/尊重冲突时，双方有没有勇气站在一起温和立界？"
+  },
+  {
+    id: "m-explicit",
+    code: "MARRIAGE AXIOM 04",
+    title: "显性契约胜过隐性期待公理",
+    tagline: "把钱、家务、生育和底线提前摊在桌上谈透，比婚后靠猜和怨气强一万倍。",
+    myth: "谈钱谈分工太伤感情了，真正相爱的人应该彼此心有灵犀、不用明说。",
+    truth: "你以为的「理所当然」，在对方眼里常常是「闻所未闻」——隐性期待只会孵出委屈和怨恨。",
+    mechanism: "两个不同家庭长大的人默认剧本完全不同。婚前摊开谈钱和家务，看似冷静「不浪漫」，实则是排查核心冲突最温柔、成本最低的方式。",
+    rules: [
+      "婚前完整过一遍 12 项必谈清单：财务资产、家务精力、生育养育、家庭边界与风险兜底。",
+      "对「谈钱就炸毛、拒绝透明、回避重要议题」保持高度警觉。",
+      "把谈拢的共识用文字简单记下，约定每半年复盘微调一次。"
+    ],
+    selfCheck: "有哪些事我一直憋在心里「希望婚后 TA 自己能懂」，却从未正面清晰地谈过？"
+  },
+  {
+    id: "m-no-fix",
+    code: "MARRIAGE AXIOM 05",
+    title: "不可改造公理",
+    tagline: "只嫁/娶「TA 现在的样子」，绝不把幸福押注在「婚后改造对方」的幻想上。",
+    myth: "TA 现在是有点懒/爱拖延/情绪急/依赖父母，结了婚有了责任感肯定就会改好。",
+    truth: "婚姻压力不会自动改造人，反而常把已有短板放大数倍；对方只会在自己愿意时改变。",
+    mechanism: "企图用一纸婚约当作行为改造工具，最终往往演变为一方持续督促抱怨、另一方持续防御逃避的消耗战。",
+    rules: [
+      "执行「10 年不改测试」：列出对方 2–3 个最让你介意的短板，问自己若永远如此能否接受。",
+      "区分「我可以笑着包容的小习惯」与「每天都会啃食尊重与信任的硬伤」。",
+      "把对方主动的积极改变当成婚后惊喜，而不是必须兑现的欠条。"
+    ],
+    selfCheck: "如果明天领证后对方一辈子都保持今天的样子，我是平静踏实还是心里发慌？"
+  },
+  {
+    id: "m-exit",
+    code: "MARRIAGE AXIOM 06",
+    title: "退出能力保障尊严公理",
+    tagline: "拥有「即使离开也能活得好」的底气，才能在婚姻里做出真正自由的留下来选择。",
+    myth: "为了证明忠贞和爱意，应该放弃经济独立、社交圈和退路，彻底把人生押给对方。",
+    truth: "健康的留下来源于「我有能力走，但我依然想和你一起走」；失去退路只会把亲密变成恐惧依附。",
+    mechanism: "在博弈与心理结构里，当一方完全丧失经济与社会支撑能力时，平等协商就会失效，更容易在面对越界或伤害时被迫隐忍妥协。",
+    rules: [
+      "无论婚否，保留持续的自我造血/职业学习能力、应急备用金与真实朋友支持网。",
+      "一方阶段性全职承担家庭照护时，另一方必须在财务透明、补偿保障与尊重上给足明确协议。",
+      "绝不用「离了你我活不下去」或「反正你不敢走」作为关系筹码。"
+    ],
+    selfCheck: "如果发生最坏情况，我是否依然保有独立安顿好自己基本生活的能力与支持网络？"
+  }
+];
+
+const MARRIAGE_VETOES = [
+  { id: "mv1", text: "存在肢体暴力、砸东西、掐脖推搡或威胁恐吓（哪怕「事后跪求原谅」）" },
+  { id: "mv2", text: "隐瞒重大债务、赌博/吸毒等成瘾行为，或坚决拒绝最基本的婚前财务/征信透明" },
+  { id: "mv3", text: "长期存在人格贬低、羞辱、煤气灯操控，或习惯用多日冷暴力惩罚对方" },
+  { id: "mv4", text: "「要不要孩子 / 怎么抚育」的核心立场完全对立，却指望婚后逼对方妥协" },
+  { id: "mv5", text: "存在明确背叛（劈腿/长期欺骗），且拒绝彻底切割、坦诚复盘与透明重建" },
+  { id: "mv6", text: "原生家庭越界侵害伴侣尊严或财产时，对方长期袖手旁观、装聋甚至拉偏架" },
+  { id: "mv7", text: "尚未共同经历分歧修复与现实考验，主要因催婚、年龄焦虑或沉没成本急着领证" },
+  { id: "mv8", text: "明知存在难以接受的硬伤，却抱着「结了婚/有了孩子 TA 应该就会改」的幻想" }
+];
+
+const MARRIAGE_DIMS = [
+  {
+    id: "selfReady",
+    label: "自我独立与主体性",
+    shortLabel: "自我独立",
+    lowDesc: "依赖关系逃避孤独/焦虑，失去自己生活支柱",
+    highDesc: "独处也能过得稳，有独立朋友、兴趣与造血能力"
+  },
+  {
+    id: "floorSafety",
+    label: "品行下限与情绪安全",
+    shortLabel: "品行下限",
+    lowDesc: "失意或暴怒时易失控伤人、推卸责任",
+    highDesc: "低谷与冲突时依然守住基本尊重、诚实与安全"
+  },
+  {
+    id: "repair",
+    label: "冲突沟通与 24h 修复力",
+    shortLabel: "冲突修复",
+    lowDesc: "冷战拖延、只争输赢、问题反复原样重演",
+    highDesc: "能喊暂停降温、24h 内复盘并落实具体微调"
+  },
+  {
+    id: "financeOps",
+    label: "财务透明与家务公平",
+    shortLabel: "财务分工",
+    lowDesc: "回避谈钱、隐藏收支、默认一方包揽家务",
+    highDesc: "资产负债透明、消费储蓄共识清晰、分工公平"
+  },
+  {
+    id: "lifestyleKids",
+    label: "生活节奏与生育观一致",
+    shortLabel: "生育生活",
+    lowDesc: "城市/作息/生育/育儿关键选项存在硬冲突",
+    highDesc: "大方向高度一致，小差异能够互相包容协商"
+  },
+  {
+    id: "familyBoundary",
+    label: "原生家庭边界清晰度",
+    shortLabel: "原生边界",
+    lowDesc: "长辈频繁干涉小家决策，对方不敢温和立界",
+    highDesc: "核心小家先对齐，各自温和稳住各自原生家庭"
+  },
+  {
+    id: "crisisAlly",
+    label: "压力测试与危机托底",
+    shortLabel: "危机托底",
+    lowDesc: "旅行/生病/遇挫时易抱怨嫌弃、各自甩锅",
+    highDesc: "低谷愿意搭把手共担，是我真正放心的队友"
+  }
+];
+
+const MARRIAGE_BIASES = [
+  { id: "mb1", label: "沉没成本驱动", desc: "「谈了好几年/钱也花了不少/亲友都知道了，不分好像亏了」" },
+  { id: "mb2", label: "社会时钟 / 催婚驱动", desc: "「身边人都结了、爸妈催得急、年纪不小了怕以后挑不到」" },
+  { id: "mb3", label: "婚后改造幻想", desc: "「虽然现在有点难受，但结了婚/生个孩子应该就会变好吧」" }
+];
+
+const MARRIAGE_TOPICS = [
+  // 财务与资产 (3)
+  {
+    id: "mt1",
+    group: "财务与资产",
+    title: "婚前资产、负债与征信全面透明",
+    why: "隐瞒债务是最具破坏性的信任炸弹；坦诚展示账本本身就是成熟责任感的测试。",
+    opener: "如果我们要往结婚走，我觉得把各自的存款、房贷、负债和征信情况坦诚对一遍会特别踏实，你觉得找个周末聊聊方便吗？"
+  },
+  {
+    id: "mt2",
+    group: "财务与资产",
+    title: "婚后管钱模式与大额支出阈值",
+    why: "AA、共同账户还是全额合并没有标准答案，关键是双方觉得公平透明且保留适度自由。",
+    opener: "我想和你对齐一下婚后日常开销怎么分工：比如建一个共同账户放房贷和生活费，还是其他方式？超过多少钱的大额支出我们先商量？"
+  },
+  {
+    id: "mt3",
+    group: "财务与资产",
+    title: "补贴原生家庭与重大人情支出边界",
+    why: "没有提前约定额度的父母补贴与亲友借贷，极易在婚后引发强烈的被背叛感。",
+    opener: "孝敬各自父母肯定都是应该的，咱们能不能提前聊清楚大致的年节预算和遇到亲友借钱时必须两个人一起拍板的底线？"
+  },
+  // 家务与生活 (3)
+  {
+    id: "mt4",
+    group: "家务与生活",
+    title: "日常家务分工与精力公平感",
+    why: "做饭洗碗买菜打扫不是「帮谁做」，而是共同生活的基本维护成本，需要清晰认领。",
+    opener: "我们各自最不排斥、最讨厌的家务分别是什么？怎么分或者用扫地机/家政外包，能让两个人都觉得没那么憋屈？"
+  },
+  {
+    id: "mt5",
+    group: "家务与生活",
+    title: "定居城市、居住方式与是否同住",
+    why: "长期异地、是否和父母同住、租房还是买房压力，直接决定每天的基础幸福度。",
+    opener: "未来 3–5 年你理想中的定居城市和居住状态是什么？关于是否和双方父母同住或住多近，你的真实偏好是什么？"
+  },
+  {
+    id: "mt6",
+    group: "家务与生活",
+    title: "独处空间、社交频率与生活作息",
+    why: "提前承认彼此不同的充电方式，避免婚后把「想自己待一会」误解成「不爱我了」。",
+    opener: "你一周大概需要多少完全属于自己的放空/朋友聚会时间？我提前知道你的节奏，婚后就不会胡思乱想了。"
+  },
+  // 生育与养育 (2)
+  {
+    id: "mt7",
+    group: "生育与养育",
+    title: "生育意愿、时间表与不孕/风险预案",
+    why: "生育是唯一完全不可逆的共同决定，哪怕暂时不确定也要坦诚沟通底线。",
+    opener: "关于要不要孩子、大概什么时候要、如果身体或经济暂不允许怎么应对，我们能不能各自说出最真实的想法而不是互相迎合？"
+  },
+  {
+    id: "mt8",
+    group: "生育与养育",
+    title: "育儿分工、职业暂停保障与教育观",
+    why: "生育成本极易隐性压在一侧身上，提前谈清夜奶/接送/职场中断补偿才真正体现公平。",
+    opener: "如果以后有孩子，你想象中咱俩的工作和带娃怎么平衡？如果有一方阶段性减少收入在家照护，经济保障和话语权怎么安排？"
+  },
+  // 家庭边界与风险 (4)
+  {
+    id: "mt9",
+    group: "家庭边界与风险",
+    title: "原生家庭冲突站位与「各自沟通」原则",
+    why: "小两口能否形成稳定联盟，关键看长辈越界时亲生子女会不会温和而坚定地站出来沟通。",
+    opener: "以后如果我这边或你那边父母提出让我们不舒服的要求，咱们约定「各自的父母各自负责沟通挡回去」，不让另一半直接面对冲突好不好？"
+  },
+  {
+    id: "mt10",
+    group: "家庭边界与风险",
+    title: "冲突暂停协议与 24 小时修复机制",
+    why: "提前写好吵架时的刹车词与重连约定，能避免情绪失控时说出伤透人的狠话。",
+    opener: "等咱们以后真的情绪特别上头时，提前约一个暂停词好吗？各自安静半小时但保证几点回来接着好好说，绝不冷战超过一天。"
+  },
+  {
+    id: "mt11",
+    group: "家庭边界与风险",
+    title: "失业、重病与双方父母养老兜底预案",
+    why: "真正的队友感体现在面对黑天鹅风险时的共同规划，而非只享福不共患难。",
+    opener: "如果未来几年有一方突然失业、生大病，或者两边父母需要照护，咱们的基础应急金、保险和照护思路大概怎么搭？"
+  },
+  {
+    id: "mt12",
+    group: "家庭边界与风险",
+    title: "对忠诚、异地边界与体面分手的底线共识",
+    why: "敢于在清醒相爱时把底线和最坏预案说清楚，本身就是高度成熟与彼此尊重的标志。",
+    opener: "你在异性社交边界和忠诚度上最介意什么？万一将来真的走到尽力也无法继续的那天，你希望彼此怎样体面处理？"
+  }
+];
+
 const AI_PRESET_GROUPS = [
   { id: "cn", label: "国内主流" },
   { id: "global", label: "国际与聚合" },
@@ -2315,6 +2819,23 @@ function createEmptyState() {
     principles: [],
     theoryNotes: [],
     balanceLogs: [],
+    marriage: {
+      partnerLabel: "",
+      vetoes: {},
+      scores: {
+        selfReady: 3,
+        floorSafety: 3,
+        repair: 3,
+        financeOps: 3,
+        lifestyleKids: 3,
+        familyBoundary: 3,
+        crisisAlly: 3
+      },
+      biases: {},
+      notes: "",
+      assessments: [],
+      alignment: {}
+    },
     aiConfig: {
       protocol: "openai",
       baseUrl: "https://api.deepseek.com/v1",
@@ -2621,6 +3142,76 @@ function createDemoState() {
       favorite: true,
       mastery: "practicing",
       date: "2026-12-23"
+    },
+    {
+      id: "tn_m_1",
+      scope: "marriage",
+      title: "「各自原生家庭各自沟通」防火墙原则",
+      kind: "理论观点",
+      stage: "S5",
+      source: "家庭社会学 / 差序格局实践（示例）",
+      verdict: "值得吸收",
+      content: "婚后很多婆媳或岳婿矛盾，本质不是老人有多坏，而是亲生子女躲在后面不表态，把伴侣直接推到了冲突前线。",
+      axioms: ["mutual-filter", "long-term-repair"],
+      tags: ["原生家庭", "边界", "婚姻"],
+      analysis: {
+        essence: "小家庭先关门对齐，对外涉及哪边长辈就由亲生子女温和挡回去。",
+        formula: "[私下与伴侣先达成一致] + [由亲生子女以「我们商量好了」出面沟通] + [不把私下怨言原样转述给双方父母]",
+        coreInsight: "血缘亲情容错率远高于姻亲关系。亲生子女沟通被误解三天能和好，伴侣直接硬刚可能结怨十年。",
+        trapCheck: "前提是双方确实站在同一战线；若一方总在长辈面前当老好人、回头要求伴侣「忍一忍」，规则就会彻底失效。",
+        myRewrite: "爸妈，这件事我和 TA 已经一起商量好了，就按我们的小家庭方案办，你们放心过好自己的日子。",
+        triggerWhen: "任何一方父母试图干预居住、财务、育儿或婚礼流程等小家庭内部决定时。",
+        actionSteps: [
+          { id: "st_m1_1", text: "先不急着在长辈面前争对错，私下与伴侣对齐统一立场", done: true },
+          { id: "st_m1_2", text: "约定由亲生子女使用「我决定/我们商量好」而非「是 TA 不让」对外回应", done: false },
+          { id: "st_m1_3", text: "事后互相肯定彼此的站位，加固核心小家庭信任", done: false }
+        ],
+        successSignal: "伴侣感到自己是被保护的「自己人」，长辈逐渐尊重小家庭的独立决策权。"
+      },
+      practiceVars: [
+        {
+          id: "pv_m1_1",
+          scene: "婚前谈判",
+          text: "以后要是两边长辈提了让我们压力大的建议，咱们约定先私下商量好，再各自跟各自爸妈温和说明，你觉得这样是不是最省心？",
+          date: "2026-12-24"
+        }
+      ],
+      practiceLogs: [],
+      aiAnalysis: "",
+      favorite: true,
+      mastery: "practicing",
+      date: "2026-12-24"
+    },
+    {
+      id: "tn_m_2",
+      scope: "marriage",
+      title: "「婚后应该就会改好」改造幻想（反面教材）",
+      kind: "反面教材",
+      stage: "S5",
+      source: "常见催婚劝说语录（示例拆解）",
+      verdict: "警惕毒鸡汤/操控",
+      content: "他/她现在是爱乱花钱、遇到事就逃避、情绪上头摔东西，但男人/女人结了婚有了责任感、生个孩子自然就会收心变成熟了。",
+      axioms: ["behavioral-signals", "mutual-filter"],
+      tags: ["婚姻避坑", "下限原则", "反幻想"],
+      analysis: {
+        essence: "婚约与生育只会把压力和原有缺点放大 3 倍，绝不会自动改造一个人。",
+        formula: "[写出当下最介意的 2 个真实短板] + [假设未来 10 年完全不改] + [若无法接受立刻暂停推进]",
+        coreInsight: "把「期待对方改变」当成结婚前提，本质是拿终身幸福去赌极小概率事件，并常被用于催婚话术掩盖红灯。",
+        trapCheck: "千万别把「我用爱感化 TA」当成自我牺牲剧本，尤其是涉及暴力、成瘾、隐瞒债务与冷暴力时。",
+        myRewrite: "按 TA 今天真实的言行来看，如果十年后一点没变，我愿意和这样的队友一起生活吗？",
+        triggerWhen: "准备谈婚论嫁、被催婚催生，或开始反复替对方的坏习惯找借口时。",
+        actionSteps: [
+          { id: "st_m2_1", text: "诚实写下目前最让自己心里发慌的 2 个事实行为（不美化）", done: false },
+          { id: "st_m2_2", text: "在「婚姻决策 → 适婚度评估」核对 8 项红线与最低处下限分", done: false }
+        ],
+        successSignal: "能在清醒客观的现实基础上决定推进、观察或体面离开。"
+      },
+      practiceVars: [],
+      practiceLogs: [],
+      aiAnalysis: "",
+      favorite: false,
+      mastery: "analyzed",
+      date: "2026-12-25"
     }
   ];
   s.balanceLogs = [
@@ -2639,6 +3230,42 @@ function createDemoState() {
       note: "（示例）恢复了周三跑步和周末朋友聚餐，明显没那么容易因为慢回焦虑了。"
     }
   ];
+  s.marriage = {
+    partnerLabel: "林舟（示例伴侣）",
+    vetoes: {},
+    scores: {
+      selfReady: 4,
+      floorSafety: 4,
+      repair: 4,
+      financeOps: 3,
+      lifestyleKids: 4,
+      familyBoundary: 3,
+      crisisAlly: 4
+    },
+    biases: { mb1: false, mb2: false, mb3: false },
+    notes: "（示例）整体情绪安全与冲突修复稳定；目前待重点谈透婚后父母补贴预算与春节两边安排。",
+    assessments: [
+      {
+        id: "ma_demo_1",
+        date: "2026-12-25",
+        partnerLabel: "林舟（示例伴侣）",
+        level: "caution",
+        label: "黄灯待对齐 · 先谈透关键分歧再决定",
+        avgScore: 3.7,
+        vetoCount: 0,
+        biasCount: 0,
+        minDimLabel: "财务分工",
+        minDimScore: 3,
+        note: "（示例）首次完整评估：品行下限与托底感稳固，需优先把财务分工和原生家庭边界谈成书面共识。"
+      }
+    ],
+    alignment: {
+      mt1: { status: "aligned", note: "双方已坦诚核对存款与无负债状况，无隐瞒。" },
+      mt4: { status: "aligned", note: "约定工作日简餐轮流、周末大扫除各分区域并配洗碗机。" },
+      mt2: { status: "discussing", note: "倾向共同账户+各自零花钱，比例和大额阈值周末继续对。" },
+      mt9: { status: "conflict", note: "双方对「父母是否保留新家备用钥匙」目前意见不同，需继续温和沟通。" }
+    }
+  };
   s.ui.activeContactId = "c_demo_1";
   return s;
 }
@@ -3290,6 +3917,8 @@ function normalizeTheoryNote(raw) {
 
   const normalized = {
     id: n.id || uid("tn"),
+    scope: n.scope === "marriage" ? "marriage" : "dating",
+    sourceId: String(n.sourceId || ""),
     title: String(n.title || "未命名素材"),
     kind: n.kind || "理论观点",
     stage: n.stage || "通用",
@@ -3317,6 +3946,131 @@ function normalizeTheoryNote(raw) {
   };
   normalized.mastery = computeNoteMastery(normalized);
   return normalized;
+}
+
+function normalizeMarriage(raw) {
+  const m = raw && typeof raw === "object" ? raw : {};
+  const validStatus = new Set(["todo", "discussing", "aligned", "conflict"]);
+  const scores = {};
+  MARRIAGE_DIMS.forEach((d) => {
+    const v = Number(m.scores?.[d.id]);
+    scores[d.id] = Number.isFinite(v) ? Math.max(1, Math.min(5, Math.round(v))) : 3;
+  });
+  const vetoes = {};
+  MARRIAGE_VETOES.forEach((v) => {
+    vetoes[v.id] = !!m.vetoes?.[v.id];
+  });
+  const biases = {};
+  MARRIAGE_BIASES.forEach((b) => {
+    biases[b.id] = !!m.biases?.[b.id];
+  });
+  const alignment = {};
+  if (m.alignment && typeof m.alignment === "object") {
+    MARRIAGE_TOPICS.forEach((t) => {
+      const entry = m.alignment[t.id];
+      if (!entry || typeof entry !== "object") return;
+      const st = validStatus.has(entry.status) ? entry.status : "todo";
+      const note = String(entry.note || "");
+      if (st !== "todo" || note.trim()) {
+        alignment[t.id] = { status: st, note };
+      }
+    });
+  }
+  const assessments = Array.isArray(m.assessments)
+    ? m.assessments
+        .filter((a) => a && a.id)
+        .map((a) => ({
+          id: String(a.id),
+          date: String(a.date || todayStr()),
+          partnerLabel: String(a.partnerLabel || ""),
+          level: ["veto", "red", "caution", "good"].includes(a.level) ? a.level : "caution",
+          label: String(a.label || ""),
+          avgScore: Number.isFinite(Number(a.avgScore)) ? Number(Number(a.avgScore).toFixed(1)) : 3,
+          vetoCount: Math.max(0, Number(a.vetoCount) || 0),
+          biasCount: Math.max(0, Number(a.biasCount) || 0),
+          minDimLabel: String(a.minDimLabel || ""),
+          minDimScore: Math.max(1, Math.min(5, Number(a.minDimScore) || 3)),
+          note: String(a.note || "")
+        }))
+        .sort((a, b) => (b.date || "").localeCompare(a.date || ""))
+    : [];
+
+  return {
+    partnerLabel: String(m.partnerLabel || ""),
+    vetoes,
+    scores,
+    biases,
+    notes: String(m.notes || ""),
+    assessments,
+    alignment
+  };
+}
+
+function evaluateMarriageReadiness(mRaw) {
+  const m = normalizeMarriage(mRaw);
+  const triggeredVetoes = MARRIAGE_VETOES.filter((v) => m.vetoes[v.id]);
+  const triggeredBiases = MARRIAGE_BIASES.filter((b) => m.biases[b.id]);
+  const vetoCount = triggeredVetoes.length;
+  const biasCount = triggeredBiases.length;
+
+  const dimList = MARRIAGE_DIMS.map((d) => ({
+    ...d,
+    score: m.scores[d.id]
+  }));
+  const sum = dimList.reduce((s, d) => s + d.score, 0);
+  const avgScore = Number((sum / dimList.length).toFixed(1));
+  const totalPct = Math.round(((avgScore - 1) / 4) * 100);
+  const minDim = dimList.reduce((lo, cur) => (cur.score < lo.score ? cur : lo), dimList[0]);
+  const conflictTopics = MARRIAGE_TOPICS.filter((t) => m.alignment?.[t.id]?.status === "conflict").length;
+  const alignedTopics = MARRIAGE_TOPICS.filter((t) => m.alignment?.[t.id]?.status === "aligned").length;
+
+  if (vetoCount > 0) {
+    return {
+      level: "veto",
+      tagCls: "tag-danger",
+      label: "红灯一票否决 · 暂不宜进入婚姻",
+      summary: `检测到 ${vetoCount} 项硬性红线。根据「下限决定论公理」，安全与诚信红线具有非对称毁灭性，其余维度即使全部满分也绝不能用来抵消或取平均。`,
+      action: "请立刻暂停推进领证/订婚决定，优先确保自身人身与财务安全，寻求可信赖亲友或专业律师/心理咨询师支持。",
+      triggeredVetoes, vetoCount, triggeredBiases, biasCount,
+      dimList, avgScore, totalPct, minDim, conflictTopics, alignedTopics
+    };
+  }
+  if (minDim.score <= 2 || avgScore < 3.0) {
+    return {
+      level: "red",
+      tagCls: "tag-danger",
+      label: "核心短板明显 · 建议暂缓观察 3–6 个月",
+      summary: `当前 7 维均分 ${avgScore}/5，最低短板「${minDim.label}」仅 ${minDim.score}/5。在关键承重柱明显欠缺时领证，婚后摩擦会被放大数倍。`,
+      action: `建议推迟婚期 3–6 个月，带着「${minDim.shortLabel}」问题去「婚前 12 题深谈」做一次坦诚沟通，并以持续行为兑现为准。`,
+      triggeredVetoes, vetoCount, triggeredBiases, biasCount,
+      dimList, avgScore, totalPct, minDim, conflictTopics, alignedTopics
+    };
+  }
+  if (avgScore < 3.8 || minDim.score === 3 || biasCount >= 2 || conflictTopics > 0) {
+    const reasons = [];
+    if (avgScore < 3.8) reasons.push(`均分 ${avgScore}/5 尚未达稳健线`);
+    if (minDim.score === 3) reasons.push(`「${minDim.shortLabel}」仍停在及格边缘`);
+    if (biasCount >= 2) reasons.push(`存在 ${biasCount} 项催促型认知偏差`);
+    if (conflictTopics > 0) reasons.push(`婚前清单有 ${conflictTopics} 项核心分歧`);
+    return {
+      level: "caution",
+      tagCls: "tag-caution",
+      label: "黄灯待对齐 · 先谈透关键分歧再决定",
+      summary: `未触及硬红线，但仍存在待校准项：${reasons.join("、")}。婚前摊开谈透的成本远低于婚后返工。`,
+      action: "优先在「婚前 12 题必谈」里解决标红分歧，并把口头承诺落实为「旅行 / 谈钱 / 生病照料」中的真实协作样本。",
+      triggeredVetoes, vetoCount, triggeredBiases, biasCount,
+      dimList, avgScore, totalPct, minDim, conflictTopics, alignedTopics
+    };
+  }
+  return {
+    level: "good",
+    tagCls: "tag-good",
+    label: "绿灯具备基础 · 可进入婚前落地试运行",
+    summary: `零硬红线、7 维均分 ${avgScore}/5 且无核心未决分歧。你们已具备现代平等婚姻的核心承重结构（当前已对齐 ${alignedTopics}/12 项必谈议题）。`,
+    action: "下一步建议完成尚未对齐的必谈议题、整理书面共识纪要，并把「退出底气与 24h 修复协议」纳入长期维护。",
+    triggeredVetoes, vetoCount, triggeredBiases, biasCount,
+    dimList, avgScore, totalPct, minDim, conflictTopics, alignedTopics
+  };
 }
 
 function normalizeContact(raw) {
@@ -3489,6 +4243,7 @@ const Store = {
       principles: Array.isArray(raw.principles) ? raw.principles : [],
       theoryNotes: Array.isArray(raw.theoryNotes) ? raw.theoryNotes.map(normalizeTheoryNote) : [],
       balanceLogs: Array.isArray(raw.balanceLogs) ? raw.balanceLogs.map(normalizeBalanceLog).sort((a, b) => b.date.localeCompare(a.date)) : [],
+      marriage: normalizeMarriage(raw.marriage),
       aiConfig: { ...base.aiConfig, ...(raw.aiConfig || {}) },
       ui: { ...base.ui, ...(raw.ui || {}) }
     };
@@ -3519,6 +4274,8 @@ const Store = {
       const lTime = String(loc.updatedAt || loc.date || "");
       const iTime = String(other.updatedAt || other.date || "");
       const base = iTime > lTime ? { ...other } : { ...loc };
+      base.scope = base.scope === "marriage" || loc.scope === "marriage" ? "marriage" : "dating";
+      base.sourceId = base.sourceId || loc.sourceId || other.sourceId || "";
       base.analysis = { ...(iTime > lTime ? loc.analysis : other.analysis), ...(iTime > lTime ? other.analysis : loc.analysis) };
       base.analysis.actionSteps = mergeById(loc.analysis?.actionSteps, other.analysis?.actionSteps).list;
       base.practiceVars = mergeById(loc.practiceVars, other.practiceVars).list;
@@ -3531,6 +4288,29 @@ const Store = {
     });
 
     const balanceRes = mergeById(cur.balanceLogs, inc.balanceLogs);
+    const mAssessRes = mergeById(cur.marriage.assessments, inc.marriage.assessments);
+    const mergedAlignment = { ...(cur.marriage.alignment || {}) };
+    Object.entries(inc.marriage.alignment || {}).forEach(([tid, incEntry]) => {
+      const locEntry = mergedAlignment[tid];
+      if (!locEntry) {
+        mergedAlignment[tid] = incEntry;
+      } else {
+        const nextStatus = locEntry.status && locEntry.status !== "todo" ? locEntry.status : incEntry.status;
+        const nextNote = locEntry.note && locEntry.note.trim() ? locEntry.note : incEntry.note;
+        mergedAlignment[tid] = { status: nextStatus || "todo", note: nextNote || "" };
+      }
+    });
+    const curMarriageHasCustom = !!(cur.marriage.partnerLabel || cur.marriage.notes || Object.values(cur.marriage.vetoes).some(Boolean) || Object.values(cur.marriage.biases).some(Boolean) || Object.values(cur.marriage.scores).some((v) => v !== 3));
+    const mergedMarriage = normalizeMarriage({
+      partnerLabel: cur.marriage.partnerLabel || inc.marriage.partnerLabel,
+      vetoes: curMarriageHasCustom ? cur.marriage.vetoes : inc.marriage.vetoes,
+      scores: curMarriageHasCustom ? cur.marriage.scores : inc.marriage.scores,
+      biases: curMarriageHasCustom ? cur.marriage.biases : inc.marriage.biases,
+      notes: cur.marriage.notes || inc.marriage.notes,
+      assessments: mAssessRes.list,
+      alignment: mergedAlignment
+    });
+
     const questsRes = mergeById(cur.customQuests, inc.customQuests);
     const depRes = mergeById(cur.partner.deposits, inc.partner.deposits);
     const ckRes = mergeById(cur.partner.checkups, inc.partner.checkups);
@@ -3576,6 +4356,7 @@ const Store = {
       principles: principlesRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
       theoryNotes: theoryRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
       balanceLogs: balanceRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      marriage: mergedMarriage,
       // Keep local device display and AI credential preferences
       theme: cur.theme,
       privacyBlur: cur.privacyBlur,
@@ -3591,6 +4372,7 @@ const Store = {
       theoryNotesAdded: theoryRes.added,
       principlesAdded: principlesRes.added,
       balanceAdded: balanceRes.added,
+      marriageAssessmentsAdded: mAssessRes.added,
       updatedCount: contactsRes.updated + reviewsRes.updated + theoryRes.updated + principlesRes.updated + balanceRes.updated
     };
   },
@@ -3693,7 +4475,8 @@ const Store = {
       tNotes.forEach((n, idx) => {
         const axNames = (n.axioms || []).map((id) => getAxiomById(id)?.title).filter(Boolean).join("、");
         const mMeta = getMasteryMeta(computeNoteMastery(n));
-        lines.push(`### ${idx + 1}. ${n.title || n.kind}（${n.date || ""}）`);
+        const scopeTag = n.scope === "marriage" ? "[婚姻与家庭]" : "[恋爱与伴侣]";
+        lines.push(`### ${idx + 1}. ${scopeTag} ${n.title || n.kind}（${n.date || ""}）`);
         lines.push(`- 类型：${n.kind} ｜ 评级：${n.verdict || "待分析"} ｜ 阶段：${n.stage || "通用"} ｜ 进度：${mMeta.label}${n.source ? ` ｜ 来源：${n.source}` : ""}`);
         if (axNames) lines.push(`- 关联公理：${axNames}`);
         if (n.tags?.length) lines.push(`- 标签：${n.tags.join("、")}`);
@@ -3726,6 +4509,37 @@ const Store = {
         if (n.aiAnalysis) lines.push(`- **AI 深度拆解**：\n${n.aiAnalysis}`);
         lines.push(``);
       });
+    }
+
+    const mState = normalizeMarriage(appState.marriage);
+    const mEval = evaluateMarriageReadiness(mState);
+    const hasMarriageData = !!(
+      mState.partnerLabel || mState.notes || mState.assessments.length
+      || mEval.vetoCount > 0 || mEval.biasCount > 0
+      || Object.keys(mState.alignment || {}).length > 0
+      || Object.values(mState.scores).some((v) => v !== 3)
+    );
+    if (hasMarriageData) {
+      const stLabels = { todo: "待讨论", discussing: "讨论中", aligned: "已达成共识", conflict: "核心分歧" };
+      lines.push(`## 六、婚姻适婚度评估与婚前核心约定`);
+      if (mState.partnerLabel) lines.push(`- 评估对象：${mState.partnerLabel}`);
+      lines.push(`- 当前判定：**${mEval.label}**（7 维均分 ${mEval.avgScore}/5 · 硬红线 ${mEval.vetoCount} 项 · 认知偏差 ${mEval.biasCount} 项）`);
+      lines.push(`- 结论摘要：${mEval.summary}`);
+      if (mEval.triggeredVetoes.length) {
+        lines.push(`- **触发红线**：`);
+        mEval.triggeredVetoes.forEach((v) => lines.push(`  - ${v.text}`));
+      }
+      lines.push(`- **7 维得分**：${mEval.dimList.map((d) => `${d.shortLabel} ${d.score}/5`).join(" ｜ ")}`);
+      if (mState.notes) lines.push(`- 补充观察：${mState.notes}`);
+      const filledTopics = MARRIAGE_TOPICS.filter((t) => mState.alignment?.[t.id] && (mState.alignment[t.id].status !== "todo" || mState.alignment[t.id].note?.trim()));
+      if (filledTopics.length) {
+        lines.push(`- **婚前必谈议题进展 (${filledTopics.length}/${MARRIAGE_TOPICS.length})**：`);
+        filledTopics.forEach((t) => {
+          const entry = mState.alignment[t.id];
+          lines.push(`  - [${stLabels[entry.status] || "待讨论"}] **${t.title}**${entry.note?.trim() ? `：${entry.note.trim()}` : ""}`);
+        });
+      }
+      lines.push(``);
     }
     return lines.join("\n");
   }
@@ -4304,6 +5118,13 @@ const AIEngine = {
     if (partnerName && partnerName !== "未来/示例伴侣") {
       out = out.split(partnerName).join("伴侣");
     }
+    const mLabel = (appState?.marriage?.partnerLabel || "").replace(/（示例.*）|\(示例.*\)/g, "").trim();
+    if (mLabel && mLabel.length >= 1) {
+      out = out.split(mLabel).join("评估对象");
+    }
+    if (appState?.marriage?.partnerLabel) {
+      out = out.split(appState.marriage.partnerLabel).join("评估对象");
+    }
     return out;
   },
 
@@ -4421,6 +5242,54 @@ ${this.sanitize(note.content || "")}
 2. 先用 1–2 句自然口语抛出现实开场，等我尝试套用上述精华/公式来回应。
 3. 每次只回复 1–3 句符合微信或面谈口吻的真实回应，不跳出角色说教。
 4. 当我说「结束复盘」时，请切换为第一性原理恋爱教练，评估我有没有真正用出这条精华（打分 0–100），指出 2 个亮点、2 个改进点和更自然的示范表达。`;
+  },
+
+  buildMarriageDecisionPrompt(mRaw, evalRes) {
+    const m = normalizeMarriage(mRaw);
+    const ev = evalRes || evaluateMarriageReadiness(m);
+    const vetoLines = ev.triggeredVetoes.length
+      ? ev.triggeredVetoes.map((v) => `- ${v.text}`).join("\n")
+      : "- 暂未勾选硬性红线";
+    const biasLines = ev.triggeredBiases.length
+      ? ev.triggeredBiases.map((b) => `- ${b.label}：${b.desc}`).join("\n")
+      : "- 暂未勾选明显催促型偏差";
+    const dimLines = ev.dimList.map((d) => `- ${d.label}：${d.score}/5`).join("\n");
+    const stMap = { todo: "待讨论", discussing: "讨论中", aligned: "已达成共识", conflict: "核心分歧" };
+    const topicLines = MARRIAGE_TOPICS.filter((t) => m.alignment?.[t.id] && (m.alignment[t.id].status !== "todo" || m.alignment[t.id].note?.trim()))
+      .map((t) => {
+        const entry = m.alignment[t.id];
+        return `- [${stMap[entry.status] || "待讨论"}] ${t.title}${entry.note?.trim() ? `：${this.sanitize(entry.note.trim())}` : ""}`;
+      }).join("\n") || "- 尚未填写婚前必谈议题记录";
+
+    return `请基于「婚姻第一性原理」（合伙人本质、下限决定论、核心小家庭优先、显性契约、不可改造、退出能力保障尊严）帮我理性剖析这份婚前评估（已脱敏）。
+
+【当前评估概览】
+- 综合判定：${ev.label}
+- 7 维均分：${ev.avgScore}/5 ｜ 最低短板：${ev.minDim.label}（${ev.minDim.score}/5）
+- 补充观察：${this.sanitize(m.notes || "无")}
+
+【Gate A：硬性红线触发】
+${vetoLines}
+
+【Gate B：7 维可行性得分】
+${dimLines}
+
+【Gate C：认知偏差排雷】
+${biasLines}
+
+【婚前必谈清单进展】
+${topicLines}
+
+请严格坚持反催婚、反「结了婚就会改」幻想、反 PUA 与性别平等视角，按以下 5 部分输出：
+### 1. 冷静结论与风险定性
+（明确给出「推进 / 暂缓观察 / 立刻刹车」的逻辑依据，说明是否存在无法被高分项抵消的下限风险）
+### 2. 我可能没看清的 3 个盲点
+（特别排查沉没成本、社会时钟、美化短板或把情绪价值当现实托底）
+### 3. 未来 90 天必须验证的 3 场现实压力测试
+（给出具体可观察行为指标，不看口头承诺）
+### 4. 下一次婚前深谈的平等开场话术
+（针对当前得分最低的维度和核心分歧议题，给我 2 段温和且坚定的开场表达）
+### 5. 如果最终决定继续或退出，各自的安全底线是什么`;
   },
 
   stripThinking(text) {
@@ -4584,6 +5453,13 @@ const uiState = {
   theoryLibAxiom: "ALL",
   theoryLibFavOnly: false,
   theoryLibMastery: "ALL",
+  theoryLibScope: "ALL",
+  fwCategory: "ALL",
+  fwScope: "ALL",
+  fwSearch: "",
+  expandedFramework: "th_gottman_horsemen",
+  marriageTab: "readiness",
+  expandedMarriageAxiom: "m-partner",
   practiceTab: "drills",
   drillFilter: "ALL",
   prepTab: "lint",
@@ -4757,6 +5633,8 @@ function updateAIStatusBadge() {
 function navigate(route, opts = {}) {
   uiState.route = route;
   if (opts.theoryTab) uiState.theoryTab = opts.theoryTab;
+  if (opts.theoryLibScope) uiState.theoryLibScope = opts.theoryLibScope;
+  if (opts.marriageTab) uiState.marriageTab = opts.marriageTab;
   if (opts.practiceTab) uiState.practiceTab = opts.practiceTab;
   if (opts.drillFilter) uiState.drillFilter = opts.drillFilter;
   if (opts.questFilter) uiState.questFilter = opts.questFilter;
@@ -4780,8 +5658,17 @@ function renderCurrentRoute() {
   if (uiState.route === "overview") renderOverview(root);
   else if (uiState.route === "theory") renderTheory(root);
   else if (uiState.route === "relationships") renderRelationships(root);
+  else if (uiState.route === "marriage") renderMarriage(root);
   else if (uiState.route === "practice") renderPractice(root);
   else if (uiState.route === "review") renderReview(root);
+}
+
+function refreshActiveTheoryHost() {
+  const root = document.getElementById("main-content");
+  if (!root) return;
+  if (uiState.route === "marriage") renderMarriage(root);
+  else if (uiState.route === "theory") renderTheory(root);
+  else renderCurrentRoute();
 }
 
 /* ============================================================================
@@ -5005,8 +5892,9 @@ function renderOverview(root) {
               `;
             }).join("")}
           </div>
-          <div class="row" style="padding-top:4px;gap:8px;">
+          <div class="row" style="padding-top:4px;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-primary" id="ov-lint" type="button">发前 15 秒安检</button>
+            <button class="btn btn-sm" id="ov-marriage" type="button">婚姻评估</button>
             <button class="btn btn-sm" data-jump="practice" data-sub="quests" type="button">全部微行动</button>
             <button class="btn btn-sm btn-ghost" data-jump="relationships" type="button">打开关系空间</button>
           </div>
@@ -5120,6 +6008,7 @@ function renderOverview(root) {
 
   root.querySelector("#ov-sos").addEventListener("click", openSOSModal);
   root.querySelector("#ov-lint").addEventListener("click", () => navigate("practice", { practiceTab: "prep", prepTab: "lint" }));
+  root.querySelector("#ov-marriage").addEventListener("click", () => navigate("marriage", { marriageTab: "readiness" }));
   root.querySelector("#ov-bal-check").addEventListener("click", openBalanceCheckModal);
   root.querySelector("#ov-bal-trend").addEventListener("click", () => navigate("theory", { theoryTab: "self" }));
   root.querySelector("#ov-quick-review").addEventListener("click", () => navigate("review", { reviewTab: "new", reviewMode: "quick" }));
@@ -5146,15 +6035,16 @@ function renderTheory(root) {
     <div class="page-head">
       <div>
         <h1 class="serif">原理与自我校准</h1>
-        <p class="page-lead">拒绝零碎玄学话术。先用六条公理建立判断坐标系，再用全周期地图和底线卡稳住自己。</p>
+        <p class="page-lead">拒绝零碎玄学话术。用公理建立坐标系，系统吸收国内外经典与高共识硬核理论，再落回自我校准与实操。</p>
       </div>
     </div>
 
     <div class="tab-strip" role="tablist">
-      <button class="tab-btn ${uiState.theoryTab === "axioms" ? "active" : ""}" data-t-tab="axioms" type="button">六大第一性原理公理</button>
-      <button class="tab-btn ${uiState.theoryTab === "roadmap" ? "active" : ""}" data-t-tab="roadmap" type="button">全生命周期 6 阶段地图</button>
-      <button class="tab-btn ${uiState.theoryTab === "self" ? "active" : ""}" data-t-tab="self" type="button">自我校准与迷你自测</button>
-      <button class="tab-btn ${uiState.theoryTab === "library" ? "active" : ""}" data-t-tab="library" type="button">收集与拆解分析 (${(appState.theoryNotes || []).length})</button>
+      <button class="tab-btn ${uiState.theoryTab === "axioms" ? "active" : ""}" data-t-tab="axioms" type="button">六大核心公理</button>
+      <button class="tab-btn ${uiState.theoryTab === "frameworks" ? "active" : ""}" data-t-tab="frameworks" type="button">经典与硬核理论 (${THEORY_ENCYCLOPEDIA.length})</button>
+      <button class="tab-btn ${uiState.theoryTab === "roadmap" ? "active" : ""}" data-t-tab="roadmap" type="button">6 阶段地图</button>
+      <button class="tab-btn ${uiState.theoryTab === "self" ? "active" : ""}" data-t-tab="self" type="button">自我校准</button>
+      <button class="tab-btn ${uiState.theoryTab === "library" ? "active" : ""}" data-t-tab="library" type="button">收集与拆解 (${(appState.theoryNotes || []).length})</button>
     </div>
 
     <div id="theory-body"></div>
@@ -5169,9 +6059,206 @@ function renderTheory(root) {
 
   const body = root.querySelector("#theory-body");
   if (uiState.theoryTab === "axioms") renderAxiomsTab(body);
+  else if (uiState.theoryTab === "frameworks") renderFrameworksTab(body);
   else if (uiState.theoryTab === "roadmap") renderRoadmapTab(body);
   else if (uiState.theoryTab === "self") renderSelfTab(body);
   else renderTheoryLibraryTab(body);
+}
+
+function renderFrameworksTab(container) {
+  const catMeta = {
+    global: { label: "国外经典", cls: "tag-accent" },
+    china: { label: "国内著名", cls: "tag-good" },
+    grassroots: { label: "民间硬核高共识", cls: "tag-caution" }
+  };
+  const scopeLabel = { dating: "恋爱与伴侣", marriage: "婚姻与家庭", both: "恋婚通用" };
+  const cnt = (cat) => THEORY_ENCYCLOPEDIA.filter((t) => t.category === cat).length;
+
+  container.innerHTML = `
+    <div class="stack">
+      <div class="note-strip small">
+        <strong>理论库说明：</strong>收录 ${THEORY_ENCYCLOPEDIA.length} 个经受逻辑与现实检验的框架——包含国外经典心理学、国内社会学/心理学者核心观点，以及虽不学术但极符合第一性原理的高共识民间法则。点选「收到我的拆解库去实操」即可一键转成你的可打卡剧本。
+      </div>
+
+      <section class="card stack-sm">
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;">
+          <input id="fw-search" type="text" value="${escapeHtml(uiState.fwSearch)}" placeholder="搜索理论名、学者来源、核心逻辑或公式…" aria-label="搜索经典与硬核理论" style="flex:1;min-width:200px;" />
+          <select id="fw-scope" aria-label="按适用领域筛选理论" style="width:auto;">
+            <option value="ALL" ${uiState.fwScope === "ALL" ? "selected" : ""}>全部领域</option>
+            <option value="dating" ${uiState.fwScope === "dating" ? "selected" : ""}>恋爱与伴侣</option>
+            <option value="marriage" ${uiState.fwScope === "marriage" ? "selected" : ""}>婚姻与家庭</option>
+            <option value="both" ${uiState.fwScope === "both" ? "selected" : ""}>恋婚通用</option>
+          </select>
+        </div>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="chip-select ${uiState.fwCategory === "ALL" ? "selected" : ""}" data-fw-cat="ALL" type="button">全部 (${THEORY_ENCYCLOPEDIA.length})</button>
+          <button class="chip-select ${uiState.fwCategory === "global" ? "selected" : ""}" data-fw-cat="global" type="button">国外经典 (${cnt("global")})</button>
+          <button class="chip-select ${uiState.fwCategory === "china" ? "selected" : ""}" data-fw-cat="china" type="button">国内著名 (${cnt("china")})</button>
+          <button class="chip-select ${uiState.fwCategory === "grassroots" ? "selected" : ""}" data-fw-cat="grassroots" type="button">民间硬核高共识 (${cnt("grassroots")})</button>
+        </div>
+      </section>
+
+      <div id="fw-list-wrap" class="stack"></div>
+    </div>
+  `;
+
+  const listWrap = container.querySelector("#fw-list-wrap");
+  const renderList = () => {
+    const q = (uiState.fwSearch || "").trim().toLowerCase();
+    const items = THEORY_ENCYCLOPEDIA.filter((fw) => {
+      if (uiState.fwCategory !== "ALL" && fw.category !== uiState.fwCategory) return false;
+      if (uiState.fwScope !== "ALL" && fw.scope !== uiState.fwScope) return false;
+      if (q) {
+        const hay = [fw.title, fw.origin, fw.core, fw.logic, fw.apply, fw.misuse, fw.formula].join(" ").toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (!items.length) {
+      listWrap.innerHTML = `<section class="card" style="text-align:center;padding:34px 18px;"><p class="small muted" style="margin:0;">没有匹配的理论，试试清空搜索词或切换分类。</p></section>`;
+      return;
+    }
+
+    const collectedIds = new Set((appState.theoryNotes || []).map((n) => n.sourceId).filter(Boolean));
+    const collectedTitles = new Set((appState.theoryNotes || []).map((n) => n.title));
+
+    listWrap.innerHTML = items.map((fw) => {
+      const open = uiState.expandedFramework === fw.id;
+      const cm = catMeta[fw.category] || { label: fw.category, cls: "" };
+      const isCollected = collectedIds.has(fw.id) || collectedTitles.has(fw.title);
+      return `
+        <article class="axiom-card">
+          <button class="axiom-head" data-toggle-fw="${fw.id}" type="button" aria-expanded="${open}">
+            <div style="min-width:0;text-align:left;">
+              <div class="row" style="gap:6px;margin-bottom:4px;flex-wrap:wrap;">
+                <span class="tag ${cm.cls}">${escapeHtml(cm.label)}</span>
+                <span class="tag">${escapeHtml(scopeLabel[fw.scope] || fw.scope)}</span>
+                <span class="xs muted">${escapeHtml(fw.origin)}</span>
+              </div>
+              <div class="serif" style="font-size:17px;font-weight:700;margin:2px 0;">${escapeHtml(fw.title)}</div>
+              <div class="small secondary">${escapeHtml(fw.core)}</div>
+            </div>
+            <span class="tag" style="flex-shrink:0;">${open ? "收起" : "展开"}</span>
+          </button>
+          ${open ? `
+            <div class="axiom-body">
+              <div>
+                <div class="xs muted" style="font-weight:600;margin-bottom:4px;">底层逻辑与为什么成立</div>
+                <p class="small" style="margin:0;color:var(--text-secondary);">${escapeHtml(fw.logic)}</p>
+              </div>
+              <div class="contrast-pair">
+                <div class="contrast-box truth">
+                  <div class="xs" style="color:var(--good);font-weight:600;margin-bottom:4px;">现实怎么用</div>
+                  ${escapeHtml(fw.apply)}
+                </div>
+                <div class="contrast-box myth">
+                  <div class="xs" style="color:var(--danger);font-weight:600;margin-bottom:4px;">误用与适用边界</div>
+                  ${escapeHtml(fw.misuse)}
+                </div>
+              </div>
+              <div class="note-strip row-between" style="align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                <div class="small" style="flex:1;min-width:180px;"><strong>可复用公式：</strong>${formatFormulaHtml(fw.formula)}</div>
+                <button class="btn btn-sm btn-ghost" data-fw-copy="${fw.id}" type="button">复制公式</button>
+              </div>
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-sm ${isCollected ? "" : "btn-primary"}" data-fw-collect="${fw.id}" type="button">${isCollected ? "已在拆解库（点此查看）" : "收到我的拆解库去实操"}</button>
+                ${(fw.axioms || []).map((id) => `<span class="tag tag-accent">${escapeHtml(getAxiomById(id)?.title || id)}</span>`).join("")}
+                ${fw.scope === "marriage" ? `<button class="btn btn-sm btn-ghost" data-fw-go-marriage="1" type="button">去婚姻模块实操</button>` : ""}
+              </div>
+            </div>
+          ` : ""}
+        </article>
+      `;
+    }).join("");
+
+    listWrap.querySelectorAll("[data-toggle-fw]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = btn.dataset.toggleFw;
+        uiState.expandedFramework = uiState.expandedFramework === id ? null : id;
+        renderList();
+      });
+    });
+
+    listWrap.querySelectorAll("[data-fw-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fw = THEORY_ENCYCLOPEDIA.find((x) => x.id === btn.dataset.fwCopy);
+        if (fw) copyToClipboard(fw.formula, "已复制可复用公式");
+      });
+    });
+
+    listWrap.querySelectorAll("[data-fw-go-marriage]").forEach((btn) => {
+      btn.addEventListener("click", () => navigate("marriage", { marriageTab: "readiness" }));
+    });
+
+    listWrap.querySelectorAll("[data-fw-collect]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fw = THEORY_ENCYCLOPEDIA.find((x) => x.id === btn.dataset.fwCollect);
+        if (!fw) return;
+        appState.theoryNotes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
+        const existing = appState.theoryNotes.find((n) => n.sourceId === fw.id || n.title === fw.title);
+        if (existing) {
+          showToast("该理论已在你的拆解库中", "warm");
+          if (existing.scope === "marriage") navigate("marriage", { marriageTab: "library" });
+          else navigate("theory", { theoryTab: "library" });
+          return;
+        }
+        const targetScope = fw.scope === "marriage" ? "marriage" : "dating";
+        const newNote = normalizeTheoryNote({
+          id: uid("tn"),
+          scope: targetScope,
+          sourceId: fw.id,
+          title: fw.title,
+          kind: "理论观点",
+          stage: targetScope === "marriage" ? "S5" : "通用",
+          source: fw.origin,
+          verdict: "值得吸收",
+          tags: [catMeta[fw.category]?.label || "", targetScope === "marriage" ? "婚姻" : "恋爱"].filter(Boolean),
+          content: fw.core,
+          axioms: fw.axioms || [],
+          analysis: {
+            essence: fw.core,
+            formula: fw.formula,
+            coreInsight: fw.logic,
+            trapCheck: fw.misuse,
+            myRewrite: "",
+            triggerWhen: fw.apply,
+            actionSteps: [
+              { id: uid("st"), text: "先识别当下情境是否符合适用边界", done: false },
+              { id: uid("st"), text: "按可复用公式写下 1 句自己的真实表达或行动", done: false }
+            ],
+            successSignal: "能在真实互动里克制惯性反应，感受到更清晰的边界与安全感。"
+          },
+          favorite: false,
+          date: todayStr()
+        });
+        appState.theoryNotes.unshift(newNote);
+        Store.save();
+        showToast(`已收入「${targetScope === "marriage" ? "婚姻理论库" : "收集与拆解库"}」，可直接去实操`, "good");
+        renderTheory(document.getElementById("main-content"));
+      });
+    });
+  };
+
+  renderList();
+
+  container.querySelector("#fw-search").addEventListener("input", (e) => {
+    uiState.fwSearch = e.target.value;
+    renderList();
+  });
+  container.querySelector("#fw-scope").addEventListener("change", (e) => {
+    uiState.fwScope = e.target.value;
+    renderList();
+  });
+  container.querySelectorAll("[data-fw-cat]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      uiState.fwCategory = btn.dataset.fwCat;
+      container.querySelectorAll("[data-fw-cat]").forEach((b) => {
+        b.classList.toggle("selected", b.dataset.fwCat === uiState.fwCategory);
+      });
+      renderList();
+    });
+  });
 }
 
 function renderAxiomsTab(container) {
@@ -5548,8 +6635,10 @@ function sendNoteToReview(note, logCtx = null) {
   navigate("review", { reviewTab: "new", reviewMode: "deep" });
 }
 
-function renderTheoryLibraryTab(container) {
-  const notes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
+function renderTheoryLibraryTab(container, opts = {}) {
+  const scopeLock = opts.scopeLock || null;
+  const allNotes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
+  const notes = scopeLock ? allNotes.filter((n) => n.scope === scopeLock) : allNotes;
   const worthyOrMixCount = notes.filter((n) => n.verdict === "值得吸收" || n.verdict === "辩证取舍").length;
   const riskCount = notes.filter((n) => n.verdict === "警惕毒鸡汤/操控").length;
   const practicedNotesCount = notes.filter((n) => {
@@ -5559,13 +6648,15 @@ function renderTheoryLibraryTab(container) {
   const totalLogsCount = notes.reduce((s, n) => s + (n.practiceLogs?.length || 0), 0);
 
   const editing = uiState.theoryLibEditId
-    ? notes.find((n) => n.id === uiState.theoryLibEditId) || null
+    ? allNotes.find((n) => n.id === uiState.theoryLibEditId) || null
     : null;
   const showForm = uiState.theoryLibFormOpen || !!editing;
   const draft = editing || {
+    scope: scopeLock || "dating",
+    sourceId: "",
     title: "",
-    kind: "文案金句",
-    stage: "通用",
+    kind: scopeLock === "marriage" ? "理论观点" : "文案金句",
+    stage: scopeLock === "marriage" ? "S5" : "通用",
     source: "",
     verdict: "待分析",
     tags: [],
@@ -5592,7 +6683,7 @@ function renderTheoryLibraryTab(container) {
     <div class="stack">
       <div class="grid grid-4">
         <div class="card">
-          <div class="xs muted">累计收集</div>
+          <div class="xs muted">${scopeLock === "marriage" ? "婚姻理论累计收集" : "累计收集"}</div>
           <div class="serif mono" style="font-size:24px;font-weight:700;margin-top:4px;">${notes.length}</div>
         </div>
         <div class="card">
@@ -5611,17 +6702,19 @@ function renderTheoryLibraryTab(container) {
 
       <div class="row-between">
         <div class="note-strip small" style="flex:1;min-width:220px;">
-          闭环路径：<strong>收集原文 → 5 层拆解精华与公式 → 填空仿写与步骤剧本 → 实战打卡与模拟对练 → 沉淀原则/复盘</strong>。
+          ${scopeLock === "marriage"
+            ? "<strong>婚姻理论收集闭环：</strong>把你看到的婚姻观、社会学观点、避坑经验或反面催婚话术收进来 → 5 层拆解 → 实操/谈判验证 → 沉淀为你的婚前原则。"
+            : "闭环路径：<strong>收集原文 → 5 层拆解精华与公式 → 填空仿写与步骤剧本 → 实战打卡与模拟对练 → 沉淀原则/复盘</strong>。"}
         </div>
         <button class="btn btn-primary" id="btn-tn-toggle-form" type="button">
-          ${showForm && !editing ? "收起录入区" : "+ 收集新文案 / 理论"}
+          ${showForm && !editing ? "收起录入区" : (scopeLock === "marriage" ? "+ 收集婚姻理论 / 经验" : "+ 收集新文案 / 理论")}
         </button>
       </div>
 
       ${showForm ? `
         <section class="card stack-sm" id="tn-composer-card">
           <div class="row-between">
-            <h2 class="section-title" style="margin:0;">${editing ? "编辑收集素材与拆解剧本" : "收集新文案 / 理论 → 深度拆解"}</h2>
+            <h2 class="section-title" style="margin:0;">${editing ? "编辑收集素材与拆解剧本" : (scopeLock === "marriage" ? "收集婚姻理论 / 经验 → 深度拆解" : "收集新文案 / 理论 → 深度拆解")}</h2>
             <button class="btn btn-sm btn-ghost" id="btn-tn-cancel" type="button">取消</button>
           </div>
           <form id="tn-form" class="stack">
@@ -5630,7 +6723,7 @@ function renderTheoryLibraryTab(container) {
               <div class="grid grid-3">
                 <div class="field">
                   <label for="tn-title">标题（概括这条素材）</label>
-                  <input id="tn-title" type="text" required value="${escapeHtml(draft.title)}" placeholder="例如：别把倾听变成情绪垃圾桶" />
+                  <input id="tn-title" type="text" required value="${escapeHtml(draft.title)}" placeholder="${scopeLock === "marriage" ? "例如：婚前必须谈透父母边界" : "例如：别把倾听变成情绪垃圾桶"}" />
                 </div>
                 <div class="field">
                   <label for="tn-kind">素材类型</label>
@@ -5639,14 +6732,21 @@ function renderTheoryLibraryTab(container) {
                   </select>
                 </div>
                 <div class="field">
+                  <label for="tn-scope">所属领域</label>
+                  <select id="tn-scope">
+                    <option value="dating" ${draft.scope !== "marriage" ? "selected" : ""}>恋爱与伴侣</option>
+                    <option value="marriage" ${draft.scope === "marriage" ? "selected" : ""}>婚姻与家庭</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-4">
+                <div class="field">
                   <label for="tn-stage">适用阶段</label>
                   <select id="tn-stage">
                     ${stages.map((st) => `<option value="${st}" ${draft.stage === st ? "selected" : ""}>${st === "通用" ? "通用（全阶段）" : `${st} · ${getStageById(st).name}`}</option>`).join("")}
                   </select>
                 </div>
-              </div>
-
-              <div class="grid grid-3">
                 <div class="field">
                   <label for="tn-source">来源备注（可选）</label>
                   <input id="tn-source" type="text" value="${escapeHtml(draft.source || "")}" placeholder="如：小红书 / 某书第 3 章 / 播客" />
@@ -5659,7 +6759,7 @@ function renderTheoryLibraryTab(container) {
                 </div>
                 <div class="field">
                   <label for="tn-tags">标签（空格或逗号分隔）</label>
-                  <input id="tn-tags" type="text" value="${escapeHtml((draft.tags || []).join("，"))}" placeholder="例如：破冰，反PUA，边界" />
+                  <input id="tn-tags" type="text" value="${escapeHtml((draft.tags || []).join("，"))}" placeholder="例如：边界，财务，反PUA" />
                 </div>
               </div>
 
@@ -5743,9 +6843,16 @@ function renderTheoryLibraryTab(container) {
       ` : ""}
 
       <section class="card stack-sm">
-        <div class="row-between" style="gap:10px;">
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;">
           <input id="tn-search" type="text" value="${escapeHtml(uiState.theoryLibSearch)}" placeholder="搜索标题、原文、公式、精华、来源或标签…" aria-label="搜索已收集的文案与理论" style="flex:1;min-width:200px;" />
-          <div class="row" style="gap:8px;">
+          <div class="row" style="gap:8px;flex-wrap:wrap;">
+            ${!scopeLock ? `
+              <select id="tn-f-scope" aria-label="按所属领域筛选" style="width:auto;">
+                <option value="ALL" ${uiState.theoryLibScope === "ALL" ? "selected" : ""}>全部领域</option>
+                <option value="dating" ${uiState.theoryLibScope === "dating" ? "selected" : ""}>恋爱与伴侣</option>
+                <option value="marriage" ${uiState.theoryLibScope === "marriage" ? "selected" : ""}>婚姻与家庭</option>
+              </select>
+            ` : ""}
             <select id="tn-f-mastery" aria-label="按掌握进度筛选" style="width:auto;">
               <option value="ALL" ${uiState.theoryLibMastery === "ALL" ? "selected" : ""}>全部进度</option>
               <option value="collected" ${uiState.theoryLibMastery === "collected" ? "selected" : ""}>仅收集</option>
@@ -5764,7 +6871,7 @@ function renderTheoryLibraryTab(container) {
             <button class="chip-select ${uiState.theoryLibFavOnly ? "selected" : ""}" id="btn-tn-fav-filter" type="button">仅看收藏</button>
           </div>
         </div>
-        <div class="row" style="gap:6px;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
           ${["ALL", ...kinds].map((k) => `
             <button class="chip-select ${uiState.theoryLibKind === k ? "selected" : ""}" data-tn-fkind="${escapeHtml(k)}" type="button">${k === "ALL" ? "全部类型" : escapeHtml(k)}</button>
           `).join("")}
@@ -5782,14 +6889,14 @@ function renderTheoryLibraryTab(container) {
     } else {
       uiState.theoryLibFormOpen = !uiState.theoryLibFormOpen;
     }
-    renderTheoryLibraryTab(container);
+    renderTheoryLibraryTab(container, opts);
   });
 
   if (showForm) {
     const cancelForm = () => {
       uiState.theoryLibEditId = null;
       uiState.theoryLibFormOpen = false;
-      renderTheoryLibraryTab(container);
+      renderTheoryLibraryTab(container, opts);
     };
     container.querySelector("#btn-tn-cancel").addEventListener("click", cancelForm);
     container.querySelector("#btn-tn-cancel-bottom").addEventListener("click", cancelForm);
@@ -5912,6 +7019,8 @@ function renderTheoryLibraryTab(container) {
 
       const item = normalizeTheoryNote({
         id: editing ? editing.id : uid("tn"),
+        scope: container.querySelector("#tn-scope")?.value === "marriage" ? "marriage" : "dating",
+        sourceId: editing ? (editing.sourceId || "") : "",
         title,
         kind: container.querySelector("#tn-kind").value,
         stage: container.querySelector("#tn-stage").value,
@@ -5955,48 +7064,52 @@ function renderTheoryLibraryTab(container) {
       e.preventDefault();
       const saved = collectAndSave();
       if (!saved) return;
-      showToast(editing ? "素材与实操剧本已更新" : "已保存到文案理论库", "good");
-      renderTheory(document.getElementById("main-content"));
+      showToast(editing ? "素材与实操剧本已更新" : "已保存到理论拆解库", "good");
+      refreshActiveTheoryHost();
     });
 
     container.querySelector("#btn-tn-save-practice").addEventListener("click", () => {
       const saved = collectAndSave();
       if (!saved) return;
-      renderTheory(document.getElementById("main-content"));
+      refreshActiveTheoryHost();
       openTheoryPracticeModal(saved, "rewrite");
     });
 
     container.querySelector("#btn-tn-save-ai").addEventListener("click", () => {
       const saved = collectAndSave();
       if (!saved) return;
-      renderTheory(document.getElementById("main-content"));
+      refreshActiveTheoryHost();
       openTheoryAnalyzeModal(saved);
     });
   }
 
   const listWrap = container.querySelector("#tn-list-wrap");
-  renderTheoryNotesList(listWrap);
+  renderTheoryNotesList(listWrap, opts);
 
   container.querySelector("#tn-search").addEventListener("input", (e) => {
     uiState.theoryLibSearch = e.target.value;
-    renderTheoryNotesList(listWrap);
+    renderTheoryNotesList(listWrap, opts);
+  });
+  container.querySelector("#tn-f-scope")?.addEventListener("change", (e) => {
+    uiState.theoryLibScope = e.target.value;
+    renderTheoryNotesList(listWrap, opts);
   });
   container.querySelector("#tn-f-mastery").addEventListener("change", (e) => {
     uiState.theoryLibMastery = e.target.value;
-    renderTheoryNotesList(listWrap);
+    renderTheoryNotesList(listWrap, opts);
   });
   container.querySelector("#tn-f-verdict").addEventListener("change", (e) => {
     uiState.theoryLibVerdict = e.target.value;
-    renderTheoryNotesList(listWrap);
+    renderTheoryNotesList(listWrap, opts);
   });
   container.querySelector("#tn-f-axiom").addEventListener("change", (e) => {
     uiState.theoryLibAxiom = e.target.value;
-    renderTheoryNotesList(listWrap);
+    renderTheoryNotesList(listWrap, opts);
   });
   container.querySelector("#btn-tn-fav-filter").addEventListener("click", (e) => {
     uiState.theoryLibFavOnly = !uiState.theoryLibFavOnly;
     e.currentTarget.classList.toggle("selected", uiState.theoryLibFavOnly);
-    renderTheoryNotesList(listWrap);
+    renderTheoryNotesList(listWrap, opts);
   });
   container.querySelectorAll("[data-tn-fkind]").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -6004,15 +7117,18 @@ function renderTheoryLibraryTab(container) {
       container.querySelectorAll("[data-tn-fkind]").forEach((b) => {
         b.classList.toggle("selected", b.dataset.tnFkind === uiState.theoryLibKind);
       });
-      renderTheoryNotesList(listWrap);
+      renderTheoryNotesList(listWrap, opts);
     });
   });
 }
 
-function renderTheoryNotesList(wrap) {
+function renderTheoryNotesList(wrap, opts = {}) {
+  const scopeLock = opts.scopeLock || null;
   const all = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
   const q = (uiState.theoryLibSearch || "").trim().toLowerCase();
   const filtered = all.filter((n) => {
+    if (scopeLock && n.scope !== scopeLock) return false;
+    if (!scopeLock && uiState.theoryLibScope !== "ALL" && n.scope !== uiState.theoryLibScope) return false;
     const m = computeNoteMastery(n);
     if (uiState.theoryLibMastery !== "ALL" && m !== uiState.theoryLibMastery) return false;
     if (uiState.theoryLibKind !== "ALL" && n.kind !== uiState.theoryLibKind) return false;
@@ -6021,7 +7137,7 @@ function renderTheoryNotesList(wrap) {
     if (uiState.theoryLibFavOnly && !n.favorite) return false;
     if (q) {
       const hay = [
-        n.title, n.source, n.content, n.kind, n.verdict, n.stage,
+        n.title, n.source, n.content, n.kind, n.verdict, n.stage, n.scope === "marriage" ? "婚姻 家庭" : "恋爱 伴侣",
         n.analysis?.essence, n.analysis?.formula, n.analysis?.coreInsight,
         n.analysis?.trapCheck, n.analysis?.myRewrite, n.analysis?.triggerWhen,
         n.analysis?.successSignal, n.aiAnalysis, ...(n.tags || []),
@@ -6034,10 +7150,11 @@ function renderTheoryNotesList(wrap) {
   });
 
   if (!filtered.length) {
+    const scopeCount = scopeLock ? all.filter((n) => n.scope === scopeLock).length : all.length;
     wrap.innerHTML = `
       <section class="card" style="text-align:center;padding:38px 20px;">
-        <h3 class="serif" style="margin:0 0 8px;">${all.length ? "没有匹配的素材" : "还没有收集任何文案或理论"}</h3>
-        <p class="small muted" style="margin:0;">${all.length ? "试试清空搜索关键词或放宽筛选条件。" : "点击上方「+ 收集新文案 / 理论」，把看到的好句子或需要拆穿的套路存下来并转成实操吧。"}</p>
+        <h3 class="serif" style="margin:0 0 8px;">${scopeCount ? "没有匹配的素材" : (scopeLock === "marriage" ? "还没有收集任何婚姻理论" : "还没有收集任何文案或理论")}</h3>
+        <p class="small muted" style="margin:0;">${scopeCount ? "试试清空搜索关键词或放宽筛选条件。" : "点击上方按钮录入你看到的理论、观点或反面教材，拆解成可实操步骤。"}</p>
       </section>
     `;
     return;
@@ -6058,7 +7175,8 @@ function renderTheoryNotesList(wrap) {
     return `
       <article class="card stack-sm" data-note-card="${escapeHtml(n.id)}">
         <div class="row-between">
-          <div class="row" style="gap:6px;">
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <span class="tag ${n.scope === "marriage" ? "tag-warm" : ""}">${n.scope === "marriage" ? "婚姻与家庭" : "恋爱与伴侣"}</span>
             <span class="tag">${escapeHtml(n.kind)}</span>
             <span class="tag ${vCls}">${escapeHtml(n.verdict || "待分析")}</span>
             <span class="tag tag-accent">${escapeHtml(n.stage || "通用")}</span>
@@ -6158,7 +7276,7 @@ function renderTheoryNotesList(wrap) {
       if (!n) return;
       n.favorite = !n.favorite;
       Store.save();
-      renderTheoryNotesList(wrap);
+      renderTheoryNotesList(wrap, opts);
     });
   });
 
@@ -6170,7 +7288,7 @@ function renderTheoryNotesList(wrap) {
       st.done = chk.checked;
       n.mastery = computeNoteMastery(n);
       Store.save();
-      renderTheoryLibraryTab(document.getElementById("theory-body"));
+      refreshActiveTheoryHost();
       if (st.done) showToast("已完成 1 步实操动作", "good");
     });
   });
@@ -6279,7 +7397,7 @@ function renderTheoryNotesList(wrap) {
     btn.addEventListener("click", () => {
       uiState.theoryLibEditId = btn.dataset.tnEdit;
       uiState.theoryLibFormOpen = true;
-      renderTheoryLibraryTab(document.getElementById("theory-body"));
+      refreshActiveTheoryHost();
       const formEl = document.getElementById("tn-composer-card");
       if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
     });
@@ -6299,7 +7417,7 @@ function renderTheoryNotesList(wrap) {
       appState.theoryNotes = (appState.theoryNotes || []).filter((x) => x.id !== n.id);
       if (uiState.theoryLibEditId === n.id) uiState.theoryLibEditId = null;
       Store.save();
-      renderTheory(document.getElementById("main-content"));
+      refreshActiveTheoryHost();
       showToast("已删除素材");
     });
   });
@@ -6307,10 +7425,10 @@ function renderTheoryNotesList(wrap) {
 
 function openTheoryPracticeModal(note, initialTab = "rewrite") {
   let activeTab = initialTab;
-  const scenes = ["初识破冰", "微信续聊", "邀约见面", "线下约会", "设立边界", "伴侣沟通"];
+  const scenes = ["初识破冰", "微信续聊", "邀约见面", "线下约会", "设立边界", "伴侣沟通", "婚前谈判", "婚姻经营"];
   const refreshLibraryBehind = () => {
-    if (uiState.route === "theory" && uiState.theoryTab === "library") {
-      renderTheoryLibraryTab(document.getElementById("theory-body"));
+    if ((uiState.route === "theory" && uiState.theoryTab === "library") || (uiState.route === "marriage" && uiState.marriageTab === "library")) {
+      refreshActiveTheoryHost();
     }
   };
 
@@ -6697,8 +7815,8 @@ function openTheoryAnalyzeModal(note) {
         note.mastery = computeNoteMastery(note);
         Store.save();
         showToast("已将拆解结果保存到该条笔记", "good");
-        if (uiState.route === "theory" && uiState.theoryTab === "library") {
-          renderTheory(document.getElementById("main-content"));
+        if ((uiState.route === "theory" && uiState.theoryTab === "library") || (uiState.route === "marriage" && uiState.marriageTab === "library")) {
+          refreshActiveTheoryHost();
         }
       };
 
@@ -7606,6 +8724,629 @@ function renderPartnerSpace(container) {
   container.querySelector("#btn-copy-ag").addEventListener("click", () => {
     const md = ["## 我们的沟通与冲突修复协议", ...pt.agreements.map((a, i) => `${i + 1}. **${a.title}**：${a.desc}`)].join("\n");
     copyToClipboard(md, "已复制冲突修复协议");
+  });
+}
+
+/* ============================================================================
+   Workspace 6: 婚姻决策与经营 (Marriage)
+   ============================================================================ */
+function renderMarriage(root) {
+  appState.marriage = normalizeMarriage(appState.marriage);
+  const m = appState.marriage;
+  const alignedCount = MARRIAGE_TOPICS.filter((t) => m.alignment?.[t.id]?.status === "aligned").length;
+  const marriageNotesCount = (appState.theoryNotes || []).filter((n) => n.scope === "marriage").length;
+
+  root.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="serif">婚姻决策与经营</h1>
+        <p class="page-lead">从第一性原理审视婚姻：先排红线、再看下限与合作能力、把婚前隐性期待变成显性契约。</p>
+      </div>
+      <div class="row" style="gap:8px;align-items:center;" id="m-head-partner">
+        ${m.partnerLabel ? `<span class="tag tag-accent">评估对象：${maskNameHtml(m.partnerLabel, "评估对象")}</span>` : ""}
+      </div>
+    </div>
+
+    <div class="tab-strip" role="tablist">
+      <button class="tab-btn ${uiState.marriageTab === "readiness" ? "active" : ""}" data-m-tab="readiness" type="button">适婚度评估</button>
+      <button class="tab-btn ${uiState.marriageTab === "alignment" ? "active" : ""}" data-m-tab="alignment" type="button">婚前 12 题必谈 (<span id="m-tab-align-count">${alignedCount}</span>/12)</button>
+      <button class="tab-btn ${uiState.marriageTab === "axioms" ? "active" : ""}" data-m-tab="axioms" type="button">婚姻 6 大公理</button>
+      <button class="tab-btn ${uiState.marriageTab === "library" ? "active" : ""}" data-m-tab="library" type="button">婚姻理论收集 (${marriageNotesCount})</button>
+    </div>
+
+    <div id="marriage-body"></div>
+  `;
+
+  root.querySelectorAll("[data-m-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      uiState.marriageTab = btn.dataset.mTab;
+      renderMarriage(root);
+    });
+  });
+
+  const body = root.querySelector("#marriage-body");
+  if (uiState.marriageTab === "readiness") renderMarriageReadinessTab(body);
+  else if (uiState.marriageTab === "alignment") renderMarriageAlignmentTab(body);
+  else if (uiState.marriageTab === "axioms") renderMarriageAxiomsTab(body);
+  else renderTheoryLibraryTab(body, { scopeLock: "marriage" });
+}
+
+function renderMarriageVerdictHtml(ev) {
+  const stripTone = ev.level === "veto" || ev.level === "red" ? "warm" : "";
+  return `
+    <div class="stack-sm">
+      <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+        <span class="tag ${ev.tagCls}">${escapeHtml(ev.label)}</span>
+        <span class="xs mono secondary">7 维均分 <strong>${ev.avgScore}</strong>/5 · 红线 <strong>${ev.vetoCount}</strong> · 偏差 <strong>${ev.biasCount}</strong></span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill ${ev.level === "veto" || ev.level === "red" ? "danger" : ev.level === "caution" ? "caution" : ""}" style="width:${ev.level === "veto" ? 12 : Math.max(8, ev.totalPct)}%"></div>
+      </div>
+      <p class="small" style="margin:0;color:var(--text-main);">${escapeHtml(ev.summary)}</p>
+      <div class="note-strip ${stripTone} small">
+        <strong>建议下一步：</strong>${escapeHtml(ev.action)}
+      </div>
+      <div class="xs muted stack-sm" style="gap:3px;">
+        <div>当前最低维度：<strong>${escapeHtml(ev.minDim.label)}（${ev.minDim.score}/5）</strong></div>
+        <div>婚前必谈进度：已达成共识 ${ev.alignedTopics}/12 · 核心分歧 ${ev.conflictTopics}</div>
+      </div>
+      ${ev.triggeredVetoes.length ? `
+        <div class="card-flat stack-sm" style="border-color:rgba(168,78,66,0.35);">
+          <div class="xs" style="color:var(--danger);font-weight:600;">已触发的一票否决红线（${ev.triggeredVetoes.length}）：</div>
+          <ul class="xs" style="margin:0;padding-left:18px;color:var(--text-main);">
+            ${ev.triggeredVetoes.map((v) => `<li style="margin-bottom:2px;">${escapeHtml(v.text)}</li>`).join("")}
+          </ul>
+        </div>
+      ` : ""}
+      ${ev.triggeredBiases.length ? `
+        <div class="xs secondary"><strong>警惕催促型认知偏差：</strong>${ev.triggeredBiases.map((b) => escapeHtml(b.label)).join("、")}</div>
+      ` : ""}
+    </div>
+  `;
+}
+
+function renderMarriageReadinessTab(container) {
+  const m = appState.marriage;
+  const ev = evaluateMarriageReadiness(m);
+
+  container.innerHTML = `
+    <div class="stack">
+      <div class="grid grid-2">
+        <section class="card stack-sm" id="m-verdict-card">
+          <div class="row-between">
+            <h2 class="section-title" style="margin:0;">适婚度综合判定</h2>
+            <span class="xs muted">3 关非平均门控</span>
+          </div>
+          <div id="m-verdict-box">${renderMarriageVerdictHtml(ev)}</div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;padding-top:4px;">
+            <button class="btn btn-sm btn-primary" id="btn-m-save-snap" type="button">保存快照</button>
+            <button class="btn btn-sm" id="btn-m-ai-analyze" type="button">AI/离线剖析</button>
+            <button class="btn btn-sm" id="btn-m-go-align" type="button">婚前 12 题</button>
+            <button class="btn btn-sm btn-ghost" id="btn-m-reset-eval" type="button">重置打分</button>
+          </div>
+        </section>
+
+        <section class="card stack-sm">
+          <div class="row-between">
+            <h2 class="section-title" style="margin:0;">7 维适婚度雷达图</h2>
+            <span class="xs muted">随打分实时重绘</span>
+          </div>
+          <div id="m-radar-box">
+            ${renderRadarSVG(
+              MARRIAGE_DIMS.map((d) => d.shortLabel),
+              MARRIAGE_DIMS.map((d) => m.scores[d.id]),
+              5,
+              { warm: ev.level === "veto" || ev.level === "red", ariaLabel: "婚姻 7 维适婚度雷达图" }
+            )}
+          </div>
+          <div class="xs muted" style="text-align:center;">
+            硬红线触发时，其余高分项无法抵消风险，请优先保障安全与诚信底盘。
+          </div>
+        </section>
+      </div>
+
+      <section class="card stack-sm">
+        <div class="field">
+          <label for="m-partner-label">评估对象称呼（可选，隐私遮蔽模式会自动替换）</label>
+          <input id="m-partner-label" class="sensitive-text" type="text" value="${escapeHtml(m.partnerLabel)}" placeholder="如：伴侣 / 阿舟（或仅留代号）" style="max-width:420px;" />
+        </div>
+        <div class="field">
+          <label for="m-notes">当前核心顾虑或关键观察</label>
+          <textarea id="m-notes" class="sensitive-text" style="min-height:60px;" placeholder="如：品行稳定，但父母边界与财务比例还需谈透…">${escapeHtml(m.notes)}</textarea>
+        </div>
+      </section>
+
+      <section class="card stack-sm">
+        <div>
+          <h2 class="section-title" style="margin:0;">Gate A · 8 项硬性一票否决红线</h2>
+          <p class="xs muted" style="margin:2px 0 0;">任意勾中 1 项即直接亮红灯——不看总分、不取平均、不拿「平时对我挺好」抵消。</p>
+        </div>
+        <div class="stack-sm">
+          ${MARRIAGE_VETOES.map((v) => {
+            const chk = !!m.vetoes[v.id];
+            return `
+              <label class="checkbox-row" style="${chk ? "border-color:rgba(168,78,66,0.45);background:var(--danger-soft);" : ""}" data-mv-row="${v.id}">
+                <input type="checkbox" data-mv-id="${v.id}" ${chk ? "checked" : ""} style="accent-color:var(--danger);" />
+                <span class="small" style="color:${chk ? "var(--danger)" : "var(--text-main)"};font-weight:${chk ? "600" : "400"};">${escapeHtml(v.text)}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      </section>
+
+      <section class="card stack-sm">
+        <div>
+          <h2 class="section-title" style="margin:0;">Gate B · 7 维可行性打分（1–5）</h2>
+          <p class="xs muted" style="margin:2px 0 0;">请按对方「当前真实持续的行为」而非「婚后可能变好」打分；任一维度 ≤ 2 分将触发核心短板警示。</p>
+        </div>
+        <div class="stack-sm">
+          ${MARRIAGE_DIMS.map((d) => `
+            <div class="card-flat stack-sm" style="gap:6px;">
+              <div class="row-between">
+                <strong class="small">${escapeHtml(d.label)}</strong>
+                <span class="tag mono" data-mdim-val="${d.id}">${m.scores[d.id]} / 5</span>
+              </div>
+              <input type="range" min="1" max="5" step="1" value="${m.scores[d.id]}" data-mdim="${d.id}" aria-label="${escapeHtml(d.label)}" />
+              <div class="row-between xs muted" style="gap:12px;">
+                <span>1 分：${escapeHtml(d.lowDesc)}</span>
+                <span style="text-align:right;">5 分：${escapeHtml(d.highDesc)}</span>
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="card stack-sm">
+        <div>
+          <h2 class="section-title" style="margin:0;">Gate C · 3 项催促型认知偏差排雷</h2>
+          <p class="xs muted" style="margin:2px 0 0;">勾中 ≥ 2 项时系统会自动降级为「黄灯待对齐」，提醒你排除外部噪声再做决定。</p>
+        </div>
+        <div class="stack-sm">
+          ${MARRIAGE_BIASES.map((b) => {
+            const chk = !!m.biases[b.id];
+            return `
+              <label class="checkbox-row" style="${chk ? "border-color:rgba(166,113,34,0.45);background:var(--caution-soft);" : ""}" data-mb-row="${b.id}">
+                <input type="checkbox" data-mb-id="${b.id}" ${chk ? "checked" : ""} style="accent-color:var(--caution);" />
+                <div style="min-width:0;">
+                  <div class="small" style="font-weight:600;">${escapeHtml(b.label)}</div>
+                  <div class="xs muted">${escapeHtml(b.desc)}</div>
+                </div>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      </section>
+
+      <section class="card stack-sm">
+        <div class="row-between">
+          <div>
+            <h2 class="section-title" style="margin:0;">历史评估快照 (${m.assessments.length})</h2>
+            <p class="xs muted" style="margin:2px 0 0;">建议间隔 1–3 个月复评一次，用跨时间趋势而非一时情绪校验这段关系。</p>
+          </div>
+        </div>
+        <div id="m-snaps-wrap" class="stack-sm"></div>
+      </section>
+    </div>
+  `;
+
+  const refreshLiveReadout = () => {
+    const nextEv = evaluateMarriageReadiness(m);
+    const vBox = container.querySelector("#m-verdict-box");
+    const rBox = container.querySelector("#m-radar-box");
+    if (vBox) vBox.innerHTML = renderMarriageVerdictHtml(nextEv);
+    if (rBox) {
+      rBox.innerHTML = renderRadarSVG(
+        MARRIAGE_DIMS.map((d) => d.shortLabel),
+        MARRIAGE_DIMS.map((d) => m.scores[d.id]),
+        5,
+        { warm: nextEv.level === "veto" || nextEv.level === "red", ariaLabel: "婚姻 7 维适婚度雷达图" }
+      );
+    }
+    const headPill = document.getElementById("m-head-partner");
+    if (headPill) {
+      headPill.innerHTML = m.partnerLabel ? `<span class="tag tag-accent">评估对象：${maskNameHtml(m.partnerLabel, "评估对象")}</span>` : "";
+    }
+  };
+
+  const renderSnaps = () => {
+    const wrap = container.querySelector("#m-snaps-wrap");
+    if (!wrap) return;
+    if (!m.assessments.length) {
+      wrap.innerHTML = `<div class="xs muted">尚未保存快照。完成一次评估后点击「保存本次评估快照」留档对比。</div>`;
+      return;
+    }
+    wrap.innerHTML = m.assessments.map((s) => {
+      const cls = s.level === "good" ? "tag-good" : (s.level === "veto" || s.level === "red") ? "tag-danger" : "tag-caution";
+      return `
+        <div class="card-flat row-between" style="gap:10px;align-items:flex-start;">
+          <div class="stack-sm" style="gap:4px;flex:1;min-width:200px;">
+            <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+              <strong class="small mono">${escapeHtml(s.date)}</strong>
+              <span class="tag ${cls}">${escapeHtml(s.label)}</span>
+              ${s.partnerLabel ? `<span class="tag">${maskNameHtml(s.partnerLabel, "评估对象")}</span>` : ""}
+            </div>
+            <div class="xs secondary">均分 <strong class="mono">${s.avgScore}/5</strong> · 红线 ${s.vetoCount} · 偏差 ${s.biasCount}${s.minDimLabel ? ` · 最低「${escapeHtml(s.minDimLabel)}」${s.minDimScore}/5` : ""}</div>
+            ${s.note ? `<div class="xs secondary sensitive-text">${escapeHtml(s.note)}</div>` : ""}
+          </div>
+          <button class="btn btn-ghost btn-sm" type="button" data-del-msnap="${escapeHtml(s.id)}" aria-label="删除 ${escapeHtml(s.date)} 评估快照">删除</button>
+        </div>
+      `;
+    }).join("");
+
+    wrap.querySelectorAll("[data-del-msnap]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        m.assessments = m.assessments.filter((x) => x.id !== btn.dataset.delMsnap);
+        Store.save();
+        renderSnaps();
+        showToast("已删除评估快照");
+      });
+    });
+  };
+  renderSnaps();
+
+  container.querySelector("#m-partner-label").addEventListener("input", (e) => {
+    m.partnerLabel = e.target.value;
+    Store.save();
+    refreshLiveReadout();
+  });
+
+  container.querySelector("#m-notes").addEventListener("input", (e) => {
+    m.notes = e.target.value;
+    Store.save();
+  });
+
+  container.querySelectorAll("[data-mv-id]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.dataset.mvId;
+      m.vetoes[id] = chk.checked;
+      const row = container.querySelector(`[data-mv-row="${id}"]`);
+      if (row) {
+        row.style.borderColor = chk.checked ? "rgba(168,78,66,0.45)" : "";
+        row.style.background = chk.checked ? "var(--danger-soft)" : "";
+        const txt = row.querySelector("span");
+        if (txt) {
+          txt.style.color = chk.checked ? "var(--danger)" : "var(--text-main)";
+          txt.style.fontWeight = chk.checked ? "600" : "400";
+        }
+      }
+      Store.save();
+      refreshLiveReadout();
+    });
+  });
+
+  container.querySelectorAll("[data-mdim]").forEach((sl) => {
+    sl.addEventListener("input", () => {
+      const id = sl.dataset.mdim;
+      m.scores[id] = Number(sl.value);
+      const valEl = container.querySelector(`[data-mdim-val="${id}"]`);
+      if (valEl) valEl.textContent = `${sl.value} / 5`;
+      Store.save();
+      refreshLiveReadout();
+    });
+  });
+
+  container.querySelectorAll("[data-mb-id]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.dataset.mbId;
+      m.biases[id] = chk.checked;
+      const row = container.querySelector(`[data-mb-row="${id}"]`);
+      if (row) {
+        row.style.borderColor = chk.checked ? "rgba(166,113,34,0.45)" : "";
+        row.style.background = chk.checked ? "var(--caution-soft)" : "";
+      }
+      Store.save();
+      refreshLiveReadout();
+    });
+  });
+
+  container.querySelector("#btn-m-save-snap").addEventListener("click", () => {
+    const curEv = evaluateMarriageReadiness(m);
+    m.assessments.unshift({
+      id: uid("ma"),
+      date: todayStr(),
+      partnerLabel: m.partnerLabel.trim(),
+      level: curEv.level,
+      label: curEv.label,
+      avgScore: curEv.avgScore,
+      vetoCount: curEv.vetoCount,
+      biasCount: curEv.biasCount,
+      minDimLabel: curEv.minDim.shortLabel,
+      minDimScore: curEv.minDim.score,
+      note: m.notes.trim()
+    });
+    Store.save();
+    renderSnaps();
+    showToast("已保存本次适婚度评估快照", "good");
+  });
+
+  container.querySelector("#btn-m-ai-analyze").addEventListener("click", () => {
+    openMarriageAnalyzeModal(m, evaluateMarriageReadiness(m));
+  });
+
+  container.querySelector("#btn-m-go-align").addEventListener("click", () => {
+    uiState.marriageTab = "alignment";
+    renderMarriage(document.getElementById("main-content"));
+  });
+
+  container.querySelector("#btn-m-reset-eval").addEventListener("click", async () => {
+    const ok = await showConfirmModal({
+      title: "重置当前评估打分",
+      message: "将清空当前勾选的红线/偏差并将 7 维评分恢复为 3 分（不会删除历史快照与婚前 12 题记录）。确定继续吗？",
+      confirmText: "重置打分",
+      danger: true
+    });
+    if (!ok) return;
+    m.vetoes = {};
+    m.biases = {};
+    MARRIAGE_DIMS.forEach((d) => { m.scores[d.id] = 3; });
+    Store.save();
+    renderMarriageReadinessTab(container);
+    showToast("已重置当前适婚度打分");
+  });
+}
+
+function openMarriageAnalyzeModal(m, evalRes) {
+  const ev = evalRes || evaluateMarriageReadiness(m);
+  const promptText = AIEngine.buildMarriageDecisionPrompt(m, ev);
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div>
+        <h2 class="serif">婚前决策 · AI / 离线深度剖析</h2>
+        <div class="xs muted">对象称呼与备注在发送前已自动脱敏；无 API Key 亦可一键复制 Prompt 使用。</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <div class="modal-body stack-sm">
+      <div class="note-strip small row-between" style="flex-wrap:wrap;gap:8px;">
+        <span class="tag ${ev.tagCls}">${escapeHtml(ev.label)}</span>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-ma-copy" type="button">复制脱敏分析 Prompt</button>
+          <button class="btn btn-primary btn-sm" id="btn-ma-run" type="button">${AIEngine.isReady() ? "直接调用 AI 深度剖析" : "先配置 API Key"}</button>
+        </div>
+      </div>
+      <details>
+        <summary class="xs muted" style="cursor:pointer;font-weight:600;">查看完整脱敏 Prompt（点击展开）</summary>
+        <pre class="card-flat xs" style="white-space:pre-wrap;margin:8px 0 0;font-family:inherit;color:var(--text-secondary);">${escapeHtml(promptText)}</pre>
+      </details>
+      <div id="ma-result" class="ai-output" style="min-height:110px;">
+        <p class="small muted" style="margin:0;">点击「直接调用 AI 深度剖析」获取反催婚、第一性原理视角下的风险定性与 90 天现实压力测试建议；也可复制 Prompt 到外部工具分析。</p>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" type="button" data-close-modal>关闭</button>
+    </div>
+    `,
+    "lg",
+    (root) => {
+      root.querySelector("#btn-ma-copy").addEventListener("click", () => {
+        copyToClipboard(promptText, "已复制婚前决策脱敏 Prompt");
+      });
+      root.querySelector("#btn-ma-run").addEventListener("click", async () => {
+        if (!AIEngine.isReady()) {
+          openAIModal("settings");
+          return;
+        }
+        const out = root.querySelector("#ma-result");
+        out.innerHTML = `<p class="small muted" style="margin:0;">正在基于婚姻六大公理深度剖析，请稍候…</p>`;
+        try {
+          const reply = await AIEngine.chat([
+            { role: "system", content: AIEngine.systemPrompt() },
+            { role: "user", content: promptText }
+          ]);
+          out.innerHTML = renderSafeMarkdown(reply);
+        } catch (err) {
+          out.innerHTML = `<p class="small" style="color:var(--danger);margin:0;">调用失败：${escapeHtml(err.message)}</p>`;
+        }
+      });
+    }
+  );
+}
+
+function renderMarriageAlignmentTab(container) {
+  const m = appState.marriage;
+  const groups = ["财务与资产", "家务与生活", "生育与养育", "家庭边界与风险"];
+  const statusMeta = {
+    todo: { label: "待讨论", cls: "" },
+    discussing: { label: "讨论中", cls: "tag-caution" },
+    aligned: { label: "已达成共识", cls: "tag-good" },
+    conflict: { label: "核心分歧", cls: "tag-danger" }
+  };
+
+  const getStatsHtml = () => {
+    const counts = { todo: 0, discussing: 0, aligned: 0, conflict: 0 };
+    MARRIAGE_TOPICS.forEach((t) => {
+      const st = m.alignment?.[t.id]?.status || "todo";
+      counts[st] = (counts[st] || 0) + 1;
+    });
+    return `
+      <div class="row" style="gap:8px;flex-wrap:wrap;">
+        <span class="tag tag-good">已达成共识 ${counts.aligned}/12</span>
+        <span class="tag tag-caution">讨论中 ${counts.discussing}</span>
+        <span class="tag tag-danger">核心分歧 ${counts.conflict}</span>
+        <span class="tag">待讨论 ${counts.todo}</span>
+      </div>
+    `;
+  };
+
+  container.innerHTML = `
+    <div class="stack">
+      <section class="card stack-sm">
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="margin:0;">婚前 12 题核心必谈清单</h2>
+            <p class="xs muted" style="margin:2px 0 0;">践行「显性契约胜过隐性期待」：把钱、家务、生育与家庭边界在领证前摊在桌上谈透。</p>
+          </div>
+          <button class="btn btn-sm" id="btn-m-copy-align" type="button">复制婚前约定摘要</button>
+        </div>
+        <div id="m-align-stats">${getStatsHtml()}</div>
+      </section>
+
+      ${groups.map((grp) => `
+        <section class="stack-sm">
+          <h3 class="serif" style="margin:4px 0 0;font-size:17px;color:var(--accent);">${escapeHtml(grp)}</h3>
+          ${MARRIAGE_TOPICS.filter((t) => t.group === grp).map((t) => {
+            const entry = m.alignment?.[t.id] || { status: "todo", note: "" };
+            const sm = statusMeta[entry.status] || statusMeta.todo;
+            return `
+              <div class="card stack-sm" data-mt-card="${t.id}">
+                <div class="row-between" style="gap:10px;flex-wrap:wrap;">
+                  <div class="row" style="gap:8px;flex:1;min-width:200px;flex-wrap:wrap;">
+                    <strong class="small" style="font-size:14.5px;">${escapeHtml(t.title)}</strong>
+                    <span class="tag ${sm.cls}" data-mt-badge="${t.id}">${escapeHtml(sm.label)}</span>
+                  </div>
+                  <select data-mt-status="${t.id}" aria-label="${escapeHtml(t.title)} 讨论状态" style="width:auto;">
+                    <option value="todo" ${entry.status === "todo" ? "selected" : ""}>待讨论</option>
+                    <option value="discussing" ${entry.status === "discussing" ? "selected" : ""}>讨论中</option>
+                    <option value="aligned" ${entry.status === "aligned" ? "selected" : ""}>已达成共识</option>
+                    <option value="conflict" ${entry.status === "conflict" ? "selected" : ""}>核心分歧</option>
+                  </select>
+                </div>
+                <div class="xs secondary">${escapeHtml(t.why)}</div>
+                <details>
+                  <summary class="xs" style="cursor:pointer;color:var(--accent);font-weight:600;">展开平等开场参考句</summary>
+                  <div class="note-strip row-between" style="margin-top:8px;align-items:flex-start;gap:8px;flex-wrap:wrap;">
+                    <span class="small" style="flex:1;min-width:180px;">${escapeHtml(t.opener)}</span>
+                    <button class="btn btn-sm btn-ghost" type="button" data-mt-copy="${t.id}">复制</button>
+                  </div>
+                </details>
+                <div class="field">
+                  <label for="mt-note-${t.id}" class="xs muted">双方共识 / 分歧备忘（实时自动保存）</label>
+                  <textarea id="mt-note-${t.id}" class="sensitive-text" data-mt-note="${t.id}" aria-label="${escapeHtml(t.title)} 双方约定备忘" style="min-height:66px;" placeholder="记下对方真实态度、已约定细则或尚未谈拢的卡点…">${escapeHtml(entry.note || "")}</textarea>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `).join("")}
+    </div>
+  `;
+
+  const ensureEntry = (tid) => {
+    m.alignment = m.alignment && typeof m.alignment === "object" ? m.alignment : {};
+    if (!m.alignment[tid]) m.alignment[tid] = { status: "todo", note: "" };
+    return m.alignment[tid];
+  };
+
+  container.querySelectorAll("[data-mt-status]").forEach((sel) => {
+    sel.addEventListener("change", () => {
+      const tid = sel.dataset.mtStatus;
+      const entry = ensureEntry(tid);
+      entry.status = sel.value;
+      Store.save();
+      const badge = container.querySelector(`[data-mt-badge="${tid}"]`);
+      const sm = statusMeta[sel.value] || statusMeta.todo;
+      if (badge) {
+        badge.className = `tag ${sm.cls}`;
+        badge.textContent = sm.label;
+      }
+      const statsEl = container.querySelector("#m-align-stats");
+      if (statsEl) statsEl.innerHTML = getStatsHtml();
+      const tabCnt = document.getElementById("m-tab-align-count");
+      if (tabCnt) tabCnt.textContent = String(MARRIAGE_TOPICS.filter((t) => m.alignment?.[t.id]?.status === "aligned").length);
+    });
+  });
+
+  container.querySelectorAll("[data-mt-note]").forEach((ta) => {
+    ta.addEventListener("input", () => {
+      const tid = ta.dataset.mtNote;
+      const entry = ensureEntry(tid);
+      entry.note = ta.value;
+      Store.save();
+    });
+  });
+
+  container.querySelectorAll("[data-mt-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = MARRIAGE_TOPICS.find((x) => x.id === btn.dataset.mtCopy);
+      if (t) copyToClipboard(t.opener, "已复制平等开场参考句");
+    });
+  });
+
+  container.querySelector("#btn-m-copy-align").addEventListener("click", () => {
+    const lines = [`# 婚前 12 题核心约定摘要（${todayStr()}）`, ``];
+    MARRIAGE_TOPICS.forEach((t, idx) => {
+      const entry = m.alignment?.[t.id] || { status: "todo", note: "" };
+      const sm = statusMeta[entry.status] || statusMeta.todo;
+      lines.push(`${idx + 1}. [${sm.label}] ${t.title}${entry.note?.trim() ? `：${entry.note.trim()}` : ""}`);
+    });
+    copyToClipboard(lines.join("\n"), "已复制婚前 12 题约定摘要");
+  });
+}
+
+function renderMarriageAxiomsTab(container) {
+  container.innerHTML = `
+    <div class="stack">
+      <div class="note-strip row-between" style="flex-wrap:wrap;gap:8px;">
+        <span class="small"><strong>使用方式：</strong>在「要不要领证 / 怎么划分原生家庭边界 / 遇到婚前分歧」纠结时，回来对照这 6 条公理。</span>
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-sm" id="btn-ma-go-fw" type="button">查看 18 项国内外经典与硬核理论</button>
+          <button class="btn btn-sm btn-primary" id="btn-ma-go-lib" type="button">去收集我的婚姻理论</button>
+        </div>
+      </div>
+      ${MARRIAGE_AXIOMS.map((ax) => {
+        const open = uiState.expandedMarriageAxiom === ax.id;
+        return `
+          <article class="axiom-card">
+            <button class="axiom-head" data-toggle-max="${ax.id}" type="button" aria-expanded="${open}">
+              <div style="min-width:0;text-align:left;">
+                <div class="xs" style="color:var(--accent);font-weight:600;letter-spacing:0.04em;">${escapeHtml(ax.code)}</div>
+                <div class="serif" style="font-size:18px;font-weight:700;margin:2px 0;">${escapeHtml(ax.title)}</div>
+                <div class="small secondary">${escapeHtml(ax.tagline)}</div>
+              </div>
+              <span class="tag" style="flex-shrink:0;">${open ? "收起" : "展开"}</span>
+            </button>
+            ${open ? `
+              <div class="axiom-body">
+                <div class="contrast-pair">
+                  <div class="contrast-box myth">
+                    <div class="xs" style="color:var(--danger);font-weight:600;margin-bottom:4px;">常见误区</div>
+                    ${escapeHtml(ax.myth)}
+                  </div>
+                  <div class="contrast-box truth">
+                    <div class="xs" style="color:var(--good);font-weight:600;margin-bottom:4px;">第一性原理真相</div>
+                    ${escapeHtml(ax.truth)}
+                  </div>
+                </div>
+                <div>
+                  <div class="xs muted" style="font-weight:600;margin-bottom:4px;">底层机制</div>
+                  <p class="small" style="margin:0;color:var(--text-secondary);">${escapeHtml(ax.mechanism)}</p>
+                </div>
+                <div>
+                  <div class="xs muted" style="font-weight:600;margin-bottom:6px;">可执行准则</div>
+                  <ul class="small" style="margin:0;padding-left:18px;color:var(--text-main);">
+                    ${ax.rules.map((r) => `<li style="margin-bottom:4px;">${escapeHtml(r)}</li>`).join("")}
+                  </ul>
+                </div>
+                <div class="card-flat">
+                  <div class="xs muted" style="font-weight:600;margin-bottom:3px;">核心自检问题</div>
+                  <div class="small" style="font-weight:500;">${escapeHtml(ax.selfCheck)}</div>
+                </div>
+              </div>
+            ` : ""}
+          </article>
+        `;
+      }).join("")}
+    </div>
+  `;
+
+  container.querySelectorAll("[data-toggle-max]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.toggleMax;
+      uiState.expandedMarriageAxiom = uiState.expandedMarriageAxiom === id ? null : id;
+      renderMarriageAxiomsTab(container);
+    });
+  });
+
+  container.querySelector("#btn-ma-go-fw").addEventListener("click", () => {
+    uiState.fwScope = "marriage";
+    uiState.fwCategory = "ALL";
+    navigate("theory", { theoryTab: "frameworks" });
+  });
+
+  container.querySelector("#btn-ma-go-lib").addEventListener("click", () => {
+    uiState.marriageTab = "library";
+    renderMarriage(document.getElementById("main-content"));
   });
 }
 
@@ -9554,8 +11295,9 @@ function openVaultModal() {
             updateChromeState();
             renderCurrentRoute();
             closeModal();
+            const mText = stats.marriageAssessmentsAdded > 0 ? `、婚姻评估 ${stats.marriageAssessmentsAdded}` : "";
             const updText = stats.updatedCount > 0 ? `，更新 ${stats.updatedCount} 项` : "";
-            showToast(`合并完成：新增对象 ${stats.contactsAdded}、复盘 ${stats.reviewsAdded}、收集 ${stats.theoryNotesAdded}、原则 ${stats.principlesAdded}、平衡记录 ${stats.balanceAdded}${updText}`, "good");
+            showToast(`合并完成：新增对象 ${stats.contactsAdded}、复盘 ${stats.reviewsAdded}、收集 ${stats.theoryNotesAdded}、原则 ${stats.principlesAdded}、平衡记录 ${stats.balanceAdded}${mText}${updText}`, "good");
           } else {
             appState = Store.normalize(payload);
             Store.save(appState);
