@@ -2639,6 +2639,80 @@ const MARRIAGE_TOPICS = [
   }
 ];
 
+const GENDER_SELF_PROFILES = {
+  male: {
+    id: "male",
+    label: "男性视角",
+    badge: "男性视角校准",
+    tagline: "底层公理男女通用，但现实中男性常在「单向硬扛付出、跳过共情讲道理、被外在光环遮蔽下限、闷头沉默演变成冷战」上踩坑。",
+    blindSpots: [
+      { id: "gm1", title: "单向供养与过度讨好陷阱", trap: "把超额请客、秒回待命、无条件顺从错当诚意，反而失去平等吸引与尊重。", antidote: "诚意 = 稳定尊重 + 适度主动，用「双向回流」判断值得与否。" },
+      { id: "gm2", title: "「修 Bug 式讲道理」沟通盲区", trap: "对方倾诉情绪时下意识跳过共情直接给方案，好心却显得敷衍说教。", antidote: "先接情绪，再问「想先吐槽还是听建议」。" },
+      { id: "gm3", title: "外在光环压过相处下限", trap: "初期易被颜值/温柔表象吸引，忽视情绪稳定性、消费观与担责力。", antidote: "前 3 个月刻意用日常小事与分歧修复力做现实核验。" },
+      { id: "gm4", title: "硬扛不示弱演变成冷战", trap: "习惯把压力闷在心里直接关机沉默，在伴侣眼中等于冷暴力。", antidote: "练会先报备「我需要静半小时，晚上几点回来认真聊」。" }
+    ],
+    verifyFocus: [
+      "停止 1–2 次单向垫付或发起后，看对方是否愿意回请、反问近况并主动推进。",
+      "面对小挫折或消费压力时，看对方是平等分担商量，还是默认让你独自兜底。",
+      "看对方在分歧时是否尊重你的情绪与边界，而不拿「不够大度」道德施压。",
+      "留意对方是否保留不清不楚的追求者圈层，以及与双方原生家庭的界限。"
+    ],
+    placeholders: {
+      strengths: "例如：守信靠谱、情绪稳、能踏实解决问题、尊重对方节奏…",
+      triggers: "例如：单向付出没回应、被误解说教、被拿「不够大气/没本事」激将…",
+      greenLines: "例如：双向主动有回流、情绪平稳好沟通、消费坦诚不把付出当理所当然…",
+      redLines: "例如：长期单向索取不回馈、贬低挖苦、冷暴力失联、异性边界模糊…"
+    }
+  },
+  female: {
+    id: "female",
+    label: "女性视角",
+    badge: "女性视角校准",
+    tagline: "底层公理男女通用，但现实中女性在约会安全、生育与隐性分工、社会时钟催促上承担更不对称风险，更需把安全底盘前置。",
+    blindSpots: [
+      { id: "gf1", title: "甜言蜜语与「改造拯救」幻想", trap: "容易被初期密集殷勤与空口承诺打动，或觉得「对方以后会为我改变」。", antidote: "只认持续高成本行动，并用「一辈子不改能否接受」校验。" },
+      { id: "gf2", title: "安全、生育与隐性分工风险低估", trap: "在约会安全、冲突体格压迫、生育与职场暂停及家务劳动上承担更不对称成本。", antidote: "把情绪克制无控制、家务育儿态度与原生家庭站位设为前置硬核验。" },
+      { id: "gf3", title: "不敢直球拒绝或反向试探", trap: "怕显得苛刻而不敢果断挡回越界试探；或面对靠谱人用冷淡/考验测诚意，反而劝退真诚对象。", antidote: "边界温和坚定说不，面对稳健人直接表达欣赏。" },
+      { id: "gf4", title: "年龄与社会时钟焦虑催促", trap: "被外界「差不多就行了」催促而在未看清品行下限时仓促降标。", antidote: "单身是稳健底牌而非倒计时，宁可空窗不降 T1 红线。" }
+    ],
+    verifyFocus: [
+      "观察对方受挫或被拒绝时的情绪克制力，绝不容忍摔砸、拉扯、查岗或限制社交。",
+      "分辨热络期后的持续度：看平时是否主动兑现细节、而非只在追求期密集画饼。",
+      "在谈及家务、生病照料与生育/职场暂停时，看对方是平等队友还是默认甩手。",
+      "留意长辈提出催生、同住或越界要求时，对方能否站回小家庭立场主动挡回。"
+    ],
+    placeholders: {
+      strengths: "例如：共情细腻、边界清晰、独立有主见、能经营温暖日常…",
+      triggers: "例如：忽冷忽热猜心、不敢直接拒绝怕伤人、被长辈催促焦虑…",
+      greenLines: "例如：行动兑现一致、冲突克制不失控、家务育儿有队友担当、护小家边界清晰…",
+      redLines: "例如：情绪失控或控制查岗、冷暴力失联、画大饼不行动、长辈越界不作为…"
+    }
+  },
+  neutral: {
+    id: "neutral",
+    label: "通用平等视角",
+    badge: "通用平等视角",
+    tagline: "当前采用不区分性别的通用校准框架。如希望针对现实中不同的社会模板与不对称风险做更精准自查，可随时切换「男性视角」或「女性视角」。",
+    blindSpots: [],
+    universalTips: [
+      "双向回流原则：任何关系里的诚意都看持续双向投入，不靠单向迎合换取认可。",
+      "下限优先原则：品行尊重、情绪稳定与冲突修复力，永远排在短期光环之前。",
+      "现实核验原则：在真实小事、花钱分工与家庭边界中验证人品，不赌「以后会改」。"
+    ],
+    verifyFocus: [
+      "连续 3–4 周观察相处后的能量感：是轻松踏实还是疲惫猜心。",
+      "留意小摩擦后的 24 小时修复态度，是否对事不对人。",
+      "在花钱、时间安排与边界议题上核对双方是否平等透明。"
+    ],
+    placeholders: {
+      strengths: "例如：情绪稳定、守信、愿意认真倾听、幽默真实…",
+      triggers: "例如：对方慢回半天、约会冷场、担心提需求麻烦别人…",
+      greenLines: "例如：言行一致、双向主动、遇事能沟通不逃避…",
+      redLines: "例如：冷暴力失联、不尊重人、长期模糊消耗…"
+    }
+  }
+};
+
 const MATE_LIFE_PROBES = [
   {
     id: "mp1",
@@ -2702,21 +2776,54 @@ const MATE_LIFE_PROBES = [
   }
 ];
 
+const MATE_GENDER_PROBES = {
+  male: {
+    id: "mp7_male",
+    genderTag: "男性专属切片",
+    title: "相处初期面对主动付出与约会开销，哪种互动最让你舒服？",
+    subtitle: "定位你健康的投入边界，防单向供养与无底线自我感动。",
+    options: [
+      { id: "a", label: "乐意先主动破冰请客，但很看重对方是否真诚回馈", insight: "你重体面也重互惠，用「适度主动 + 撤半步看回流」筛选最稳。", suggestT1: [], suggestT2: ["mt_mutual", "mt_money_fit"], suggestT3: [] },
+      { id: "b", label: "偏好清晰 AA 或轮流请客，各自独立轻松不欠人情", insight: "边界清晰平等型，消费透明、互不捆绑的伴侣会让你长期最松弛。", suggestT1: [], suggestT2: ["mt_money_fit", "mt_space"], suggestT3: [] },
+      { id: "c", label: "不介意多承担现实成本，但极看重欣赏肯定与情绪稳", insight: "你愿意当稳健后盾，务必守住尊重平等红线，别为忽冷忽热硬扛。", suggestT1: ["mt_respect"], suggestT2: ["mt_steady", "mt_empathy"], suggestT3: [] }
+    ]
+  },
+  female: {
+    id: "mp7_female",
+    genderTag: "女性专属切片",
+    title: "面对长期关系里的安全感、家务分工与家庭边界，你最看重什么？",
+    subtitle: "定位更不对称的长期协作与安全风险，把保障放在心动之前。",
+    options: [
+      { id: "a", label: "冲突绝不失控控制、遇长辈越界能坚定向着小家", insight: "你把安全底盘与家庭边界放在首位，情绪克制和护小家能力必须前置核验。", suggestT1: ["mt_respect", "mt_boundary"], suggestT2: ["mt_steady"], suggestT3: [] },
+      { id: "b", label: "现代平等队友感、家务育儿与职业发展互相托举", insight: "你追求真正共担的合伙人关系，日常分工与责任感远比口头承诺重要。", suggestT1: [], suggestT2: ["mt_accountable", "mt_life_plan", "mt_mutual"], suggestT3: [] },
+      { id: "c", label: "行动落地不画大饼、拒绝猜心和情绪过山车", insight: "你最需要确定性与兑现力，只认连续高成本行动，不为甜言蜜语降标。", suggestT1: ["mt_honest"], suggestT2: ["mt_steady", "mt_accountable"], suggestT3: [] }
+    ]
+  }
+};
+
+function getActiveMateProbes(gender) {
+  if (gender === "male") return [...MATE_LIFE_PROBES, MATE_GENDER_PROBES.male];
+  if (gender === "female") return [...MATE_LIFE_PROBES, MATE_GENDER_PROBES.female];
+  return MATE_LIFE_PROBES;
+}
+
+const ALL_MATE_PROBES = [...MATE_LIFE_PROBES, MATE_GENDER_PROBES.male, MATE_GENDER_PROBES.female];
+
 const MATE_TRAIT_POOL = [
   // 品行与安全底盘 (5)
-  { id: "mt_respect", group: "品行与安全底盘", label: "尊重平等", desc: "不贬低、不控制、不拿短处开玩笑，无暴力或恐吓倾向。", verify: "看 TA 对服务员、不同意见者和发生争执时的语气是否仍留有基本体面。", trap: "嘴上甜言蜜语但私下爱贬低「你太玻璃心了 / 你懂什么」属于隐性轻蔑。" },
+  { id: "mt_respect", group: "品行与安全底盘", label: "尊重平等", desc: "不贬低、不控制、不拿短处开玩笑，无暴力或恐吓倾向。", verify: "看 TA 对服务员、不同意见者和发生争执时的语气是否仍留有基本体面。", verifyMale: "留意对方是否把你的付出视为理所当然，或在分歧/经济压力时拿「不够男人/没本事」贬低刺激你。", verifyFemale: "重点观察对方受挫、被拒绝或吵架时的情绪克制力，是否出现摔砸、拉扯、查手机、限制社交等失控苗头。", trap: "嘴上甜言蜜语但私下爱贬低「你太玻璃心了 / 你懂什么」属于隐性轻蔑。" },
   { id: "mt_honest", group: "品行与安全底盘", label: "诚实守信", desc: "言行一致，不撒小谎，涉及财务/负债/情感历史等大事保持透明。", verify: "统计连续 1 个月小承诺兑现率（准时、改期主动通知、不前后矛盾）。", trap: "遇到小事习惯编借口圆谎的人，遇大事隐瞒的概率极高。" },
   { id: "mt_no_coldwar", group: "品行与安全底盘", label: "拒绝冷暴力", desc: "情绪上头允许喊暂停冷静，但绝不玩消失、已读不回惩罚对方。", verify: "第一次小摩擦时看 TA 会不会提前说「我想静一会，晚点几点聊」。", trap: "把冷战拖一周美化成「我性格慢热 / 懒得吵」实则是回避伤害。" },
-  { id: "mt_boundary", group: "品行与安全底盘", label: "原生家庭与异性边界清晰", desc: "面对父母越界或异性暧昧懂得温和挡回，不拉偏架不搞模糊。", verify: "留意 TA 怎么聊前任/异性朋友以及遇到父母意见冲突时的处理方式。", trap: "「我只是心软不想拒绝」本质是在牺牲伴侣安全感讨好外界。" },
-  { id: "mt_accountable", group: "品行与安全底盘", label: "遇事担责扛事", desc: "出错愿意承认补救，遇突发状况不第一时间甩锅抱怨。", verify: "观察一次临时变故（误车、订错餐厅、工作受挫）中 TA 是解决问题还是发泄怨气。", trap: "顺风局体贴入微的人，不一定在低谷期愿意稳稳搭把手。" },
+  { id: "mt_boundary", group: "品行与安全底盘", label: "原生家庭与异性边界清晰", desc: "面对父母越界或异性暧昧懂得温和挡回，不拉偏架不搞模糊。", verify: "留意 TA 怎么聊前任/异性朋友以及遇到父母意见冲突时的处理方式。", verifyMale: "观察对方是否还保留不清不楚的备胎/追求者圈层，以及涉及小家庭决策时能否与双方父母保持清晰边界。", verifyFemale: "重点看对方在长辈提出催生、同住、彩礼/嫁妆或生活习惯干涉时，能否站在核心小家庭立场主动沟通化解。", trap: "「我只是心软不想拒绝」本质是在牺牲伴侣安全感讨好外界。" },
+  { id: "mt_accountable", group: "品行与安全底盘", label: "遇事担责扛事", desc: "出错愿意承认补救，遇突发状况不第一时间甩锅抱怨。", verify: "观察一次临时变故（误车、订错餐厅、工作受挫）中 TA 是解决问题还是发泄怨气。", verifyMale: "留意低谷期或计划被打乱时，对方是愿意一起商量分担，还是只会指责抱怨、要求你独自兜底。", verifyFemale: "观察生病照料、突发家务或共同安排行程时，对方是主动认领执行，还是把生活琐事默认甩给你当「主管」。", trap: "顺风局体贴入微的人，不一定在低谷期愿意稳稳搭把手。" },
   // 情绪与沟通相处 (5)
   { id: "mt_empathy", group: "情绪与沟通相处", label: "高情绪共情", desc: "能先听见并接住你的委屈或开心，而非上来就讲道理评判。", verify: "分享一件小委屈时，看 TA 第一反应是安慰理解还是急着教你怎么改。", trap: "共情不是无底线顺从情绪发泄，你也同样需要回馈倾听。" },
   { id: "mt_repair", group: "情绪与沟通相处", label: "吵架能复盘修复", desc: "情绪冷却后 24–48 小时内愿意坐下来对事不对人收尾，下次会微调。", verify: "看分歧后的道歉是「行了我错了别闹了」还是具体说出哪里伤到你及下次怎么做。", trap: "从不吵架不代表修复力强——可能只是有人一直在单向憋屈忍耐。" },
   { id: "mt_steady", group: "情绪与沟通相处", label: "情绪平稳低内耗", desc: "响应节奏有确定性，不无缘无故忽冷忽热、阴晴不定。", verify: "连续观察 3–4 周相处后的能量趋势：见完面是踏实充电还是疲惫猜心。", trap: "别把「情绪极度平淡没戏感」误判成无聊，稳健本身就是极稀缺价值。" },
   { id: "mt_space", group: "情绪与沟通相处", label: "尊重独立与独处空间", desc: "不查岗不催秒回，支持彼此拥有朋友、兴趣与安静独处时段。", verify: "当你说「今晚想自己歇会 / 约老友吃饭」时，TA 是平静支持还是阴阳怪气。", trap: "尊重空间不等于冷漠失联，健康独立是「各自丰盈又保持温暖报备」。" },
-  { id: "mt_mutual", group: "情绪与沟通相处", label: "双向主动与分享欲", desc: "双方轮流发起话题与见面，互相好奇对方的日常细节。", verify: "试着停一两次主动发起，观察 TA 是否会自然接棒邀约或分享生活。", trap: "不要靠「单向无限加码」制造表面热络，撤手看反馈才是真相。" },
+  { id: "mt_mutual", group: "情绪与沟通相处", label: "双向主动与分享欲", desc: "双方轮流发起话题与见面，互相好奇对方的日常细节。", verify: "试着停一两次主动发起，观察 TA 是否会自然接棒邀约或分享生活。", verifyMale: "刻意停一两次单向邀约和主动垫付，看对方是否愿意回请一杯饮品、反问你的近况并主动推进下次见面。", verifyFemale: "分辨「初期密集殷勤追求」与「持续稳定的日常关心」：看热络期过去后，对方是否依然愿意倾听并兑现细节。", trap: "不要靠「单向无限加码」制造表面热络，撤手看反馈才是真相。" },
   // 生活与三观节奏 (4)
-  { id: "mt_money_fit", group: "生活与三观节奏", label: "消费与储蓄观同频", desc: "对花钱、攒钱、AA 或共同账户的态度大致对齐，不长期互相拧巴。", verify: "自然聊一次「最近最值的一笔消费 / 对存应急金的看法」观察态度。", trap: "重点不是当下赚多少，而是量入为出、消费坦诚与抗风险意识。" },
+  { id: "mt_money_fit", group: "生活与三观节奏", label: "消费与储蓄观同频", desc: "对花钱、攒钱、AA 或共同账户的态度大致对齐，不长期互相拧巴。", verify: "自然聊一次「最近最值的一笔消费 / 对存应急金的看法」观察态度。", verifyMale: "留意对方是否把「单向大额花销」当成唯一衡量诚意的标尺，以及彼此对日常储蓄和共同开支的预期是否透明。", verifyFemale: "观察对方对婚后账本透明、应急金规划及双方经济贡献（含隐性照护/生育中断）的态度是否坦荡公平。", trap: "重点不是当下赚多少，而是量入为出、消费坦诚与抗风险意识。" },
   { id: "mt_pace_calm", group: "生活与三观节奏", label: "偏安静宅家慢节奏", desc: "喜欢低噪松弛的日常（做饭、散步、看书电影），不爱高频社交。", verify: "聊聊彼此理想中的周末时间怎么安排，看是否舒服不勉强。", trap: "若你偏宅却强选爱高频局的伴侣，需要提前留足各自独立活动约定。" },
   { id: "mt_pace_active", group: "生活与三观节奏", label: "偏高活力爱探索体验", desc: "乐于出门旅行、运动、探店或尝试新鲜事物，生活生命力充沛。", verify: "看 TA 最近半年实际做了哪些有趣安排，而不是只在嘴上说「以后一起去」。", trap: "活力型若缺乏稳定感，需叠加检查「诚实守信 / 情绪平稳」。" },
   { id: "mt_life_plan", group: "生活与三观节奏", label: "城市定居与婚育一致", desc: "对未来 3–5 年生活城市、是否结婚及生育态度没有不可调和硬冲突。", verify: "在进入深度确认前温和直球对齐大方向，不避讳关键节点。", trap: "切忌指望「处久了 TA 就会为我改变是否生育/回哪定居」。" },
@@ -2726,6 +2833,12 @@ const MATE_TRAIT_POOL = [
   { id: "mt_humor", group: "现实与吸引加分", label: "幽默有梗、精神聊得来", desc: "有共同笑点与深聊能力，能接住彼此的梗与奇怪想法。", verify: "观察一次 1.5 小时轻松聊天后，你是不是意犹未尽且很开心。", trap: "能逗你笑很加分，但「舞会舞伴」不等于遇事能并肩的「人生伴侣」。" },
   { id: "mt_hobby", group: "现实与吸引加分", label: "兴趣爱好高度重合", desc: "喜欢同样的运动、游戏、阅读或旅行方式，日常不缺共同活动。", verify: "一起做一次双方都喜欢的活动，观察协作过程是否轻松。", trap: "兴趣完全重合其实是稀缺奢侈项，保留各自独立爱好同样健康。" }
 ];
+
+function getTraitVerifyText(tr, gender) {
+  if (gender === "male" && tr.verifyMale) return tr.verifyMale;
+  if (gender === "female" && tr.verifyFemale) return tr.verifyFemale;
+  return tr.verify;
+}
 
 const RIGHT_PERSON_SIGNALS = [
   { title: "松弛感", goodSign: "不用端着演戏、不用反复斟酌每句话会不会掉价，暴露小笨拙也觉得安心。", warnSign: "每次见面像参加面试，总害怕说错话或一放松对方就会嫌弃离开。" },
@@ -2962,6 +3075,8 @@ function createEmptyState() {
     theme: "light",
     privacyBlur: false,
     selfProfile: {
+      gender: "neutral", // "male" | "female" | "neutral"
+      genderChecks: {}, // { gm1: true, ... }
       attachmentResult: null, // { secure, anxious, avoidant, label, updatedAt }
       strengths: "",
       redLines: "",
@@ -3035,6 +3150,8 @@ function createDemoState() {
   const s = createEmptyState();
   s.isDemo = true;
   s.selfProfile = {
+    gender: "neutral",
+    genderChecks: {},
     attachmentResult: {
       secure: 62,
       anxious: 58,
@@ -4148,11 +4265,28 @@ function normalizeTheoryNote(raw) {
   return normalized;
 }
 
+function normalizeGender(g) {
+  return g === "male" || g === "female" || g === "neutral" ? g : "neutral";
+}
+
+function normalizeGenderChecks(raw) {
+  const src = raw && typeof raw === "object" ? raw : {};
+  const validIds = new Set([
+    ...GENDER_SELF_PROFILES.male.blindSpots.map((b) => b.id),
+    ...GENDER_SELF_PROFILES.female.blindSpots.map((b) => b.id)
+  ]);
+  const out = {};
+  Object.keys(src).forEach((k) => {
+    if (validIds.has(k) && src[k] === true) out[k] = true;
+  });
+  return out;
+}
+
 function normalizeMateStandard(raw) {
   const ms = raw && typeof raw === "object" ? raw : {};
   const probes = {};
   if (ms.probes && typeof ms.probes === "object") {
-    MATE_LIFE_PROBES.forEach((p) => {
+    ALL_MATE_PROBES.forEach((p) => {
       const val = ms.probes[p.id];
       if (val && p.options.some((o) => o.id === val)) probes[p.id] = val;
     });
@@ -4175,7 +4309,8 @@ function normalizeMateStandard(raw) {
   };
 }
 
-function buildPrefillMateStandard(probes = {}) {
+function buildPrefillMateStandard(probes = {}, gender = "neutral") {
+  const activeProbes = getActiveMateProbes(gender);
   const t1Set = new Set(["mt_respect", "mt_honest"]);
   const t2Order = [];
   const t3Set = new Set();
@@ -4183,7 +4318,7 @@ function buildPrefillMateStandard(probes = {}) {
     if (t1Set.has(id) || t2Order.includes(id)) return;
     t2Order.push(id);
   };
-  MATE_LIFE_PROBES.forEach((p) => {
+  activeProbes.forEach((p) => {
     const picked = probes[p.id];
     if (!picked) return;
     const opt = p.options.find((o) => o.id === picked);
@@ -4207,7 +4342,9 @@ function buildPrefillMateStandard(probes = {}) {
   return tiers;
 }
 
-function evaluateMateStandard(msRaw) {
+function evaluateMateStandard(msRaw, gender = "neutral") {
+  const g = normalizeGender(gender);
+  const activeProbes = getActiveMateProbes(g);
   const ms = normalizeMateStandard(msRaw);
   const t1List = MATE_TRAIT_POOL.filter((tr) => ms.tiers[tr.id] === "t1");
   const t2List = MATE_TRAIT_POOL.filter((tr) => ms.tiers[tr.id] === "t2");
@@ -4215,7 +4352,7 @@ function evaluateMateStandard(msRaw) {
 
   const insights = [];
   let probeCount = 0;
-  MATE_LIFE_PROBES.forEach((p) => {
+  activeProbes.forEach((p) => {
     const opt = p.options.find((o) => o.id === ms.probes[p.id]);
     if (opt) {
       probeCount += 1;
@@ -4259,9 +4396,35 @@ function evaluateMateStandard(msRaw) {
       desc: "你把多项「现实/吸引加分项」列为核心必选，但品行安全与沟通修复项不足 2 个。光环决定第一眼心动，下限和相处能力决定能不能走远。"
     });
   }
+  if (g === "male" && surfaceMustCount >= 1
+    && ms.tiers.mt_mutual !== "t1" && ms.tiers.mt_mutual !== "t2"
+    && ms.tiers.mt_steady !== "t1" && ms.tiers.mt_steady !== "t2") {
+    warnings.push({
+      level: "caution",
+      title: "男性视角盲点提醒（重吸引、轻互惠与平稳）",
+      desc: "你把现实/外在加分项设为了核心必选，但尚未锁住「双向主动与分享欲」或「情绪平稳低内耗」。小心为心动光环单向硬扛付出。"
+    });
+  }
+  if (g === "female" && t1List.length > 0
+    && ms.tiers.mt_respect !== "t1" && ms.tiers.mt_no_coldwar !== "t1" && ms.tiers.mt_boundary !== "t1") {
+    warnings.push({
+      level: "caution",
+      title: "女性视角安全底盘提醒",
+      desc: "面对更不对称的安全与情绪消耗风险，建议至少将「尊重平等」「拒绝冷暴力」或「原生家庭与异性边界清晰」其中一项设为 T1 硬红线。"
+    });
+  }
+  if (g === "female" && ms.tiers.mt_life_plan === "t2"
+    && ms.tiers.mt_accountable !== "t1" && ms.tiers.mt_accountable !== "t2"
+    && ms.tiers.mt_boundary !== "t1" && ms.tiers.mt_boundary !== "t2") {
+    warnings.push({
+      level: "caution",
+      title: "女性视角婚育协作提醒",
+      desc: "已把「城市定居与婚育一致」设为核心必选，建议同步关注「遇事担责扛事」或「原生家庭与异性边界清晰」，避免婚后隐性照护与边界风险。"
+    });
+  }
 
   let score = 0;
-  score += Math.round((probeCount / MATE_LIFE_PROBES.length) * 35);
+  score += Math.round((probeCount / activeProbes.length) * 35);
   score += Math.min(25, (t1List.length + (ms.customDealbreakers.trim() ? 1 : 0)) * 9);
   if (t2List.length >= 2 && t2List.length <= 5) score += 25;
   else if (t2List.length === 1 || t2List.length > 5) score += 14;
@@ -4276,7 +4439,7 @@ function evaluateMateStandard(msRaw) {
         ? "初步探索中"
         : "待引导梳理";
 
-  return { t1List, t2List, t3List, probeCount, probeSummary, warnings, clarityScore, clarityLabel };
+  return { t1List, t2List, t3List, probeCount, probeTotal: activeProbes.length, probeSummary, warnings, clarityScore, clarityLabel };
 }
 
 function normalizeMarriage(raw) {
@@ -4556,6 +4719,8 @@ const Store = {
       selfProfile: {
         ...base.selfProfile,
         ...(raw.selfProfile || {}),
+        gender: normalizeGender(raw.selfProfile?.gender),
+        genderChecks: normalizeGenderChecks(raw.selfProfile?.genderChecks),
         mateStandard: normalizeMateStandard(raw.selfProfile?.mateStandard)
       },
       partner: {
@@ -4664,6 +4829,8 @@ const Store = {
       ...cur,
       isDemo: cur.isDemo && inc.isDemo,
       selfProfile: {
+        gender: normalizeGender(cur.selfProfile.gender) !== "neutral" ? normalizeGender(cur.selfProfile.gender) : normalizeGender(inc.selfProfile.gender),
+        genderChecks: normalizeGenderChecks({ ...(inc.selfProfile.genderChecks || {}), ...(cur.selfProfile.genderChecks || {}) }),
         attachmentResult: nextAr || inc.selfProfile.attachmentResult || null,
         strengths: cur.selfProfile.strengths || inc.selfProfile.strengths,
         redLines: cur.selfProfile.redLines || inc.selfProfile.redLines,
@@ -4767,6 +4934,13 @@ const Store = {
     ];
 
     lines.push(`## 一、个人底线与锚点`);
+    const expGender = normalizeGender(appState.selfProfile.gender);
+    const expGp = GENDER_SELF_PROFILES[expGender];
+    lines.push(`- 自我校准视角：${expGp.label}`);
+    const expBlindSpots = expGp.blindSpots.filter((b) => appState.selfProfile.genderChecks?.[b.id]);
+    if (expBlindSpots.length) {
+      lines.push(`- 已自查的本视角高频盲点：${expBlindSpots.map((b) => b.title).join("、")}`);
+    }
     if (appState.selfProfile.attachmentResult) {
       const ar = appState.selfProfile.attachmentResult;
       lines.push(`- 依恋自测：${ar.label}（安全 ${ar.secure}% / 焦虑 ${ar.anxious}% / 回避 ${ar.avoidant}%）`);
@@ -4780,7 +4954,7 @@ const Store = {
     if (appState.selfProfile.greenLines) lines.push(`- 绿灯特质：\n${appState.selfProfile.greenLines}`);
     if (appState.selfProfile.redLines) lines.push(`- 不可妥协红线：\n${appState.selfProfile.redLines}`);
     const msExp = normalizeMateStandard(appState.selfProfile.mateStandard);
-    const msEval = evaluateMateStandard(msExp);
+    const msEval = evaluateMateStandard(msExp, expGender);
     if (msEval.t1List.length || msEval.t2List.length || msEval.t3List.length || msExp.customDealbreakers.trim() || msExp.customMusts.trim() || msExp.customBonuses.trim()) {
       lines.push(`- **择偶标准三层清单**（清晰度 ${msEval.clarityScore}% · ${msEval.clarityLabel}）：`);
       const t1Txt = [...msEval.t1List.map((x) => x.label), msExp.customDealbreakers.trim()].filter(Boolean).join("、");
@@ -5648,9 +5822,16 @@ ${topicLines}
 
   buildMateStandardPrompt(spRaw) {
     const sp = spRaw || appState.selfProfile || {};
+    const g = normalizeGender(sp.gender);
+    const gp = GENDER_SELF_PROFILES[g];
+    const activeProbes = getActiveMateProbes(g);
     const ms = normalizeMateStandard(sp.mateStandard);
-    const ev = evaluateMateStandard(ms);
-    const probeLines = MATE_LIFE_PROBES.map((p) => {
+    const ev = evaluateMateStandard(ms, g);
+    const checkedBlindSpots = gp.blindSpots.filter((b) => sp.genderChecks?.[b.id]);
+    const blindSpotLine = gp.blindSpots.length
+      ? (checkedBlindSpots.length ? checkedBlindSpots.map((b) => b.title).join("、") : "暂未勾选")
+      : "未选定细分视角（按通用平等原则审视）";
+    const probeLines = activeProbes.map((p) => {
       const opt = p.options.find((o) => o.id === ms.probes[p.id]);
       return `- ${p.title} → ${opt ? opt.label : "（未作答）"}`;
     }).join("\n");
@@ -5663,11 +5844,13 @@ ${topicLines}
     return `请基于第一性原理（选择的悖论/满意者模型、慢燃效应、三层漏斗、逆向反推法、双账户原则、下限决定论）帮我审核与校准我的「择偶标准」（已脱敏）：
 
 【自我基线】
+- 自我校准视角：${gp.label}
+- 已自查的本视角高频盲点：${blindSpotLine}
 - 依恋自测：${ar}
 - 我的真实价值/优势：${this.sanitize(sp.strengths || "未填")}
 - 我的高危内耗触发点：${this.sanitize(sp.triggers || "未填")}
 
-【6 个生活切片偏好】
+【${activeProbes.length} 个生活切片偏好】
 ${probeLines}
 
 【当前三层择偶标准（清晰度 ${ev.clarityScore}% · ${ev.clarityLabel}）】
@@ -5678,11 +5861,11 @@ ${probeLines}
 【系统初步体检提示】
 ${warnTxt}
 
-请坚持反社会模板、反完美主义独角兽幻想、反 PUA 与性别平等视角，按以下 5 部分输出：
+请结合「${gp.label}」在现实相处中的常见不对称风险与盲点，同时坚持反刻板印象、反性别对立、反社会模板、反完美主义独角兽幻想与反 PUA 原则，按以下 5 部分输出：
 ### 1. 这份标准像我真正需要的，还是像社会模板？
 （指出哪些可能是受外界审美/他人眼光影响的伪刚需）
 ### 2. 隐藏矛盾与盲点诊断
-（结合我的依恋倾向与触发点，指出我容易爱上但其实不适合我的剧本）
+（结合我的视角、已勾选盲点、依恋倾向与触发点，指出我容易爱上但其实不适合我的剧本）
 ### 3. 建议精简后的「黄金 3+4 清单」
 （3 条 T1 硬红线 + 最多 4 条 T2 核心必选 + 可随缘的 T3）
 ### 4. 把抽象标准翻译成 5 个约会/相处观察题
@@ -6309,9 +6492,13 @@ function renderOverview(root) {
           </div>
           ${renderRadarSVG(cap.labels, cap.values, 5, { ariaLabel: "六维底层恋爱能力雷达图" })}
           <div class="note-strip small">
-            <strong>当前锚点：</strong>${appState.selfProfile.attachmentResult
-              ? `${escapeHtml(appState.selfProfile.attachmentResult.label)}`
-              : "尚未完成 12 题依恋自测，建议去「原理 → 自我校准」建立基线。"}
+            <strong>当前锚点：</strong>${(() => {
+              const og = normalizeGender(appState.selfProfile.gender);
+              const gPrefix = og === "neutral" ? "" : `${GENDER_SELF_PROFILES[og].label} · `;
+              return appState.selfProfile.attachmentResult
+                ? `${escapeHtml(gPrefix)}${escapeHtml(appState.selfProfile.attachmentResult.label)}`
+                : `${escapeHtml(gPrefix)}尚未完成 12 题依恋自测，建议去「原理 → 自我校准」建立基线。`;
+            })()}
           </div>
         </section>
       </div>
@@ -6790,21 +6977,23 @@ function renderRoadmapTab(container) {
 
 function openMateStandardAnalyzeModal() {
   const sp = appState.selfProfile;
+  const g = normalizeGender(sp.gender);
+  const gp = GENDER_SELF_PROFILES[g];
   const ms = normalizeMateStandard(sp.mateStandard);
-  const ev = evaluateMateStandard(ms);
+  const ev = evaluateMateStandard(ms, g);
   const promptText = AIEngine.buildMateStandardPrompt(sp);
   openModalShell(
     `
     <div class="modal-head">
       <div>
         <h2 class="serif">择偶标准 · AI / 离线深度审核</h2>
-        <div class="xs muted">已自动脱敏；帮你识别社会模板噪声、隐藏矛盾与更容易内耗的旧剧本。</div>
+        <div class="xs muted">已自动脱敏；结合「${escapeHtml(gp.label)}」识别社会模板噪声、隐藏矛盾与更容易内耗的旧剧本。</div>
       </div>
       <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
     </div>
     <div class="modal-body stack-sm">
       <div class="note-strip small row-between" style="flex-wrap:wrap;gap:8px;">
-        <span class="tag tag-accent">清晰度 ${ev.clarityScore}% · ${escapeHtml(ev.clarityLabel)}</span>
+        <span class="tag tag-accent">${escapeHtml(gp.label)} · 清晰度 ${ev.clarityScore}% · ${escapeHtml(ev.clarityLabel)}</span>
         <div class="row" style="gap:6px;flex-wrap:wrap;">
           <button class="btn btn-sm" id="btn-ms-copy-prompt" type="button">复制脱敏审核 Prompt</button>
           <button class="btn btn-primary btn-sm" id="btn-ms-run-ai" type="button">${AIEngine.isReady() ? "直接调用 AI 审核标准" : "先配置 API Key"}</button>
@@ -6850,10 +7039,13 @@ function openMateStandardAnalyzeModal() {
 
 function renderMateCompassSection(host, selfRoot) {
   const sp = appState.selfProfile;
+  const gender = normalizeGender(sp.gender);
+  const gp = GENDER_SELF_PROFILES[gender];
+  const activeProbes = getActiveMateProbes(gender);
   sp.mateStandard = normalizeMateStandard(sp.mateStandard);
   const ms = sp.mateStandard;
   const step = [1, 2, 3].includes(uiState.mateStep) ? uiState.mateStep : 1;
-  const ev = evaluateMateStandard(ms);
+  const ev = evaluateMateStandard(ms, gender);
 
   const renderBadgeText = (curEv) => `清晰度 ${curEv.clarityScore}% · 红线 ${curEv.t1List.length} / 核心 ${curEv.t2List.length} / 加分 ${curEv.t3List.length}`;
   const renderWarningsHtml = (curEv) => curEv.warnings.length
@@ -6874,6 +7066,7 @@ function renderMateCompassSection(host, selfRoot) {
         <p class="xs muted" style="margin:2px 0 0;">别对着白纸空想「理想型」。按生活切片反推 → 三层漏斗分级 → 得到可直接用来看人的标尺。</p>
       </div>
       <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="tag ${gender === "neutral" ? "" : "tag-accent"}">${escapeHtml(gp.label)}</span>
         <span class="tag ${ev.clarityScore >= 85 ? "tag-good" : ev.clarityScore >= 55 ? "tag-accent" : "tag-caution"}" id="mc-clarity-badge">${escapeHtml(renderBadgeText(ev))}</span>
         <button class="btn btn-sm btn-ghost" id="btn-mc-theory" type="button">看相关择偶理论</button>
       </div>
@@ -6887,12 +7080,15 @@ function renderMateCompassSection(host, selfRoot) {
 
     ${step === 1 ? `
       <div class="stack-sm">
-        <div class="xs muted">已完成 <strong class="mono" id="mc-probe-count">${ev.probeCount}</strong>/${MATE_LIFE_PROBES.length} 题。选「最让你舒服/最让你崩溃」的真实反应，别选社会觉得「正确」的答案。</div>
+        <div class="xs muted">已完成 <strong class="mono" id="mc-probe-count">${ev.probeCount}</strong>/${ev.probeTotal} 题。选「最让你舒服/最让你崩溃」的真实反应，别选社会觉得「正确」的答案。</div>
         <div class="stack-sm">
-          ${MATE_LIFE_PROBES.map((p, idx) => `
-            <div class="card-flat stack-sm" style="gap:8px;">
+          ${activeProbes.map((p, idx) => `
+            <div class="card-flat stack-sm" style="gap:8px;${p.genderTag ? "border-color:rgba(70,99,86,0.35);" : ""}">
               <div>
-                <div class="small" style="font-weight:600;">${idx + 1}. ${escapeHtml(p.title)}</div>
+                <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+                  <div class="small" style="font-weight:600;">${idx + 1}. ${escapeHtml(p.title)}</div>
+                  ${p.genderTag ? `<span class="tag tag-accent">${escapeHtml(p.genderTag)}</span>` : ""}
+                </div>
                 <div class="xs muted">${escapeHtml(p.subtitle)}</div>
               </div>
               <div class="row" style="gap:6px;flex-wrap:wrap;">
@@ -6922,6 +7118,8 @@ function renderMateCompassSection(host, selfRoot) {
             <div class="xs" style="color:var(--accent);font-weight:600;letter-spacing:0.03em;">${escapeHtml(grp)}</div>
             ${MATE_TRAIT_POOL.filter((tr) => tr.group === grp).map((tr) => {
               const curT = ms.tiers[tr.id] || "";
+              const hasGenderVerify = (gender === "male" && !!tr.verifyMale) || (gender === "female" && !!tr.verifyFemale);
+              const verifyTxt = getTraitVerifyText(tr, gender);
               return `
                 <div class="stack-sm" style="gap:4px;padding:8px 0;border-top:1px solid var(--border);" data-mt-row="${tr.id}">
                   <div class="row-between" style="gap:8px;flex-wrap:wrap;align-items:flex-start;">
@@ -6938,7 +7136,7 @@ function renderMateCompassSection(host, selfRoot) {
                   <details>
                     <summary class="xs muted" style="cursor:pointer;">现实怎么验证 &amp; 避坑辨别</summary>
                     <div class="xs secondary" style="margin-top:4px;line-height:1.5;">
-                      <div><strong>怎么看出来：</strong>${escapeHtml(tr.verify)}</div>
+                      <div><strong>怎么看出来${hasGenderVerify ? `（${escapeHtml(gp.label)}重点）` : ""}：</strong>${escapeHtml(verifyTxt)}</div>
                       <div><strong>容易误判：</strong>${escapeHtml(tr.trap)}</div>
                     </div>
                   </details>
@@ -6986,7 +7184,7 @@ function renderMateCompassSection(host, selfRoot) {
             <div class="xs" style="color:var(--accent);font-weight:700;">T2 · 核心必选（附现实验证）</div>
             ${(ev.t2List.length || ms.customMusts.trim()) ? `
               <ul class="small" style="margin:0;padding-left:18px;">
-                ${ev.t2List.map((tr) => `<li style="margin-bottom:6px;"><strong>${escapeHtml(tr.label)}</strong><div class="xs muted">验证：${escapeHtml(tr.verify)}</div></li>`).join("")}
+                ${ev.t2List.map((tr) => `<li style="margin-bottom:6px;"><strong>${escapeHtml(tr.label)}</strong><div class="xs muted">验证：${escapeHtml(getTraitVerifyText(tr, gender))}</div></li>`).join("")}
                 ${ms.customMusts.trim() ? `<li style="margin-bottom:4px;" class="sensitive-text">${escapeHtml(ms.customMusts.trim())}</li>` : ""}
               </ul>
             ` : `<div class="xs muted">尚未设置核心必选，建议挑选 3–5 项。</div>`}
@@ -7040,7 +7238,7 @@ function renderMateCompassSection(host, selfRoot) {
   `;
 
   const updateBadgeOnly = () => {
-    const nextEv = evaluateMateStandard(ms);
+    const nextEv = evaluateMateStandard(ms, gender);
     const badge = host.querySelector("#mc-clarity-badge");
     if (badge) {
       badge.className = `tag ${nextEv.clarityScore >= 85 ? "tag-good" : nextEv.clarityScore >= 55 ? "tag-accent" : "tag-caution"}`;
@@ -7099,12 +7297,12 @@ function renderMateCompassSection(host, selfRoot) {
         showToast("建议先点选至少 2 道生活切片题，画像会更准", "warm");
         return;
       }
-      ms.tiers = buildPrefillMateStandard(ms.probes);
+      ms.tiers = buildPrefillMateStandard(ms.probes, gender);
       ms.updatedAt = todayStr();
       Store.save();
       uiState.mateStep = 2;
       renderMateCompassSection(host, selfRoot);
-      showToast("已按你的生活画像预填三层标准（可自由微调）", "good");
+      showToast(`已按你的「${gp.label}」生活画像预填三层标准（可自由微调）`, "good");
     });
 
     host.querySelector("#btn-mc-skip-2").addEventListener("click", () => {
@@ -7183,7 +7381,7 @@ function renderMateCompassSection(host, selfRoot) {
     });
 
     host.querySelector("#btn-mc-sync-card").addEventListener("click", async () => {
-      const curEv = evaluateMateStandard(ms);
+      const curEv = evaluateMateStandard(ms, gender);
       if (!curEv.t1List.length && !curEv.t2List.length && !ms.customDealbreakers.trim() && !ms.customMusts.trim()) {
         showToast("请先在第 2 步至少勾选 T1 红线或 T2 核心必选", "warm");
         return;
@@ -7197,7 +7395,7 @@ function renderMateCompassSection(host, selfRoot) {
         if (!ok) return;
       }
       const greenItems = [
-        ...curEv.t2List.map((tr, i) => `${i + 1}. ${tr.label}（观察：${tr.verify}）`),
+        ...curEv.t2List.map((tr, i) => `${i + 1}. ${tr.label}（观察：${getTraitVerifyText(tr, gender)}）`),
         ...(ms.customMusts.trim() ? [`- 补充：${ms.customMusts.trim()}`] : [])
       ];
       const redItems = [
@@ -7215,10 +7413,12 @@ function renderMateCompassSection(host, selfRoot) {
     });
 
     host.querySelector("#btn-mc-copy").addEventListener("click", () => {
-      const curEv = evaluateMateStandard(ms);
+      const curEv = evaluateMateStandard(ms, gender);
+      const checkedBs = gp.blindSpots.filter((b) => sp.genderChecks?.[b.id]).map((b) => b.title);
       const lines = [
         `# 我的择偶标准说明书（${todayStr()}）`,
-        `> 清晰度：${curEv.clarityScore}% · ${curEv.clarityLabel}`,
+        `> 校准视角：${gp.label} ｜ 清晰度：${curEv.clarityScore}% · ${curEv.clarityLabel}`,
+        ...(checkedBs.length ? [`> 已自查盲点：${checkedBs.join("、")}`] : []),
         ``,
         `## 生活切片画像`,
         curEv.probeSummary,
@@ -7228,7 +7428,7 @@ function renderMateCompassSection(host, selfRoot) {
         ...(ms.customDealbreakers.trim() ? [`- ${ms.customDealbreakers.trim()}`] : []),
         ``,
         `## T2 · 核心必选（附现实验证）`,
-        ...curEv.t2List.map((t) => `- ${t.label}（验证：${t.verify}）`),
+        ...curEv.t2List.map((t) => `- ${t.label}（验证：${getTraitVerifyText(t, gender)}）`),
         ...(ms.customMusts.trim() ? [`- ${ms.customMusts.trim()}`] : []),
         ``,
         `## T3 · 惊喜加分项`,
@@ -7244,6 +7444,11 @@ function renderMateCompassSection(host, selfRoot) {
 
 function renderSelfTab(container) {
   const sp = appState.selfProfile;
+  const g = normalizeGender(sp.gender);
+  sp.gender = g;
+  sp.genderChecks = normalizeGenderChecks(sp.genderChecks);
+  const gp = GENDER_SELF_PROFILES[g];
+  const checkedCount = gp.blindSpots.filter((b) => sp.genderChecks[b.id]).length;
   const ar = sp.attachmentResult;
   const balLogs = (appState.balanceLogs || []).slice().sort((a, b) => (b.date || "").localeCompare(a.date || ""));
   const latestBal = balLogs[0] || null;
@@ -7251,12 +7456,78 @@ function renderSelfTab(container) {
 
   container.innerHTML = `
     <div class="stack">
+      <section class="card stack-sm" id="self-gender-card">
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;align-items:flex-start;">
+          <div>
+            <h2 class="section-title" style="margin:0;">身份视角校准（区分男性 / 女性现实盲点）</h2>
+            <p class="xs muted" style="margin:2px 0 0;">底层公理通用，但现实社会模板、不对称风险与高频踩坑点不同；切换后下方整页自动同步适配。</p>
+          </div>
+          <span class="tag ${g === "neutral" ? "" : "tag-accent"}">${escapeHtml(gp.badge)}</span>
+        </div>
+
+        <div class="segmented" style="display:flex;width:100%;max-width:360px;overflow:hidden;">
+          <button class="seg-btn ${g === "male" ? "active" : ""}" data-self-gender="male" type="button" aria-pressed="${g === "male"}" style="flex:1;min-width:0;white-space:normal;padding:6px 8px;text-align:center;">男性视角</button>
+          <button class="seg-btn ${g === "female" ? "active" : ""}" data-self-gender="female" type="button" aria-pressed="${g === "female"}" style="flex:1;min-width:0;white-space:normal;padding:6px 8px;text-align:center;">女性视角</button>
+          <button class="seg-btn ${g === "neutral" ? "active" : ""}" data-self-gender="neutral" type="button" aria-pressed="${g === "neutral"}" style="flex:1;min-width:0;white-space:normal;padding:6px 8px;text-align:center;">通用视角</button>
+        </div>
+
+        <div class="xs secondary" style="line-height:1.55;">${escapeHtml(gp.tagline)}</div>
+
+        ${g === "neutral" ? `
+          <div class="grid grid-3">
+            ${(gp.universalTips || []).map((tip) => `
+              <div class="card-flat xs secondary" style="line-height:1.55;">${escapeHtml(tip)}</div>
+            `).join("")}
+          </div>
+          <div class="note-strip stack-sm" style="gap:6px;">
+            <div class="xs muted" style="font-weight:600;">通用看人核验重点</div>
+            <ul class="xs secondary" style="margin:0;padding-left:18px;line-height:1.55;">
+              ${gp.verifyFocus.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+            <div class="row" style="gap:8px;flex-wrap:wrap;padding-top:4px;">
+              <button class="btn btn-sm btn-primary" data-self-gender="male" type="button">切换为男性视角校准</button>
+              <button class="btn btn-sm" data-self-gender="female" type="button">切换为女性视角校准</button>
+            </div>
+          </div>
+        ` : `
+          <div class="grid grid-2">
+            ${gp.blindSpots.map((item) => {
+              const checked = !!sp.genderChecks[item.id];
+              return `
+                <div class="card-flat stack-sm" data-gchk-card="${item.id}" style="gap:6px;${checked ? "border-color:rgba(70,99,86,0.45);background:var(--accent-soft);" : ""}">
+                  <label class="row" style="gap:8px;cursor:pointer;align-items:flex-start;margin:0;">
+                    <input type="checkbox" data-gchk="${item.id}" ${checked ? "checked" : ""} style="accent-color:var(--accent);margin-top:2px;flex-shrink:0;" />
+                    <span class="small" style="font-weight:700;line-height:1.35;">${escapeHtml(item.title)}</span>
+                  </label>
+                  <div class="xs secondary" style="line-height:1.5;padding-left:22px;">
+                    <div><strong>常见盲点：</strong>${escapeHtml(item.trap)}</div>
+                    <div style="margin-top:2px;color:var(--accent);"><strong>解药：</strong>${escapeHtml(item.antidote)}</div>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <div class="note-strip stack-sm" style="gap:5px;">
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+              <strong class="xs" style="color:var(--text-main);">本视角看人优先核验重点</strong>
+              <span class="xs muted" id="gc-checked-summary">已标记 ${checkedCount}/${gp.blindSpots.length} 项高危盲点，已同步至下方择偶指南针、导出与 AI 审核。</span>
+            </div>
+            <ul class="xs secondary" style="margin:0;padding-left:18px;line-height:1.55;">
+              ${gp.verifyFocus.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}
+            </ul>
+          </div>
+        `}
+      </section>
+
       <section class="card stack-sm" id="self-mate-compass"></section>
 
       <section class="card stack-sm">
-        <div class="row-between">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
           <div>
-            <h2 class="section-title" style="margin:0;">我的核心画像与择偶底线卡</h2>
+            <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
+              <h2 class="section-title" style="margin:0;">我的核心画像与择偶底线卡</h2>
+              <span class="tag ${g === "neutral" ? "" : "tag-accent"}">${escapeHtml(gp.badge)}</span>
+            </div>
             <p class="xs muted" style="margin:2px 0 0;">清晰写下自己的底牌与边界，是防止「一有好感就降维讨好」的根本锚点。</p>
           </div>
           <button class="btn btn-sm btn-primary" id="btn-save-profile" type="button">保存底线卡</button>
@@ -7264,19 +7535,19 @@ function renderSelfTab(container) {
         <div class="grid grid-2">
           <div class="field">
             <label for="sp-strengths">我能带来的真实价值（防自卑锚点）</label>
-            <textarea id="sp-strengths" placeholder="例如：情绪稳定、守信、愿意认真倾听、幽默真实…">${escapeHtml(sp.strengths)}</textarea>
+            <textarea id="sp-strengths" placeholder="${escapeHtml(gp.placeholders.strengths)}">${escapeHtml(sp.strengths)}</textarea>
           </div>
           <div class="field">
             <label for="sp-triggers">高危情绪内耗触发点（提前预警）</label>
-            <textarea id="sp-triggers" placeholder="例如：对方慢回半天、约会冷场、担心提需求麻烦别人…">${escapeHtml(sp.triggers)}</textarea>
+            <textarea id="sp-triggers" placeholder="${escapeHtml(gp.placeholders.triggers)}">${escapeHtml(sp.triggers)}</textarea>
           </div>
           <div class="field">
             <label for="sp-green">3 项真正看重的绿灯特质（兼容性优先）</label>
-            <textarea id="sp-green" placeholder="例如：言行一致、双向主动、遇事能沟通不逃避…">${escapeHtml(sp.greenLines)}</textarea>
+            <textarea id="sp-green" placeholder="${escapeHtml(gp.placeholders.greenLines)}">${escapeHtml(sp.greenLines)}</textarea>
           </div>
           <div class="field">
             <label for="sp-red">3 条不可妥协的红线（触及立刻止损）</label>
-            <textarea id="sp-red" placeholder="例如：冷暴力失联、不尊重人、长期模糊消耗…">${escapeHtml(sp.redLines)}</textarea>
+            <textarea id="sp-red" placeholder="${escapeHtml(gp.placeholders.redLines)}">${escapeHtml(sp.redLines)}</textarea>
           </div>
         </div>
       </section>
@@ -7343,7 +7614,7 @@ function renderSelfTab(container) {
                 <div class="progress-track"><div class="progress-fill warm" style="width:${ar.avoidant}%"></div></div>
               </div>
             </div>
-            <div class="xs secondary">更新于 ${escapeHtml(ar.updatedAt)} · ${getAttachmentAdvice(ar)}</div>
+            <div class="xs secondary">更新于 ${escapeHtml(ar.updatedAt)} · ${escapeHtml(getAttachmentAdvice(ar, g))}</div>
           </div>
         ` : ""}
 
@@ -7370,6 +7641,43 @@ function renderSelfTab(container) {
   `;
 
   renderMateCompassSection(container.querySelector("#self-mate-compass"), container);
+
+  container.querySelectorAll("[data-self-gender]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const nextG = normalizeGender(btn.dataset.selfGender);
+      if (nextG === g) return;
+      // Preserve unsaved textarea drafts before re-rendering
+      const stEl = container.querySelector("#sp-strengths");
+      const trEl = container.querySelector("#sp-triggers");
+      const grEl = container.querySelector("#sp-green");
+      const rdEl = container.querySelector("#sp-red");
+      if (stEl) sp.strengths = stEl.value;
+      if (trEl) sp.triggers = trEl.value;
+      if (grEl) sp.greenLines = grEl.value;
+      if (rdEl) sp.redLines = rdEl.value;
+      sp.gender = nextG;
+      Store.save();
+      showToast(`已切换为${GENDER_SELF_PROFILES[nextG].label}`, "good");
+      renderSelfTab(container);
+    });
+  });
+
+  container.querySelectorAll("[data-gchk]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.dataset.gchk;
+      if (chk.checked) sp.genderChecks[id] = true;
+      else delete sp.genderChecks[id];
+      Store.save();
+      const card = chk.closest("[data-gchk-card]");
+      if (card) {
+        card.style.borderColor = chk.checked ? "rgba(70,99,86,0.45)" : "";
+        card.style.background = chk.checked ? "var(--accent-soft)" : "";
+      }
+      const checkedCount = gp.blindSpots.filter((b) => sp.genderChecks[b.id]).length;
+      const sumEl = container.querySelector("#gc-checked-summary");
+      if (sumEl) sumEl.textContent = `已标记 ${checkedCount}/${gp.blindSpots.length} 项高危盲点，已同步至下方择偶指南针、导出与 AI 审核。`;
+    });
+  });
 
   container.querySelector("#btn-save-profile").addEventListener("click", () => {
     sp.strengths = container.querySelector("#sp-strengths").value.trim();
@@ -7419,14 +7727,30 @@ function renderSelfTab(container) {
   });
 }
 
-function getAttachmentAdvice(ar) {
+function getAttachmentAdvice(ar, gender = "neutral") {
+  const g = normalizeGender(gender);
   if (ar.anxious >= ar.avoidant && ar.anxious >= 55) {
-    return "盲点提示：不确定时容易急着追问或过度讨好。日常重点练「60 秒情绪急救」「行为信号公理」与保留个人节奏。";
+    const extra = g === "male"
+      ? "男性视角提示：焦虑时别用加倍请客或随叫随到换取确定感，先退半步看对方是否主动回流。"
+      : g === "female"
+        ? "女性视角提示：焦虑时别急着降低安全底线或为对方找借口，先回看连续 3 周的兑现行为。"
+        : "";
+    return `盲点提示：不确定时容易急着追问或过度讨好。日常重点练「60 秒情绪急救」「行为信号公理」与保留个人节奏。${extra ? ` ${extra}` : ""}`;
   }
   if (ar.avoidant >= 55) {
-    return "盲点提示：靠近太快时容易沉默抽离。日常重点练「提前说明需要独处但约定回聊时间」与小剂量真实自我暴露。";
+    const extra = g === "male"
+      ? "男性视角提示：遇事别习惯性关机硬扛，用一句话报备「我先静半小时，晚上几点回来聊」能极大避免冷战误伤。"
+      : g === "female"
+        ? "女性视角提示：分清「健康界限」与「防备性冷淡考验」——面对稳健诚意的人可以小剂量直接表达欣赏与需要。"
+        : "";
+    return `盲点提示：靠近太快时容易沉默抽离。日常重点练「提前说明需要独处但约定回聊时间」与小剂量真实自我暴露。${extra ? ` ${extra}` : ""}`;
   }
-  return "状态良好：你具备较好的自我安抚与平等边界基础，继续在真实互动中积累样本并校验兼容性即可。";
+  const extra = g === "male"
+    ? "男性视角提示：继续守住平等互惠与「先共情再给方案」的沟通习惯。"
+    : g === "female"
+      ? "女性视角提示：继续把品行下限、情绪克制与长期队友担当放在心动光环之前。"
+      : "";
+  return `状态良好：你具备较好的自我安抚与平等边界基础，继续在真实互动中积累样本并校验兼容性即可。${extra ? ` ${extra}` : ""}`;
 }
 
 function getVerdictTagClass(verdict) {
