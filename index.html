@@ -6830,6 +6830,7 @@ function normalizeTheoryNote(raw) {
     verdict: n.verdict || "待分析",
     tags: Array.isArray(n.tags) ? n.tags.filter(Boolean).map(String) : [],
     content: String(n.content || ""),
+    briefSummary: String(n.briefSummary || ""),
     axioms: Array.isArray(n.axioms) ? n.axioms.filter(Boolean).map(String) : [],
     analysis: {
       essence: String(a.essence || ""),
@@ -7532,6 +7533,9 @@ const Store = {
       const incRaw = String(other.content || "");
       if (incRaw.length > String(base.content || "").length) base.content = incRaw;
       if (locRaw.length > String(base.content || "").length) base.content = locRaw;
+      const locSum = String(loc.briefSummary || "");
+      const incSum = String(other.briefSummary || "");
+      base.briefSummary = incSum.length > locSum.length ? incSum : locSum;
       base.scope = base.scope === "marriage" || loc.scope === "marriage" ? "marriage" : "dating";
       base.sourceId = base.sourceId || loc.sourceId || other.sourceId || "";
       base.analysis = { ...(iTime > lTime ? loc.analysis : other.analysis), ...(iTime > lTime ? other.analysis : loc.analysis) };
@@ -7541,6 +7545,7 @@ const Store = {
       base.mastery = computeNoteMastery(base);
       const changed = iTime > lTime
         || base.content !== locRaw
+        || base.briefSummary !== locSum
         || base.practiceVars.length !== (loc.practiceVars || []).length
         || base.practiceLogs.length !== (loc.practiceLogs || []).length;
       return { item: base, changed };
@@ -7817,6 +7822,10 @@ const Store = {
         if (n.content) {
           lines.push(`- **完整原文（${n.content.length} 字）**：`);
           n.content.split(/\r?\n/).forEach((ln) => lines.push(`  > ${ln}`));
+        }
+        if ((n.briefSummary || "").trim()) {
+          lines.push(`- **文案简要总结**：`);
+          n.briefSummary.trim().split(/\r?\n/).forEach((ln) => lines.push(`  > ${ln}`));
         }
         if (n.analysis?.essence) lines.push(`- **一句话精华**：${n.analysis.essence}`);
         if (n.analysis?.formula) lines.push(`- **可复用公式**：${n.analysis.formula}`);
@@ -8116,6 +8125,432 @@ function analyzeTheoryOffline(content, kind = "理论观点") {
     suggestedSuccess,
     summary,
     checkQuestions
+  };
+}
+
+/* ============================================================================
+   Offline Word (.docx) & Multi-Format Document Reader + Brief Summarizer
+   ============================================================================ */
+async function inflateRawBytes(uint8) {
+  if (typeof DecompressionStream !== "function") {
+    throw new Error("当前浏览器版本不支持离线解压 Word (.docx)，请升级浏览器或改用 .txt / .md 导入。");
+  }
+  const ds = new DecompressionStream("deflate-raw");
+  const writer = ds.writable.getWriter();
+  const reader = ds.readable.getReader();
+  // Write and read concurrently so large compressed streams never deadlock
+  const writePromise = writer.write(uint8).then(() => writer.close());
+  const chunks = [];
+  let total = 0;
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    if (value) {
+      chunks.push(value);
+      total += value.byteLength;
+    }
+  }
+  await writePromise;
+  const out = new Uint8Array(total);
+  let offset = 0;
+  for (const c of chunks) {
+    out.set(c, offset);
+    offset += c.byteLength;
+  }
+  return out;
+}
+
+function decodeXmlEntities(str) {
+  return String(str || "")
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)))
+    .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(parseInt(dec, 10)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&");
+}
+
+function extractTextFromWordXml(xmlStr) {
+  const cleanJoin = (paras) => paras
+    .map((p) => String(p || "").replace(/[ \t]+\n/g, "\n").replace(/\n[ \t]+/g, "\n").replace(/[ \t]{2,}/g, " ").trim())
+    .filter(Boolean)
+    .join("\n\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+
+  if (typeof DOMParser === "function") {
+    try {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(String(xmlStr || ""), "application/xml");
+      if (!doc.getElementsByTagName("parsererror").length) {
+        const body = doc.getElementsByTagNameNS("*", "body")[0] || doc.documentElement;
+        const skipTags = new Set(["del", "instrText", "pPr", "rPr", "sectPr", "tblPr", "tcPr", "trPr", "delText"]);
+        const collectInline = (node, parts) => {
+          if (!node) return;
+          if (node.nodeType === 1) {
+            const name = node.localName || node.nodeName.replace(/^.*:/, "");
+            if (skipTags.has(name)) return;
+            if (name === "t") {
+              parts.push(node.textContent || "");
+              return;
+            }
+            if (name === "tab") {
+              parts.push("\t");
+              return;
+            }
+            if (name === "br" || name === "cr") {
+              parts.push("\n");
+              return;
+            }
+            for (let i = 0; i < node.childNodes.length; i++) {
+              collectInline(node.childNodes[i], parts);
+            }
+          }
+        };
+        const paragraphs = [];
+        const walkBlock = (container) => {
+          for (let i = 0; i < container.childNodes.length; i++) {
+            const node = container.childNodes[i];
+            if (node.nodeType !== 1) continue;
+            const name = node.localName || node.nodeName.replace(/^.*:/, "");
+            if (name === "p") {
+              const parts = [];
+              collectInline(node, parts);
+              const txt = parts.join("");
+              if (txt.trim()) paragraphs.push(txt);
+            } else if (name === "tbl") {
+              const rows = node.getElementsByTagNameNS("*", "tr");
+              for (let r = 0; r < rows.length; r++) {
+                const row = rows[r];
+                if (row.parentNode !== node) continue;
+                const cells = [];
+                for (let cIdx = 0; cIdx < row.childNodes.length; cIdx++) {
+                  const tc = row.childNodes[cIdx];
+                  if (tc.nodeType !== 1) continue;
+                  const tcName = tc.localName || tc.nodeName.replace(/^.*:/, "");
+                  if (tcName !== "tc") continue;
+                  const cParts = [];
+                  const ps = tc.getElementsByTagNameNS("*", "p");
+                  for (let pi = 0; pi < ps.length; pi++) {
+                    const pp = [];
+                    collectInline(ps[pi], pp);
+                    const pt = pp.join("").trim();
+                    if (pt) cParts.push(pt);
+                  }
+                  const cTxt = cParts.join(" ").trim();
+                  if (cTxt) cells.push(cTxt);
+                }
+                if (cells.length) paragraphs.push(cells.join(" ｜ "));
+              }
+            } else if (name === "sdt") {
+              const contents = node.getElementsByTagNameNS("*", "sdtContent");
+              for (let si = 0; si < contents.length; si++) {
+                if (contents[si].parentNode === node) walkBlock(contents[si]);
+              }
+            }
+          }
+        };
+        walkBlock(body);
+        return cleanJoin(paragraphs);
+      }
+    } catch (_) { /* fall through to regex parser */ }
+  }
+
+  // Regex fallback for non-DOM environments (e.g. Node unit tests)
+  let xml = String(xmlStr || "")
+    .replace(/<w:del[\s\S]*?<\/w:del>/gi, "")
+    .replace(/<w:instrText[\s\S]*?<\/w:instrText>/gi, "");
+
+  const extractRuns = (block) => {
+    const tokens = block.match(/<w:tab\b[^>]*\/?>|<w:(?:br|cr)\b[^>]*\/?>|<w:t(?:\s[^>]*)?>[\s\S]*?<\/w:t>/gi) || [];
+    return tokens.map((tok) => {
+      if (/^<w:tab/i.test(tok)) return "\t";
+      if (/^<w:(?:br|cr)/i.test(tok)) return "\n";
+      const inner = tok.replace(/^<w:t(?:\s[^>]*)?>/i, "").replace(/<\/w:t>$/i, "");
+      return decodeXmlEntities(inner);
+    }).join("");
+  };
+
+  const outParas = [];
+  const blockRe = /<w:tbl\b[\s\S]*?<\/w:tbl>|<w:p\b[\s\S]*?<\/w:p>/gi;
+  let bm;
+  while ((bm = blockRe.exec(xml)) !== null) {
+    const blk = bm[0];
+    if (/^<w:tbl\b/i.test(blk)) {
+      const rowMatches = blk.match(/<w:tr\b[\s\S]*?<\/w:tr>/gi) || [];
+      rowMatches.forEach((rm) => {
+        const cellMatches = rm.match(/<w:tc\b[\s\S]*?<\/w:tc>/gi) || [];
+        const cells = cellMatches.map((cm) => {
+          const pMatches = cm.match(/<w:p\b[\s\S]*?<\/w:p>/gi) || [];
+          return pMatches.map(extractRuns).map((s) => s.trim()).filter(Boolean).join(" ");
+        }).filter(Boolean);
+        if (cells.length) outParas.push(cells.join(" ｜ "));
+      });
+    } else {
+      const pTxt = extractRuns(blk);
+      if (pTxt.trim()) outParas.push(pTxt);
+    }
+  }
+  return cleanJoin(outParas);
+}
+
+async function extractDocxTextFromArrayBuffer(arrayBuffer) {
+  const bytes = new Uint8Array(arrayBuffer);
+  const view = new DataView(arrayBuffer);
+  if (bytes.length < 22) {
+    throw new Error("文件过小，不是有效的 Word (.docx) 文档。");
+  }
+
+  // Locate EOCD signature (0x06054b50) from the end
+  const minPos = Math.max(0, bytes.length - 65557);
+  let eocdOffset = -1;
+  for (let i = bytes.length - 22; i >= minPos; i--) {
+    if (view.getUint32(i, true) === 0x06054b50) {
+      eocdOffset = i;
+      break;
+    }
+  }
+  if (eocdOffset === -1) {
+    throw new Error("未找到 Word (.docx) 目录索引，文件可能已损坏或不是标准 .docx 格式。");
+  }
+
+  const entryCount = view.getUint16(eocdOffset + 10, true);
+  const cdOffset = view.getUint32(eocdOffset + 16, true);
+  const decUtf8 = new TextDecoder("utf-8");
+
+  // Walk Central Directory (0x02014b50) to support bit-3 data-descriptor docx files
+  let pos = cdOffset;
+  let target = null;
+  for (let idx = 0; idx < entryCount && pos + 46 <= bytes.length; idx++) {
+    if (view.getUint32(pos, true) !== 0x02014b50) break;
+    const method = view.getUint16(pos + 10, true);
+    const compSize = view.getUint32(pos + 20, true);
+    const nameLen = view.getUint16(pos + 28, true);
+    const extraLen = view.getUint16(pos + 30, true);
+    const commentLen = view.getUint16(pos + 32, true);
+    const localHeaderOffset = view.getUint32(pos + 42, true);
+    const nameBytes = bytes.subarray(pos + 46, pos + 46 + nameLen);
+    const entryName = decUtf8.decode(nameBytes).replace(/\\/g, "/");
+    if (entryName.toLowerCase() === "word/document.xml") {
+      target = { method, compSize, localHeaderOffset };
+      break;
+    }
+    pos += 46 + nameLen + extraLen + commentLen;
+  }
+
+  if (!target) {
+    throw new Error("该压缩文档中未找到 Word 正文（word/document.xml）。");
+  }
+  if (target.localHeaderOffset + 30 > bytes.length || view.getUint32(target.localHeaderOffset, true) !== 0x04034b50) {
+    throw new Error("Word 正文文件头损坏，无法离线解压。");
+  }
+
+  const localNameLen = view.getUint16(target.localHeaderOffset + 26, true);
+  const localExtraLen = view.getUint16(target.localHeaderOffset + 28, true);
+  const dataStart = target.localHeaderOffset + 30 + localNameLen + localExtraLen;
+  const dataEnd = dataStart + target.compSize;
+  if (dataEnd > bytes.length) {
+    throw new Error("Word 文档内容不完整，读取越界。");
+  }
+  const compBytes = bytes.subarray(dataStart, dataEnd);
+
+  let xmlBytes;
+  if (target.method === 0) {
+    xmlBytes = compBytes;
+  } else if (target.method === 8) {
+    xmlBytes = await inflateRawBytes(compBytes);
+  } else {
+    throw new Error(`暂不支持该 Word 文档压缩方式（method ${target.method}），请另存为标准 .docx 后重试。`);
+  }
+
+  const xmlStr = decUtf8.decode(xmlBytes);
+  const extracted = extractTextFromWordXml(xmlStr);
+  if (!extracted) {
+    throw new Error("该 Word 文档中没有提取到可读文字（可能是纯扫描图片或空文档）。");
+  }
+  return extracted;
+}
+
+async function extractTextFromUploadedFile(file) {
+  const buf = await file.arrayBuffer();
+  const bytes = new Uint8Array(buf);
+  const fileName = String(file.name || "");
+
+  // 1. ZIP / DOCX magic bytes (works even if a .docx was renamed to .doc)
+  if (bytes.length >= 4 && bytes[0] === 0x50 && bytes[1] === 0x4b && bytes[2] === 0x03 && bytes[3] === 0x04) {
+    const text = await extractDocxTextFromArrayBuffer(buf);
+    return { text, format: "Word (.docx)" };
+  }
+
+  // 2. Legacy OLE2 binary .doc magic bytes
+  if (
+    bytes.length >= 8
+    && bytes[0] === 0xd0 && bytes[1] === 0xcf && bytes[2] === 0x11 && bytes[3] === 0xe0
+    && bytes[4] === 0xa1 && bytes[5] === 0xb1 && bytes[6] === 0x1a && bytes[7] === 0xe1
+  ) {
+    throw new Error("检测到旧版二进制 Word (.doc) 格式，纯离线浏览器无法直接解析。请在 Word / WPS 中点击「另存为 .docx」后再导入，或直接全选复制粘贴原文。");
+  }
+
+  // 3. Decode text with UTF-8, fallback to GB18030 (GBK Chinese .txt) when replacement chars appear
+  let decoded = new TextDecoder("utf-8").decode(bytes);
+  const badCount = (decoded.match(/\uFFFD/g) || []).length;
+  if (badCount > 2) {
+    try {
+      decoded = new TextDecoder("gb18030").decode(bytes);
+    } catch (_) { /* keep utf-8 */ }
+  }
+  decoded = decoded.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+
+  // 4. RTF check
+  if (/^\{\\rtf/i.test(decoded)) {
+    throw new Error("检测到 RTF 格式文件，请在 Word / WPS 中另存为 .docx 或 .txt 后再导入。");
+  }
+
+  // 5. Flat Word XML
+  if (/<w:document\b|<w:p\b/i.test(decoded)) {
+    const text = extractTextFromWordXml(decoded);
+    if (text) return { text, format: "Word XML" };
+  }
+
+  // 6. HTML saved as .doc/.html
+  if (/<!doctype html|<html\b|<body\b/i.test(decoded)) {
+    let htmlText = "";
+    if (typeof DOMParser === "function") {
+      try {
+        const doc = new DOMParser().parseFromString(decoded, "text/html");
+        doc.querySelectorAll("script,style,noscript").forEach((el) => el.remove());
+        htmlText = String(doc.body?.innerText || doc.body?.textContent || "").trim();
+      } catch (_) {}
+    }
+    if (!htmlText) {
+      htmlText = decoded
+        .replace(new RegExp("<scr" + "ipt[\\s\\S]*?<\\/scr" + "ipt>|<style[\\s\\S]*?<\\/style>", "gi"), "")
+        .replace(/<\/(p|div|h[1-6]|li|tr)>/gi, "\n\n")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<[^>]+>/g, "")
+        .trim();
+    }
+    return { text: decodeXmlEntities(htmlText).replace(/\n{3,}/g, "\n\n").trim(), format: "HTML 文档" };
+  }
+
+  return { text: decoded, format: /\.(md|markdown)$/i.test(fileName) ? "Markdown" : "纯文本" };
+}
+
+function summarizeTheoryOffline(content, title = "", kind = "理论观点") {
+  const raw = String(content || "").replace(/\r\n/g, "\n").trim();
+  const rawLen = raw.length;
+  const paras = raw.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+  const paraCount = paras.length;
+  const readMin = Math.max(1, Math.round(rawLen / 380));
+  const readingMeta = `原文 ${rawLen} 字 · ${paraCount} 段 · 约 ${readMin} 分钟精读`;
+
+  if (!raw) {
+    return {
+      oneLiner: "暂无原文内容",
+      keyPoints: [],
+      readingMeta,
+      tip: "请先导入文档或粘贴原文内容。",
+      formattedText: ""
+    };
+  }
+
+  const clip = (s, maxLen = 74) => {
+    const clean = String(s || "").replace(/\s+/g, " ").trim();
+    return clean.length > maxLen ? `${clean.slice(0, maxLen - 1)}…` : clean;
+  };
+
+  const bigrams = (s) => {
+    const t = String(s || "").replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g, "");
+    const set = new Set();
+    for (let i = 0; i < t.length - 1; i++) set.add(t.slice(i, i + 2));
+    return set;
+  };
+
+  const jaccard = (a, b) => {
+    if (!a.size || !b.size) return 0;
+    let inter = 0;
+    a.forEach((x) => { if (b.has(x)) inter++; });
+    return inter / (a.size + b.size - inter);
+  };
+
+  const rawSents = [];
+  paras.forEach((p, pIdx) => {
+    const parts = p.split(/[。！？!?；;]+/).map((x) => x.trim()).filter((x) => x.length >= 10);
+    if (!parts.length && p.length >= 8) rawSents.push({ text: p, pIdx, sIdx: 0 });
+    parts.forEach((text, sIdx) => rawSents.push({ text, pIdx, sIdx }));
+  });
+
+  if (!rawSents.length) {
+    const single = clip(raw, 72);
+    const tip = kind === "反面教材"
+      ? "该内容标注为反面教材，仅作辨识警示，不建议照搬执行。"
+      : "原文较短，已保留核心意思；如需更深提炼可点「AI 精炼总结」。";
+    return {
+      oneLiner: single,
+      keyPoints: [single],
+      readingMeta,
+      tip,
+      formattedText: `【一句话主旨】${single}\n【核心要点】\n1. ${single}\n【阅读提醒】${tip}`
+    };
+  }
+
+  const signalWords = [
+    "本质", "核心", "关键", "原则", "意味着", "因此", "所以", "真正", "决定",
+    "避免", "前提", "底线", "边界", "安全感", "沟通", "尊重", "长期", "区别",
+    "方法", "步骤", "修复", "信任", "独立", "平等", "规律", "机制", "重点", "准则"
+  ];
+
+  const scored = rawSents.map((item, idx) => {
+    const t = item.text;
+    let score = 0;
+    if (idx === 0) score += 2.2;
+    if (item.sIdx === 0 && item.pIdx > 0) score += 1.4;
+    if (idx === rawSents.length - 1) score += 1.2;
+    if (/^【[^】]+】/.test(t) || /^(第[一二三四五1-5]|首先|其次|最后|总结|结论|要点)/.test(t)) score += 1.8;
+    signalWords.forEach((kw) => { if (t.includes(kw)) score += 0.9; });
+    if (t.length >= 18 && t.length <= 68) score += 1.1;
+    else if (t.length > 90) score -= 0.4;
+    return { ...item, idx, score, bg: bigrams(t) };
+  });
+
+  const sorted = scored.slice().sort((a, b) => b.score - a.score);
+  const oneLinerItem = sorted[0];
+  const oneLiner = clip(oneLinerItem.text.replace(/^【[^】]+】\s*/, ""), 72);
+
+  const picked = [];
+  const targetCount = rawLen > 500 ? 5 : rawLen > 220 ? 4 : 3;
+  for (const cand of sorted) {
+    if (picked.length >= targetCount) break;
+    if (cand.text === oneLinerItem.text && rawSents.length > 3) continue;
+    if (picked.some((p) => jaccard(p.bg, cand.bg) > 0.52)) continue;
+    picked.push(cand);
+  }
+  picked.sort((a, b) => a.idx - b.idx);
+  const keyPoints = (picked.length ? picked : [oneLinerItem]).map((x) => clip(x.text, 75));
+
+  const offlineScan = analyzeTheoryOffline(raw, kind);
+  let tip = "建议结合当前关系阶段核对适用边界，只吸收尊重彼此与可落地的小动作。";
+  if (kind === "反面教材" || offlineScan.suggestedVerdict === "警惕毒鸡汤/操控") {
+    tip = "警示：该文案存在制造焦虑、失衡或极端绝对化倾向，仅作辨识避坑参考，切勿照搬。";
+  } else if (offlineScan.suggestedVerdict === "辩证取舍") {
+    tip = "提示：原文兼具启发与局限，吸收核心规律即可，避免把个别建议绝对化。";
+  } else if (offlineScan.suggestedVerdict === "值得吸收" && offlineScan.suggestedStage) {
+    tip = `优先适用于「${offlineScan.suggestedStage}」相关场景，可再进入「5 层拆解 / 实操台」转成你的日常动作。`;
+  }
+
+  const lines = [
+    `【一句话主旨】${oneLiner}`,
+    `【核心要点】`,
+    ...keyPoints.map((kp, i) => `${i + 1}. ${kp}`),
+    `【阅读提醒】${tip}`
+  ];
+  return {
+    oneLiner,
+    keyPoints,
+    readingMeta,
+    tip,
+    formattedText: lines.join("\n")
   };
 }
 
@@ -8600,6 +9035,25 @@ ${this.sanitize(note.content || "")}
 - **触发时机**：什么时候用
 - **执行步骤**：1) … 2) … 3) …
 - **验证标准**：怎么判断这次实操用对了`;
+  },
+
+  buildTheorySummaryPrompt(note) {
+    const raw = String(note?.content || "");
+    return `请帮我把以下我收集的理论 / 文案原文（已脱敏）做一次「简洁明了、直击要点」的简要总结，不需要长篇 6 步拆解：
+
+- 标题：${this.sanitize(note?.title || "未命名素材")}
+- 类型：${note?.kind || "理论观点"} ｜ 原文字数：${raw.length} 字
+
+【原文内容】
+${this.sanitize(raw)}
+
+请严格按以下格式输出，语言平实克制、反对任何操纵或刻板性别偏见：
+【一句话主旨】（不超过 40 字，概括全文最核心结论）
+【核心要点】
+1. （不超过 35 字，提炼原文第 1 个关键观点/方法）
+2. （不超过 35 字，提炼第 2 个关键观点/方法）
+3. （不超过 35 字，视篇幅补充 3–5 条即可，不凑数）
+【阅读提醒】（1 句落地提示；若是反面教材或毒鸡汤，直接点出坑点）`;
   },
 
   buildTheoryRoleplayPrompt(note) {
@@ -11558,6 +12012,7 @@ function renderTheoryLibraryTab(container, opts = {}) {
     verdict: "待分析",
     tags: [],
     content: "",
+    briefSummary: "",
     axioms: [],
     analysis: {
       essence: "",
@@ -11664,17 +12119,28 @@ function renderTheoryLibraryTab(container, opts = {}) {
                 <div class="row-between" style="gap:8px;flex-wrap:wrap;align-items:center;">
                   <label for="tn-content" style="margin:0;">完整原文内容（支持长文/书摘/讲稿，全文无损保留）</label>
                   <div class="row" style="gap:6px;">
-                    <button class="btn btn-sm btn-ghost" id="btn-tn-import-file" type="button">导入 .txt / .md 文件</button>
-                    <input id="tn-file-input" type="file" accept=".txt,.md,.markdown,text/plain,text/markdown" aria-label="导入理论原文文件" style="display:none;" />
+                    <button class="btn btn-sm btn-ghost" id="btn-tn-import-file" type="button">导入 Word (.docx) / .txt / .md</button>
+                    <input id="tn-file-input" type="file" accept=".docx,.doc,.txt,.md,.markdown,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/msword,text/plain,text/markdown" aria-label="导入 Word 或文本理论原文文件" style="display:none;" />
                   </div>
                 </div>
-                <textarea id="tn-content" required style="min-height:180px;line-height:1.68;resize:vertical;" placeholder="把完整的文章、书摘、讲稿或话术原文粘贴在这里（或点击右上角导入 .txt / .md 文件）…">${escapeHtml(draft.content || "")}</textarea>
+                <textarea id="tn-content" required style="min-height:180px;line-height:1.68;resize:vertical;" placeholder="把完整的文章、书摘、讲稿或话术原文粘贴在这里（或点击右上角导入 Word .docx / .txt / .md 文件）…">${escapeHtml(draft.content || "")}</textarea>
                 <div class="xs muted" id="tn-content-stats">共 ${(draft.content || "").length} 字 · ${(draft.content || "").split(/\n+/).filter((s) => s.trim()).length} 段 · 原文全文无损保存，绝不自动截断</div>
               </div>
 
-              <div class="row" style="gap:8px;">
+              <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
                 <button class="btn btn-sm btn-primary" id="btn-tn-offline-scan" type="button">离线第一性原理深度快筛</button>
-                <span class="xs muted">纯本地规则分析 5 维得分与结构手法，并生成可填入的拆解与实操骨架（绝不覆盖你已填写的内容）。</span>
+                <button class="btn btn-sm" id="btn-tn-brief-summary" type="button">一键简要总结</button>
+                <span class="xs muted">纯本地规则分析 5 维得分与结构手法，或单独提炼简要总结（绝不覆盖你已填写的内容）。</span>
+              </div>
+              <div id="tn-summary-field" class="field card-flat" style="display:${(draft.briefSummary || "").trim() ? "flex" : "none"};flex-direction:column;gap:6px;">
+                <div class="row-between" style="gap:8px;flex-wrap:wrap;align-items:center;">
+                  <label for="tn-brief-summary" style="margin:0;color:var(--accent);font-weight:700;">文案简要总结（可单独生成、自由微调，与下方 5 层拆解互不冲突）</label>
+                  <div class="row" style="gap:4px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-ghost" id="btn-tn-copy-summary" type="button">复制总结</button>
+                    <button class="btn btn-sm btn-ghost" id="btn-tn-clear-summary" type="button">清空总结</button>
+                  </div>
+                </div>
+                <textarea id="tn-brief-summary" style="min-height:120px;line-height:1.68;resize:vertical;" placeholder="点击「一键简要总结」自动提炼，也可手动编辑补充…">${escapeHtml(draft.briefSummary || "")}</textarea>
               </div>
               <div id="tn-scan-result"></div>
 
@@ -11826,26 +12292,61 @@ function renderTheoryLibraryTab(container, opts = {}) {
     updateContentStats();
 
     const fileInput = container.querySelector("#tn-file-input");
-    container.querySelector("#btn-tn-import-file")?.addEventListener("click", () => fileInput?.click());
-    fileInput?.addEventListener("change", (e) => {
+    const importBtn = container.querySelector("#btn-tn-import-file");
+    importBtn?.addEventListener("click", () => fileInput?.click());
+    fileInput?.addEventListener("change", async (e) => {
       const file = e.target.files?.[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => {
-        const text = String(reader.result || "");
+      if (importBtn) { importBtn.disabled = true; importBtn.textContent = "解析中…"; }
+      try {
+        const res = await extractTextFromUploadedFile(file);
+        const text = String(res.text || "").trim();
+        if (!text) throw new Error("文档内未提取到有效文字内容");
         if (contentTa) {
           contentTa.value = text;
           updateContentStats();
         }
         const titleInput = container.querySelector("#tn-title");
         if (titleInput && !titleInput.value.trim()) {
-          titleInput.value = file.name.replace(/\.(txt|md|markdown)$/i, "").trim();
+          titleInput.value = file.name.replace(/\.(docx|doc|txt|md|markdown)$/i, "").trim();
         }
-        showToast(`已完整导入原文（共 ${text.length} 字）`, "good");
-      };
-      reader.onerror = () => showToast("读取文件失败，请确认文件为 UTF-8 文本", "danger");
-      reader.readAsText(file, "utf-8");
-      e.target.value = "";
+        const sourceInput = container.querySelector("#tn-source");
+        if (sourceInput && !sourceInput.value.trim()) {
+          sourceInput.value = `导入文档：${file.name}`;
+        }
+        const paraCnt = text.split(/\n+/).filter((s) => s.trim()).length;
+        showToast(`已从 ${res.format} 完整导入原文（${text.length} 字 · ${paraCnt} 段）`, "good");
+      } catch (err) {
+        showToast(err?.message || "读取文档失败，请确认文件格式或改用 .docx / .txt", "danger");
+      } finally {
+        if (importBtn) { importBtn.disabled = false; importBtn.textContent = "导入 Word (.docx) / .txt / .md"; }
+        e.target.value = "";
+      }
+    });
+
+    const sumField = container.querySelector("#tn-summary-field");
+    const sumTa = container.querySelector("#tn-brief-summary");
+    container.querySelector("#btn-tn-brief-summary")?.addEventListener("click", () => {
+      const content = (container.querySelector("#tn-content")?.value || "").trim();
+      if (!content) {
+        showToast("请先导入文档或粘贴原文内容", "warm");
+        return;
+      }
+      const title = (container.querySelector("#tn-title")?.value || "").trim();
+      const kind = container.querySelector("#tn-kind")?.value || "理论观点";
+      const sumRes = summarizeTheoryOffline(content, title, kind);
+      if (sumField) sumField.style.display = "flex";
+      if (sumTa) sumTa.value = sumRes.formattedText;
+      showToast(`已生成简要总结（${sumRes.readingMeta}），保存笔记后会一并存下`, "good");
+    });
+    container.querySelector("#btn-tn-copy-summary")?.addEventListener("click", () => {
+      const val = (sumTa?.value || "").trim();
+      if (!val) { showToast("当前总结为空", "warm"); return; }
+      copyToClipboard(val, "已复制文案简要总结");
+    });
+    container.querySelector("#btn-tn-clear-summary")?.addEventListener("click", () => {
+      if (sumTa) sumTa.value = "";
+      showToast("已清空简要总结草稿");
     });
 
     container.querySelector("#btn-tn-offline-scan").addEventListener("click", () => {
@@ -11966,6 +12467,7 @@ function renderTheoryLibraryTab(container, opts = {}) {
         verdict: container.querySelector("#tn-verdict").value,
         tags,
         content,
+        briefSummary: (container.querySelector("#tn-brief-summary")?.value ?? (editing?.briefSummary || "")).trim(),
         axioms: Array.from(selectedAxioms),
         analysis: {
           essence: container.querySelector("#tn-essence").value.trim(),
@@ -11982,7 +12484,8 @@ function renderTheoryLibraryTab(container, opts = {}) {
         aiAnalysis: editing ? (editing.aiAnalysis || "") : "",
         favorite: editing ? !!editing.favorite : false,
         mastery: editing ? editing.mastery : "collected",
-        date: editing ? (editing.date || todayStr()) : todayStr()
+        date: editing ? (editing.date || todayStr()) : todayStr(),
+        updatedAt: todayStr()
       });
 
       appState.theoryNotes = Array.isArray(appState.theoryNotes) ? appState.theoryNotes : [];
@@ -12075,7 +12578,7 @@ function renderTheoryNotesList(wrap, opts = {}) {
     if (uiState.theoryLibFavOnly && !n.favorite) return false;
     if (q) {
       const hay = [
-        n.title, n.source, n.content, n.kind, n.verdict, n.stage, n.scope === "marriage" ? "婚姻 家庭" : "恋爱 伴侣",
+        n.title, n.source, n.content, n.briefSummary, n.kind, n.verdict, n.stage, n.scope === "marriage" ? "婚姻 家庭" : "恋爱 伴侣",
         n.analysis?.essence, n.analysis?.formula, n.analysis?.coreInsight,
         n.analysis?.trapCheck, n.analysis?.myRewrite, n.analysis?.triggerWhen,
         n.analysis?.successSignal, n.aiAnalysis, ...(n.tags || []),
@@ -12139,6 +12642,7 @@ function renderTheoryNotesList(wrap, opts = {}) {
             <span class="xs muted" style="font-weight:600;">收集原文（完整保留 · ${rawLen} 字${paraCount > 1 ? ` · ${paraCount} 段` : ""}）</span>
             <div class="row" style="gap:4px;flex-wrap:wrap;">
               ${canUpgradeRaw ? `<button class="btn btn-sm btn-primary" data-tn-upgrade-raw="${escapeHtml(n.id)}" type="button">补全百科完整原文</button>` : ""}
+              <button class="btn btn-sm btn-ghost" data-tn-summary="${escapeHtml(n.id)}" type="button">简要总结</button>
               <button class="btn btn-sm btn-ghost" data-tn-read-raw="${escapeHtml(n.id)}" type="button">全文阅读</button>
               ${isLong ? `<button class="btn btn-sm btn-ghost" data-tn-fold-raw="${escapeHtml(n.id)}" type="button">${isFolded ? "展开完整原文" : "收起长文"}</button>` : ""}
               <button class="btn btn-sm btn-ghost" data-tn-copy-raw="${escapeHtml(n.id)}" type="button">复制原文</button>
@@ -12151,6 +12655,19 @@ function renderTheoryNotesList(wrap, opts = {}) {
             <div class="small" style="white-space:pre-wrap;line-height:1.72;word-break:break-word;color:var(--text-main);">${escapeHtml(rawText)}</div>
           `}
         </div>
+
+        ${(n.briefSummary || "").trim() ? `
+          <div class="note-strip stack-sm" style="gap:6px;border-left:4px solid var(--accent);">
+            <div class="row-between" style="gap:8px;flex-wrap:wrap;align-items:center;">
+              <strong class="xs" style="color:var(--accent);">文案简要总结（${n.briefSummary.trim().length} 字）</strong>
+              <div class="row" style="gap:4px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-ghost" data-tn-copy-sum="${escapeHtml(n.id)}" type="button">复制总结</button>
+                <button class="btn btn-sm btn-ghost" data-tn-summary="${escapeHtml(n.id)}" type="button">编辑/重总结</button>
+              </div>
+            </div>
+            <div class="small" style="white-space:pre-wrap;line-height:1.68;color:var(--text-main);word-break:break-word;">${escapeHtml(n.briefSummary.trim())}</div>
+          </div>
+        ` : ""}
 
         ${hasDissection ? `
           <div class="stack-sm">
@@ -12211,6 +12728,7 @@ function renderTheoryNotesList(wrap, opts = {}) {
 
         <div class="row" style="padding-top:8px;border-top:1px solid var(--border);gap:6px;">
           <button class="btn btn-sm btn-primary" data-tn-practice="${escapeHtml(n.id)}" type="button">按精华去实操</button>
+          <button class="btn btn-sm" data-tn-summary="${escapeHtml(n.id)}" type="button">简要总结</button>
           <button class="btn btn-sm" data-tn-ai="${escapeHtml(n.id)}" type="button">AI 深度拆解 / Prompt</button>
           <button class="btn btn-sm" data-tn-quest="${escapeHtml(n.id)}" type="button">推送到今日微行动</button>
           <button class="btn btn-sm" data-tn-review="${escapeHtml(n.id)}" type="button">实战后去复盘</button>
@@ -12265,6 +12783,20 @@ function renderTheoryNotesList(wrap, opts = {}) {
     btn.addEventListener("click", () => {
       const n = findNote(btn.dataset.tnReadRaw);
       if (n) openTheoryFullTextModal(n);
+    });
+  });
+
+  wrap.querySelectorAll("[data-tn-summary]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnSummary);
+      if (n) openTheorySummaryModal(n);
+    });
+  });
+
+  wrap.querySelectorAll("[data-tn-copy-sum]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const n = findNote(btn.dataset.tnCopySum);
+      if (n?.briefSummary) copyToClipboard(n.briefSummary, "已复制文案简要总结");
     });
   });
 
@@ -12423,14 +12955,127 @@ function openTheoryFullTextModal(note) {
       <div class="card-flat" style="padding:18px 20px;white-space:pre-wrap;line-height:1.82;font-size:14.5px;color:var(--text-main);word-break:break-word;">${escapeHtml(raw || "（暂无原文内容）")}</div>
     </div>
     <div class="modal-foot">
+      <button class="btn btn-sm" id="btn-ft-summary" type="button">简要总结</button>
       <button class="btn btn-primary btn-sm" id="btn-ft-copy" type="button">复制完整原文</button>
       <button class="btn btn-sm" type="button" data-close-modal>关闭</button>
     </div>
     `,
     "lg",
     (root) => {
+      root.querySelector("#btn-ft-summary")?.addEventListener("click", () => {
+        openTheorySummaryModal(note);
+      });
       root.querySelector("#btn-ft-copy")?.addEventListener("click", () => {
         copyToClipboard(raw, `已复制完整原文（共 ${raw.length} 字）`);
+      });
+    }
+  );
+}
+
+function openTheorySummaryModal(note) {
+  if (!note) return;
+  const raw = String(note.content || "");
+  const paraCount = raw.split(/\n+/).filter((s) => s.trim()).length;
+  const savedSum = String(note.briefSummary || "").trim();
+  const initialDraft = savedSum || summarizeTheoryOffline(raw, note.title, note.kind).formattedText;
+  const aiReady = AIEngine.isReady();
+
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <h2 class="serif" style="margin:0;">文案简要总结</h2>
+        <div class="xs muted" style="margin-top:3px;">${escapeHtml(note.title || "理论原文")} · 原文 ${raw.length} 字${paraCount > 1 ? ` · ${paraCount} 段` : ""} · <span id="tsm-ratio-badge" class="mono">总结 ${initialDraft.length} 字</span></div>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <div class="modal-body stack-sm">
+      <div class="note-strip small">
+        单独提炼主旨与核心要点，与「5 层深度拆解 / 实操剧本」互不覆盖。可离线一键生成，也可调用 AI 精炼或粘贴外部总结。
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="btn-tsm-offline" type="button">离线一键生成简要总结</button>
+        <button class="btn btn-sm" id="btn-tsm-ai" type="button">${aiReady ? "AI 精炼总结" : "先配置 API Key"}</button>
+        <button class="btn btn-sm btn-ghost" id="btn-tsm-prompt" type="button">离线：复制总结 Prompt</button>
+      </div>
+      <div id="tsm-status" class="xs muted" style="display:none;"></div>
+      <div class="field">
+        <label for="tsm-text">简要总结内容（可直接编辑或粘贴外部 AI 总结）</label>
+        <textarea id="tsm-text" style="min-height:200px;line-height:1.72;resize:vertical;" placeholder="点击上方「离线一键生成简要总结」或输入你的核心提炼…">${escapeHtml(initialDraft)}</textarea>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sm btn-ghost" id="btn-tsm-copy" type="button" style="margin-right:auto;">复制总结</button>
+      <button class="btn btn-sm" type="button" data-close-modal>关闭</button>
+      <button class="btn btn-primary btn-sm" id="btn-tsm-save" type="button">保存到该条笔记</button>
+    </div>
+    `,
+    "md",
+    (root) => {
+      const ta = root.querySelector("#tsm-text");
+      const badge = root.querySelector("#tsm-ratio-badge");
+      const statusEl = root.querySelector("#tsm-status");
+      const updateBadge = () => {
+        if (!badge || !ta) return;
+        const sumLen = ta.value.trim().length;
+        const pct = raw.length ? Math.round((sumLen / raw.length) * 100) : 0;
+        badge.textContent = sumLen ? `总结 ${sumLen} 字${raw.length > 0 ? `（约原文 ${pct}%）` : ""}` : "总结为空";
+      };
+      updateBadge();
+      ta?.addEventListener("input", updateBadge);
+
+      root.querySelector("#btn-tsm-offline")?.addEventListener("click", () => {
+        const res = summarizeTheoryOffline(raw, note.title, note.kind);
+        ta.value = res.formattedText;
+        updateBadge();
+        if (statusEl) {
+          statusEl.style.display = "block";
+          statusEl.textContent = `已离线生成简要总结（${res.readingMeta}），可直接微调后保存。`;
+        }
+        showToast("已离线生成简要总结", "good");
+      });
+
+      root.querySelector("#btn-tsm-prompt")?.addEventListener("click", () => {
+        copyToClipboard(AIEngine.buildTheorySummaryPrompt(note), "已复制简要总结 Prompt");
+      });
+
+      root.querySelector("#btn-tsm-ai")?.addEventListener("click", async () => {
+        if (!AIEngine.isReady()) { openAIModal("settings"); return; }
+        const btn = root.querySelector("#btn-tsm-ai");
+        btn.disabled = true;
+        btn.textContent = "总结中…";
+        if (statusEl) { statusEl.style.display = "block"; statusEl.textContent = "正在调用 AI 提炼简要总结…"; }
+        try {
+          const reply = await AIEngine.chat([
+            { role: "system", content: AIEngine.systemPrompt() },
+            { role: "user", content: AIEngine.buildTheorySummaryPrompt(note) }
+          ]);
+          ta.value = reply.trim();
+          updateBadge();
+          if (statusEl) statusEl.textContent = "AI 精炼总结已完成，确认无误后点击「保存到该条笔记」。";
+          showToast("AI 精炼总结已完成", "good");
+        } catch (err) {
+          if (statusEl) statusEl.textContent = `调用失败：${err.message || "请检查 API 配置或改用离线总结"}`;
+          showToast("AI 调用失败，可改用离线一键生成", "danger");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "AI 精炼总结";
+        }
+      });
+
+      root.querySelector("#btn-tsm-copy")?.addEventListener("click", () => {
+        const val = ta.value.trim();
+        if (!val) { showToast("当前总结为空", "warm"); return; }
+        copyToClipboard(val, "已复制文案简要总结");
+      });
+
+      root.querySelector("#btn-tsm-save")?.addEventListener("click", () => {
+        note.briefSummary = ta.value.trim();
+        note.updatedAt = todayStr();
+        Store.save();
+        refreshActiveTheoryHost();
+        closeModal();
+        showToast(note.briefSummary ? "已保存文案简要总结" : "已清空文案简要总结", "good");
       });
     }
   );
@@ -19050,9 +19695,9 @@ function buildGlobalSearchIndex() {
       group: "我的记录",
       badge: n.scope === "marriage" ? "婚姻笔记" : "拆解笔记",
       title: n.title || n.kind,
-      sub: n.analysis?.essence || (n.content || "").slice(0, 60),
-      extra: `${n.source || ""} ${(n.tags || []).join(" ")}`,
-      copyText: n.analysis?.essence || n.title,
+      sub: n.briefSummary || n.analysis?.essence || (n.content || "").slice(0, 60),
+      extra: `${n.source || ""} ${n.briefSummary || ""} ${(n.tags || []).join(" ")}`,
+      copyText: n.briefSummary || n.analysis?.essence || n.title,
       jump: n.scope === "marriage" ? { route: "marriage", marriageTab: "library" } : { route: "theory", theoryTab: "library" }
     });
   });
