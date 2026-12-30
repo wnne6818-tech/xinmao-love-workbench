@@ -366,14 +366,14 @@
     .mobile-actions {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 4px;
       flex-shrink: 0;
     }
 
     .chip-icon-btn {
-      height: 36px;
-      min-width: 36px;
-      padding: 0 10px;
+      height: 34px;
+      min-width: 32px;
+      padding: 0 7px;
       border-radius: 8px;
       border: 1px solid var(--border);
       background: var(--bg-card);
@@ -381,9 +381,10 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      font-size: 12px;
+      gap: 3px;
+      font-size: 11.5px;
       font-weight: 500;
+      white-space: nowrap;
     }
 
     .chip-icon-btn.sos {
@@ -407,23 +408,25 @@
       z-index: 30;
       background: var(--bg-sidebar);
       border-top: 1px solid var(--border);
-      padding: 4px 4px calc(4px + env(safe-area-inset-bottom, 0px));
-      grid-template-columns: repeat(6, 1fr);
-      gap: 2px;
+      padding: 4px 2px calc(4px + env(safe-area-inset-bottom, 0px));
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 1px;
     }
 
     .mob-tab {
-      min-height: 50px;
+      min-height: 48px;
+      padding: 2px 1px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 2px;
       border-radius: 8px;
       color: var(--text-muted);
-      font-size: 11px;
+      font-size: 10px;
       font-weight: 500;
       white-space: nowrap;
+      min-width: 0;
     }
 
     .mob-tab.active {
@@ -432,7 +435,7 @@
       font-weight: 600;
     }
 
-    .mob-tab svg { width: 18px; height: 18px; }
+    .mob-tab svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     /* Main Content Container */
     #main-wrap {
@@ -1221,6 +1224,66 @@
         max-width: none;
       }
       .btn, .tab-btn, .seg-btn { min-height: 38px; }
+      .pocket-card-grid { grid-template-columns: 1fr; }
+      .cmd-item { flex-direction: column; align-items: stretch; }
+    }
+
+    /* New Modules: Quick Search, Daily Chat Analyzer, Date Pocket & My Pocket */
+    .cmd-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      cursor: pointer;
+      transition: border-color 0.12s ease, background 0.12s ease;
+    }
+    .cmd-item:hover, .cmd-item.active {
+      border-color: rgba(70, 99, 86, 0.5);
+      background: var(--accent-soft);
+    }
+
+    .chat-ratio-track {
+      display: flex;
+      height: 10px;
+      width: 100%;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+    }
+    .chat-ratio-me { background: var(--accent); height: 100%; transition: width 0.2s ease; }
+    .chat-ratio-ta { background: var(--warm); height: 100%; transition: width 0.2s ease; }
+
+    .chat-bubble-row { display: flex; width: 100%; }
+    .chat-bubble-me { justify-content: flex-end; }
+    .chat-bubble-ta { justify-content: flex-start; }
+    .chat-bubble {
+      max-width: 85%;
+      padding: 8px 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    .chat-bubble-me .chat-bubble {
+      background: var(--accent-soft);
+      border-color: rgba(70, 99, 86, 0.35);
+    }
+
+    .pocket-card-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .date-pocket-hero {
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(70, 99, 86, 0.35);
+      background: var(--accent-soft);
     }
 
     @media (max-width: 420px) {
@@ -1265,9 +1328,13 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="12" r="5"></circle><circle cx="14.8" cy="12" r="5"></circle></svg>
           <span>婚姻决策与经营</span>
         </button>
+        <button class="nav-btn" data-route="daily" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+          <span>日常实战台</span>
+        </button>
         <button class="nav-btn" data-route="practice" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-          <span>实战工具箱</span>
+          <span>演练与话术库</span>
         </button>
         <button class="nav-btn" data-route="review" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
@@ -1278,6 +1345,13 @@
       <div class="sidebar-divider"></div>
 
       <div class="sidebar-tools">
+        <button class="tool-btn" id="btn-open-search" type="button">
+          <span class="tool-btn-left">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            <span>全局速搜 & 口袋</span>
+          </span>
+          <span class="xs muted mono">Ctrl+K</span>
+        </button>
         <button class="tool-btn sos" id="btn-open-sos" type="button">
           <span class="tool-btn-left">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4l2.5 2.5"></path></svg>
@@ -1312,6 +1386,7 @@
           <span class="serif" style="font-size:16px;font-weight:700;">心锚</span>
         </div>
         <div class="mobile-actions">
+          <button class="chip-icon-btn" id="mob-btn-search" type="button" aria-label="全局速搜与随身口袋">搜</button>
           <button class="chip-icon-btn sos" id="mob-btn-sos" type="button" aria-label="60秒情绪急救">急救</button>
           <button class="chip-icon-btn" id="mob-btn-ai" type="button" aria-label="AI 教练">AI</button>
           <button class="chip-icon-btn" id="mob-btn-privacy" type="button" aria-label="隐私遮蔽">遮蔽</button>
@@ -1357,9 +1432,13 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9.2" cy="12" r="5"></circle><circle cx="14.8" cy="12" r="5"></circle></svg>
         <span>婚姻</span>
       </button>
+      <button class="mob-tab" data-route="daily" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+        <span>日常</span>
+      </button>
       <button class="mob-tab" data-route="practice" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
-        <span>实操</span>
+        <span>练习</span>
       </button>
       <button class="mob-tab" data-route="review" type="button">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
@@ -5516,6 +5595,9 @@ function createEmptyState() {
     principles: [],
     theoryNotes: [],
     balanceLogs: [],
+    chatAnalyses: [],
+    dateCards: [],
+    pinnedPocket: [],
     marriage: {
       partnerLabel: "",
       vetoes: {},
@@ -5985,6 +6067,109 @@ function createDemoState() {
       mt9: { status: "conflict", note: "双方对「父母是否保留新家备用钥匙」目前意见不同，需继续温和沟通。" }
     }
   };
+  s.chatAnalyses = [
+    {
+      id: "ca_demo_1",
+      date: "2026-12-26",
+      title: "周日晚聊书店与周末邀约（示范）",
+      contactId: "c_demo_1",
+      stage: "S2",
+      formatLabel: "已识别：微信复制格式",
+      rawMasked: "对方：今天去那家独立书店待了两小时，结果下雨没带伞哈哈\n我：哈哈那你后来怎么回去的呀，书店屋檐下避雨其实也挺有氛围的\n对方：刚好店里借了我一把透明伞，我顺手买了本短篇集。你这周工作忙不忙？\n我：这周还好，周三以后就轻松了。那本短篇集讲什么的，听起来挺适合冬天看\n对方：是关于几个城市普通人晚饭故事的，挺治愈！对了你周末有空的话，要不要一起去还伞顺便喝杯热拿铁？",
+      turns: [
+        { role: "ta", text: "今天去那家独立书店待了两小时，结果下雨没带伞哈哈" },
+        { role: "me", text: "哈哈那你后来怎么回去的呀，书店屋檐下避雨其实也挺有氛围的" },
+        { role: "ta", text: "刚好店里借了我一把透明伞，我顺手买了本短篇集。你这周工作忙不忙？" },
+        { role: "me", text: "这周还好，周三以后就轻松了。那本短篇集讲什么的，听起来挺适合冬天看" },
+        { role: "ta", text: "是关于几个城市普通人晚饭故事的，挺治愈！对了你周末有空的话，要不要一起去还伞顺便喝杯热拿铁？" }
+      ],
+      swapped: false,
+      metrics: {
+        turnsMe: 2, turnsTa: 3, charsMe: 57, charsTa: 97, ratioMePct: 37, qMe: 1, qTa: 2,
+        symmetryLabel: "双向投入均衡", symmetryTone: "good", reciprocityLabel: "有来有往",
+        arcLabel: "后段升温", arcDetail: "均长 25 → 42 字", arcTone: "good",
+        hooks: ["是关于几个城市普通人晚饭故事的，挺治愈", "对了你周末有空的话，要不要一起去还伞顺便喝杯热拿铁"],
+        greenHits: [
+          "对方有主动反问/关心（共 2 次），存在双向好奇",
+          "对方愿意展开具体生活细节与感受（而非敷衍短词）",
+          "出现具体时间或线下共同体验邀约信号",
+          "语言具备尊重、体贴与情绪温度"
+        ],
+        cautionHits: [], redHits: [], signalScore: 5,
+        verdictLabel: "绿灯同频 · 双向投入良好", verdictTone: "good"
+      },
+      suggestions: {
+        gentle: "听起来挺不错的呀！正好我也想聊聊那本短篇集，这周六下午或周日午后你哪个时段更方便？",
+        playful: "这个提议我举双手赞成～刚好我也想出门透透气，顺便听你细讲讲还伞后续，时间你方便哪个点？",
+        boundary: "谢谢你的邀约！这周我周六下午有空，大概可以约 1.5–2 小时喝杯热拿铁放松聊，你看合不合适？"
+      },
+      aiAnalysis: "",
+      syncedTrend: false,
+      updatedAt: "2026-12-26"
+    }
+  ];
+  s.dateCards = [
+    {
+      id: "dc_demo_1",
+      date: "2026-12-28",
+      time: "15:00",
+      targetType: "explore",
+      contactId: "c_demo_1",
+      targetLabel: "陈默（示例）",
+      stage: "first",
+      planTitle: "安静咖啡 / 独立书店轻漫步（示范）",
+      location: "静安区愚园路某安静独立书店旁咖啡店",
+      duration: "1.5–2 小时",
+      budget: "¥40–100",
+      timeline: "0–15 min 轻松落座点单、聊眼前环境破冰 → 15–75 min 围绕体验与兴趣自然对谈 → 75–105 min 顺路逛书架挑彼此爱看的书 → 自然峰值道别。",
+      icebreaker: "「如果只能挑一本你这几年反复翻的书或电影，你会推荐哪一部？」",
+      exitLine: "「今天和你聊得很放松，我后面还有点小事要处理，今天先到这，到家互相报个平安。」",
+      backupPlan: "提前找好 1 家备选安静茶饮店，避免网红店排队吵闹。",
+      pocketTopics: [
+        { q: "你最近一次觉得「哇今天挺值得」的小瞬间是什么？", followUp: "那个瞬间最打动你的细节是什么？当时身边还有别人吗？", selfShare: "我前两天赶地铁差点迟到，结果抬头看到整片橘粉色晚霞，瞬间没那么急了。" },
+        { q: "如果明天突然多出一天完全不用工作的假期，你会怎么花？", followUp: "你会选一早出门排满体验，还是睡到自然醒随缘逛？", selfShare: "我大概会先关掉闹钟睡到十点，再找家不吵的小店吃早午餐慢慢看书。" },
+        { q: "有没有哪家店、哪首歌或哪部剧是你反复回味怎么都不腻的？", followUp: "你是第一次就被击中，还是后来某个时刻突然听/看懂了？", selfShare: "我有部老动画几乎每年冬天都要重刷一遍，每次看关注的点都不太一样。" },
+        { q: "你属于周末出门探索派，还是在家充电躺平派？", followUp: "充电的时候最离不开哪一样小东西（吃的/剧/被窝）？", selfShare: "我是半一半派，周六出门见人走走，周日必须留给自己安静窝着回血。" }
+      ],
+      checklist: { dp1: true, dp2: true },
+      status: "planned",
+      scorecard: null,
+      syncedTarget: false,
+      updatedAt: "2026-12-26"
+    }
+  ];
+  s.pinnedPocket = [
+    {
+      id: "fw:th_gottman_horsemen",
+      kind: "理论",
+      badge: "国外经典理论",
+      title: "末日四骑士与 5:1 情绪比例法则",
+      body: "长期关系的崩溃并非因为吵架，而是被批评、轻蔑、辩解、冷战四骑士反复侵蚀；稳定伴侣的积极/消极互动比至少为 5:1。",
+      copyText: "【末日四骑士与 5:1 情绪比例法则】批评→温和开场，轻蔑→赞赏感谢，辩解→承担小部分责任，冷战→约定 20–30 分钟冷静返回。",
+      jump: { route: "theory", theoryTab: "frameworks", expandedFramework: "th_gottman_horsemen" },
+      pinnedAt: "2026-12-26"
+    },
+    {
+      id: "pr:pr01",
+      kind: "话术",
+      badge: "破冰与续聊",
+      title: "刚加上好友发第一句",
+      body: "温和：嗨～刚看你头像是在海边拍的吗，光线好舒服！你平时挺爱出去走走的吗？\n简短：嗨～看到你主页的咖啡店照片了，那家豆子味道怎么样？",
+      copyText: "嗨～刚看你头像是在海边拍的吗，光线好舒服！你平时挺爱出去走走的吗？",
+      jump: { route: "practice", practiceTab: "prep", prepTab: "scripts", scriptSearch: "刚加上好友发第一句" },
+      pinnedAt: "2026-12-26"
+    },
+    {
+      id: "sg:sg01",
+      kind: "信号",
+      badge: "绿灯 · 消息与回应",
+      title: "回复虽不秒回，但节奏稳定且会接住你的情绪与细节",
+      body: "含义：说明对方有自己的生活节奏，同时认真把你放进了注意力范围内。\n应对：保持同样自然稳健的回复频率，不必盯着已读时间焦虑。",
+      copyText: "【绿灯 · 消息与回应】回复虽不秒回，但节奏稳定且会接住你的情绪与细节 — 保持自然稳健的回复频率，不必焦虑。",
+      jump: { route: "practice", practiceTab: "radar" },
+      pinnedAt: "2026-12-26"
+    }
+  ];
   s.ui.activeContactId = "c_demo_1";
   return s;
 }
@@ -7123,6 +7308,131 @@ function mergeById(localArr, incomingArr, mergeItemFn = null) {
 }
 
 /* ============================================================================
+   Normalizers & Pocket Helpers (Daily Workbench & My Pocket)
+   ============================================================================ */
+function normalizeChatAnalysis(raw) {
+  const o = raw && typeof raw === "object" ? raw : {};
+  const m = o.metrics && typeof o.metrics === "object" ? o.metrics : {};
+  const s = o.suggestions && typeof o.suggestions === "object" ? o.suggestions : {};
+  return {
+    id: String(o.id || uid("ca")),
+    date: String(o.date || todayStr()),
+    title: String(o.title || "聊天剖析记录"),
+    contactId: String(o.contactId || ""),
+    stage: String(o.stage || "S2"),
+    rawMasked: String(o.rawMasked || ""),
+    formatLabel: String(o.formatLabel || "离线解析"),
+    turns: Array.isArray(o.turns) ? o.turns.map((t) => ({ role: t?.role === "me" ? "me" : "ta", text: String(t?.text || "") })) : [],
+    swapped: !!o.swapped,
+    metrics: {
+      turnsMe: Number(m.turnsMe || 0),
+      turnsTa: Number(m.turnsTa || 0),
+      charsMe: Number(m.charsMe || 0),
+      charsTa: Number(m.charsTa || 0),
+      ratioMePct: Number.isFinite(Number(m.ratioMePct)) ? Number(m.ratioMePct) : 50,
+      qMe: Number(m.qMe || 0),
+      qTa: Number(m.qTa || 0),
+      symmetryLabel: String(m.symmetryLabel || "双向投入均衡"),
+      symmetryTone: String(m.symmetryTone || "good"),
+      reciprocityLabel: String(m.reciprocityLabel || "有来有往"),
+      arcLabel: String(m.arcLabel || "样本较少待观察"),
+      arcDetail: String(m.arcDetail || ""),
+      arcTone: String(m.arcTone || "caution"),
+      hooks: Array.isArray(m.hooks) ? m.hooks.map((x) => String(x || "")).filter(Boolean) : [],
+      greenHits: Array.isArray(m.greenHits) ? m.greenHits.map((x) => String(x || "")).filter(Boolean) : [],
+      cautionHits: Array.isArray(m.cautionHits) ? m.cautionHits.map((x) => String(x || "")).filter(Boolean) : [],
+      redHits: Array.isArray(m.redHits) ? m.redHits.map((x) => String(x || "")).filter(Boolean) : [],
+      signalScore: Number.isFinite(Number(m.signalScore)) ? Number(m.signalScore) : 3,
+      verdictLabel: String(m.verdictLabel || "节奏平稳 · 可自然推进"),
+      verdictTone: String(m.verdictTone || "good")
+    },
+    suggestions: {
+      gentle: String(s.gentle || ""),
+      playful: String(s.playful || ""),
+      boundary: String(s.boundary || "")
+    },
+    aiAnalysis: String(o.aiAnalysis || ""),
+    syncedTrend: !!o.syncedTrend,
+    updatedAt: String(o.updatedAt || o.date || todayStr())
+  };
+}
+
+function normalizeDateCard(raw) {
+  const o = raw && typeof raw === "object" ? raw : {};
+  const sc = o.scorecard && typeof o.scorecard === "object"
+    ? {
+        comfort: Number(o.scorecard.comfort || 3),
+        respect: Number(o.scorecard.respect || 3),
+        energy: Number(o.scorecard.energy || 3),
+        authenticity: Number(o.scorecard.authenticity || 3),
+        greenNote: String(o.scorecard.greenNote || ""),
+        redNote: String(o.scorecard.redNote || ""),
+        nextTweak: String(o.scorecard.nextTweak || ""),
+        scoredAt: String(o.scorecard.scoredAt || todayStr())
+      }
+    : null;
+  return {
+    id: String(o.id || uid("dc")),
+    date: String(o.date || todayStr()),
+    time: String(o.time || ""),
+    targetType: ["explore", "partner", "custom"].includes(o.targetType) ? o.targetType : (o.contactId ? "explore" : "custom"),
+    contactId: String(o.contactId || ""),
+    targetLabel: String(o.targetLabel || ""),
+    stage: ["first", "second", "partner"].includes(o.stage) ? o.stage : "first",
+    planTitle: String(o.planTitle || "约会计划"),
+    location: String(o.location || ""),
+    duration: String(o.duration || ""),
+    budget: String(o.budget || ""),
+    timeline: String(o.timeline || ""),
+    icebreaker: String(o.icebreaker || ""),
+    exitLine: String(o.exitLine || ""),
+    backupPlan: String(o.backupPlan || ""),
+    pocketTopics: Array.isArray(o.pocketTopics)
+      ? o.pocketTopics.filter((t) => t && t.q).map((t) => ({ q: String(t.q), followUp: String(t.followUp || ""), selfShare: String(t.selfShare || "") }))
+      : [],
+    checklist: o.checklist && typeof o.checklist === "object" ? { ...o.checklist } : {},
+    status: sc || o.status === "scored" ? "scored" : "planned",
+    scorecard: sc,
+    syncedTarget: !!o.syncedTarget,
+    updatedAt: String(o.updatedAt || o.date || todayStr())
+  };
+}
+
+function normalizePocketItem(raw) {
+  const o = raw && typeof raw === "object" ? raw : {};
+  return {
+    id: String(o.id || uid("pk")),
+    kind: String(o.kind || "卡片"),
+    badge: String(o.badge || o.kind || "随身口袋"),
+    title: String(o.title || ""),
+    body: String(o.body || ""),
+    copyText: String(o.copyText || o.body || o.title || ""),
+    jump: o.jump && typeof o.jump === "object" ? { ...o.jump } : null,
+    pinnedAt: String(o.pinnedAt || todayStr())
+  };
+}
+
+function isPocketPinned(id) {
+  return Array.isArray(appState?.pinnedPocket) && appState.pinnedPocket.some((x) => x.id === id);
+}
+
+function togglePocketItem(item) {
+  if (!item || !item.id) return false;
+  appState.pinnedPocket = Array.isArray(appState.pinnedPocket) ? appState.pinnedPocket : [];
+  const idx = appState.pinnedPocket.findIndex((x) => x.id === item.id);
+  if (idx >= 0) {
+    appState.pinnedPocket.splice(idx, 1);
+    Store.save();
+    showToast("已从随身口袋移出");
+    return false;
+  }
+  appState.pinnedPocket.unshift(normalizePocketItem({ ...item, pinnedAt: todayStr() }));
+  Store.save();
+  showToast("已收入「我的随身口袋」，总览与 Ctrl+K 可 1 秒翻出", "good");
+  return true;
+}
+
+/* ============================================================================
    Store: Load / Save / Migrate / Export
    ============================================================================ */
 const Store = {
@@ -7184,6 +7494,9 @@ const Store = {
       principles: Array.isArray(raw.principles) ? raw.principles : [],
       theoryNotes: Array.isArray(raw.theoryNotes) ? raw.theoryNotes.map(normalizeTheoryNote) : [],
       balanceLogs: Array.isArray(raw.balanceLogs) ? raw.balanceLogs.map(normalizeBalanceLog).sort((a, b) => b.date.localeCompare(a.date)) : [],
+      chatAnalyses: Array.isArray(raw.chatAnalyses) ? raw.chatAnalyses.map(normalizeChatAnalysis).sort((a, b) => (b.date || "").localeCompare(a.date || "")) : [],
+      dateCards: Array.isArray(raw.dateCards) ? raw.dateCards.map(normalizeDateCard).sort((a, b) => (b.date || "").localeCompare(a.date || "")) : [],
+      pinnedPocket: Array.isArray(raw.pinnedPocket) ? raw.pinnedPocket.map(normalizePocketItem) : [],
       marriage: normalizeMarriage(raw.marriage),
       aiConfig: { ...base.aiConfig, ...(raw.aiConfig || {}) },
       ui: { ...base.ui, ...(raw.ui || {}) }
@@ -7291,6 +7604,10 @@ const Store = {
       mantra: cur.selfProfile.valueCard?.mantra || inc.selfProfile.valueCard?.mantra || ""
     };
 
+    const chatRes = mergeById(cur.chatAnalyses, inc.chatAnalyses);
+    const dateCardRes = mergeById(cur.dateCards, inc.dateCards);
+    const pocketRes = mergeById(cur.pinnedPocket, inc.pinnedPocket);
+
     const merged = {
       ...cur,
       isDemo: cur.isDemo && inc.isDemo,
@@ -7339,6 +7656,9 @@ const Store = {
       principles: principlesRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
       theoryNotes: theoryRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
       balanceLogs: balanceRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      chatAnalyses: chatRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      dateCards: dateCardRes.list.sort((a, b) => (b.date || "").localeCompare(a.date || "")),
+      pinnedPocket: pocketRes.list,
       marriage: mergedMarriage,
       // Keep local device display and AI credential preferences
       theme: cur.theme,
@@ -7356,7 +7676,10 @@ const Store = {
       principlesAdded: principlesRes.added,
       balanceAdded: balanceRes.added,
       marriageAssessmentsAdded: mAssessRes.added,
-      updatedCount: contactsRes.updated + reviewsRes.updated + theoryRes.updated + principlesRes.updated + balanceRes.updated
+      chatAnalysesAdded: chatRes.added,
+      dateCardsAdded: dateCardRes.added,
+      pocketAdded: pocketRes.added,
+      updatedCount: contactsRes.updated + reviewsRes.updated + theoryRes.updated + principlesRes.updated + balanceRes.updated + chatRes.updated + dateCardRes.updated + pocketRes.updated
     };
   },
 
@@ -7564,6 +7887,38 @@ const Store = {
       }
       lines.push(``);
     }
+
+    const cAnalyses = Array.isArray(appState.chatAnalyses) ? appState.chatAnalyses : [];
+    const dCards = Array.isArray(appState.dateCards) ? appState.dateCards : [];
+    const pItems = Array.isArray(appState.pinnedPocket) ? appState.pinnedPocket : [];
+    if (cAnalyses.length || dCards.length || pItems.length) {
+      lines.push(`## 七、日常实战台与随身口袋`);
+      if (cAnalyses.length) {
+        lines.push(`### 聊天记录剖析档案 (${cAnalyses.length})`);
+        cAnalyses.forEach((ca) => {
+          lines.push(`- **${ca.title || "聊天剖析"}**（${ca.date || ""} · ${ca.stage || "S2"}）：${ca.metrics?.verdictLabel || ""}（我占 ${ca.metrics?.ratioMePct ?? 50}%，信号分 ${ca.metrics?.signalScore ?? 3}/5）`);
+          if (ca.aiAnalysis) lines.push(`  - AI 剖析摘要：${ca.aiAnalysis.slice(0, 160).replace(/\r?\n/g, " ")}…`);
+        });
+      }
+      if (dCards.length) {
+        lines.push(`### 约会随身卡与约后打分 (${dCards.length})`);
+        dCards.forEach((dc) => {
+          const sc = dc.scorecard;
+          const scStr = sc ? ` ｜ 舒适 ${sc.comfort}/边界 ${sc.respect}/能量 ${sc.energy}/真实 ${sc.authenticity}` : " ｜ 待赴约";
+          lines.push(`- **${dc.planTitle || "约会"}**（${dc.date || ""} ${dc.time || ""} · ${dc.location || "地点待定"}）${scStr}`);
+          if (sc?.greenNote) lines.push(`  - 绿灯：${sc.greenNote}`);
+          if (sc?.redNote) lines.push(`  - 留意：${sc.redNote}`);
+        });
+      }
+      if (pItems.length) {
+        lines.push(`### 我的随身口袋收藏 (${pItems.length})`);
+        pItems.forEach((pk) => {
+          lines.push(`- **[${pk.badge || pk.kind}]** ${pk.title} — ${(pk.body || "").replace(/\r?\n/g, " / ")}`);
+        });
+      }
+      lines.push(``);
+    }
+
     return lines.join("\n");
   }
 };
@@ -8510,8 +8865,344 @@ ${warnTxt}
     const content = data?.choices?.[0]?.message?.content;
     if (!content) throw new Error("模型返回为空，请检查响应格式与模型名称");
     return this.stripThinking(content);
+  },
+
+  buildChatAnalysisPrompt(analysis) {
+    const m = analysis?.metrics || {};
+    const stageInfo = getStageById(analysis?.stage || "S2");
+    return [
+      `请你作为一位坚持「第一性原理、平等真诚、去套路化」的亲密关系教练，帮我剖析以下已脱敏的多轮聊天记录。`,
+      ``,
+      `【背景与离线预检】`,
+      `- 当前关系阶段：${stageInfo.id} ${stageInfo.name}`,
+      `- 轮次与字数：我 ${m.turnsMe ?? 0} 轮（${m.charsMe ?? 0} 字）/ 对方 ${m.turnsTa ?? 0} 轮（${m.charsTa ?? 0} 字），我占 ${m.ratioMePct ?? 50}%`,
+      `- 提问互惠：我 ${m.qMe ?? 0} 问 / 对方 ${m.qTa ?? 0} 问`,
+      `- 前后段走势：${m.arcLabel || "待判断"}（${m.arcDetail || ""}）`,
+      `- 离线初判：${m.verdictLabel || ""}（信号分 ${m.signalScore ?? 3}/5）`,
+      ``,
+      `【已脱敏聊天内容】`,
+      analysis?.rawMasked || "（无内容）",
+      ``,
+      `请严格按以下 4 部分输出，避免读心术猜谜和任何操控技巧：`,
+      `1. **客观行为信号拆解**（只基于字面行为与回应细节，指出绿灯/黄灯/红灯）`,
+      `2. **双方投入与节奏诊断**（是否有追问失衡、冷热衰减或我方焦虑过度输出）`,
+      `3. **现实清醒提醒**（指出我可能容易脑补的 1–2 个认知偏差）`,
+      `4. **三版下一句自然回复建议**（温和自然版 / 轻松接梗版 / 清晰边界版，平等松弛、不讨好不施压）`
+    ].join("\n");
   }
 };
+
+/* ============================================================================
+   Offline Multi-Turn Chat Transcript Desensitizer, Parser & Analyzer
+   ============================================================================ */
+function desensitizeChatText(text, aliasList = [], partnerAlias = "对方") {
+  let out = String(text || "");
+  out = out.replace(/(?<!\d)1[3-9]\d{9}(?!\d)/g, "[手机号已隐藏]");
+  out = out.replace(/(微信|vx|wx|wechat)\s*[:：]?\s*[A-Za-z][A-Za-z0-9_-]{4,20}/gi, "$1：[微信号已隐藏]");
+  out = out.replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, "[邮箱已隐藏]");
+  (aliasList || []).forEach((name) => {
+    const clean = String(name || "").trim();
+    if (clean && clean.length >= 1 && !["我", "对方", "TA", "ta", "A", "B", "a", "b"].includes(clean)) {
+      const esc = clean.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      out = out.replace(new RegExp(esc, "g"), partnerAlias);
+    }
+  });
+  return out;
+}
+
+function parseChatTranscript(rawText, opts = {}) {
+  const swapRoles = !!opts.swapRoles;
+  const maskSensitive = opts.maskSensitive !== false;
+  const partnerAlias = String(opts.partnerAlias || "对方").trim() || "对方";
+  const lines = String(rawText || "").replace(/\r\n/g, "\n").split("\n").map((l) => l.trim()).filter(Boolean);
+
+  if (!lines.length) {
+    return { formatLabel: "空内容", turns: [], rawMasked: "", detectedAliases: [] };
+  }
+
+  const wechatRe = /^(.{1,24}?)\s+(?:\d{4}[-/年]\d{1,2}[-/月]\d{1,2}日?\s+)?\d{1,2}:\d{2}(?::\d{2})?$/;
+  const labelRe = /^(我|本人|me|自己|TA|对方|他|她|A|B)\s*[:：]\s*(.+)$/i;
+
+  const isMeLabel = (s) => /^(我|本人|me|自己|A)$/i.test(String(s || "").trim());
+  const isTaLabel = (s) => /^(TA|对方|他|她|B)$/i.test(String(s || "").trim());
+
+  let rawTurns = [];
+  let formatLabel = "";
+  const aliasSet = new Set();
+
+  const wechatHits = lines.filter((l) => wechatRe.test(l)).length;
+  const labelHits = lines.filter((l) => labelRe.test(l)).length;
+
+  if (wechatHits >= 2) {
+    formatLabel = "已识别：微信复制格式";
+    let curRole = "ta";
+    let buf = [];
+    const flush = () => {
+      const txt = buf.join(" ").trim();
+      if (txt) rawTurns.push({ role: curRole, text: txt });
+      buf = [];
+    };
+    lines.forEach((ln) => {
+      const m = wechatRe.exec(ln);
+      if (m) {
+        flush();
+        const sender = m[1].trim();
+        if (isMeLabel(sender)) curRole = "me";
+        else {
+          curRole = "ta";
+          if (!isTaLabel(sender)) aliasSet.add(sender);
+        }
+      } else {
+        buf.push(ln);
+      }
+    });
+    flush();
+    // If no explicit "我" sender existed, assign first unique sender as "ta" and second as "me"
+    if (aliasSet.size >= 2 && rawTurns.every((t) => t.role === "ta")) {
+      const senders = [];
+      lines.forEach((ln) => {
+        const m = wechatRe.exec(ln);
+        if (m) {
+          const s = m[1].trim();
+          if (!senders.includes(s)) senders.push(s);
+        }
+      });
+      const meSender = senders[1];
+      let curR = "ta";
+      rawTurns = [];
+      buf = [];
+      lines.forEach((ln) => {
+        const m = wechatRe.exec(ln);
+        if (m) {
+          flush();
+          curR = m[1].trim() === meSender ? "me" : "ta";
+          curRole = curR;
+        } else {
+          buf.push(ln);
+        }
+      });
+      flush();
+    }
+  } else if (labelHits >= 2) {
+    formatLabel = "已识别：我:/TA: 对话格式";
+    lines.forEach((ln) => {
+      const m = labelRe.exec(ln);
+      if (m) {
+        const lbl = m[1].trim();
+        const role = isMeLabel(lbl) ? "me" : "ta";
+        rawTurns.push({ role, text: m[2].trim() });
+      } else if (rawTurns.length) {
+        rawTurns[rawTurns.length - 1].text += ` ${ln}`;
+      } else {
+        rawTurns.push({ role: "ta", text: ln });
+      }
+    });
+  } else {
+    formatLabel = "纯文本交替推断（可点互换调整）";
+    rawTurns = lines.map((ln, idx) => ({ role: idx % 2 === 0 ? "ta" : "me", text: ln }));
+  }
+
+  const detectedAliases = Array.from(aliasSet);
+  const turns = rawTurns.map((t) => {
+    const role = swapRoles ? (t.role === "me" ? "ta" : "me") : t.role;
+    const text = maskSensitive ? desensitizeChatText(t.text, detectedAliases, partnerAlias) : t.text;
+    return { role, text };
+  });
+
+  const rawMasked = turns.map((t) => `${t.role === "me" ? "我" : partnerAlias}：${t.text}`).join("\n");
+  return { formatLabel, turns, rawMasked, detectedAliases };
+}
+
+function analyzeChatTranscript(rawText, opts = {}) {
+  const stage = opts.stage || "S2";
+  const parsed = parseChatTranscript(rawText, opts);
+  const turns = parsed.turns;
+  const meTurns = turns.filter((t) => t.role === "me");
+  const taTurns = turns.filter((t) => t.role === "ta");
+
+  const charsOf = (arr) => arr.reduce((s, t) => s + t.text.replace(/\s+/g, "").length, 0);
+  const qCountOf = (arr) => arr.filter((t) => /[?？]|吗$|呢$|嘛$|有没有|要不要|觉得呢|怎么看|什么时候/.test(t.text)).length;
+
+  const charsMe = charsOf(meTurns);
+  const charsTa = charsOf(taTurns);
+  const totalChars = Math.max(1, charsMe + charsTa);
+  const ratioMePct = Math.round((charsMe / totalChars) * 100);
+  const qMe = qCountOf(meTurns);
+  const qTa = qCountOf(taTurns);
+
+  let symmetryLabel = "双向投入均衡";
+  let symmetryTone = "good";
+  if (ratioMePct > 68) { symmetryLabel = "我方输出偏重（留意失衡）"; symmetryTone = "caution"; }
+  else if (ratioMePct < 30) { symmetryLabel = "对方倾诉/输出较多"; symmetryTone = "good"; }
+  if (ratioMePct > 80) { symmetryLabel = "严重失衡（单向倾诉）"; symmetryTone = "danger"; }
+
+  let reciprocityLabel = "有来有往";
+  if (qMe >= 3 && qTa === 0) reciprocityLabel = "像单向面试（对方未反问）";
+  else if (qTa > 0 && qMe === 0) reciprocityLabel = "对方更主动提问";
+  else if (qMe === 0 && qTa === 0) reciprocityLabel = "平铺陈述（可加轻问句）";
+
+  // Cold-hot arc across partner turns
+  let arcLabel = "样本较少待观察";
+  let arcDetail = "再积累几轮互动更准";
+  let arcTone = "caution";
+  if (taTurns.length >= 2) {
+    const mid = Math.ceil(taTurns.length / 2);
+    const first = taTurns.slice(0, mid);
+    const second = taTurns.slice(mid);
+    const avg1 = charsOf(first) / first.length;
+    const avg2 = charsOf(second) / second.length;
+    const diff = avg2 - avg1;
+    if (diff >= 5 || (avg2 >= avg1 * 1.25 && avg2 >= 12)) {
+      arcLabel = "后段升温";
+      arcDetail = `均长 ${avg1.toFixed(0)} → ${avg2.toFixed(0)} 字`;
+      arcTone = "good";
+    } else if (diff <= -8 || (avg1 >= 14 && avg2 <= avg1 * 0.55)) {
+      arcLabel = "后段转冷衰减";
+      arcDetail = `均长 ${avg1.toFixed(0)} → ${avg2.toFixed(0)} 字`;
+      arcTone = "danger";
+    } else {
+      arcLabel = "节奏稳定同频";
+      arcDetail = `均长 ${avg1.toFixed(0)} → ${avg2.toFixed(0)} 字`;
+      arcTone = "good";
+    }
+  }
+
+  // Extract concrete open hooks from partner's last 3 turns
+  const hooks = [];
+  taTurns.slice(-3).forEach((t) => {
+    const parts = t.text.split(/[。！？!?\n；;]/).map((s) => s.trim()).filter((s) => s.length >= 4 && s.length <= 36);
+    parts.forEach((p) => {
+      if (hooks.length < 3 && !/^(嗯|哦|哈哈|好的|好呀|在忙|晚安|早安|行|OK)+$/i.test(p) && !hooks.includes(p)) {
+        hooks.push(p);
+      }
+    });
+  });
+
+  // First-principles signal scanning (strictly neutral, anti-manipulation)
+  const taAll = taTurns.map((t) => t.text).join(" ");
+  const greenHits = [];
+  const cautionHits = [];
+  const redHits = [];
+
+  if (qTa >= 1) greenHits.push(`对方有主动反问/关心（共 ${qTa} 次），存在双向好奇`);
+  if (taTurns.some((t) => t.text.length >= 18)) greenHits.push("对方愿意展开具体生活细节与感受（而非敷衍短词）");
+  if (/周末|这周|下周|有空|一起|见面|请客|顺便|下次|去吃|喝杯|看展|逛/.test(taAll)) greenHits.push("出现具体时间或线下共同体验邀约信号");
+  if (/谢谢|辛苦|治愈|开心|舒服|早点休息|到家|路上小心|没关系|理解/.test(taAll)) greenHits.push("语言具备尊重、体贴与情绪温度");
+
+  const minimalCount = taTurns.filter((t) => /^(嗯+|哦+|噢+|啊+|行|好|好的|哈哈+|呵呵|在忙|挺好|差不多|ok|OK)[。！!~～]*$/.test(t.text)).length;
+  if (minimalCount >= 2 || (taTurns.length >= 2 && minimalCount / taTurns.length >= 0.5)) {
+    cautionHits.push(`出现 ${minimalCount} 次低信息量极短回应（如「嗯/哦/哈哈」），建议先放缓节奏`);
+  }
+  if (/改天|再说吧|看情况|到时候再说|最近一直忙/.test(taAll) && !/周[一二三四五六日天]|下周|明天|后天|几点/.test(taAll)) {
+    cautionHits.push("出现模糊推延（改天/看情况）且未给替代时间窗口");
+  }
+  if (taTurns.length >= 3 && qTa === 0) {
+    cautionHits.push("对方连续多轮未发起反问，暂未表现出主动了解的意愿");
+  }
+  if (ratioMePct > 70) {
+    cautionHits.push(`我方字数占比达 ${ratioMePct}%，可能输出过密，适度留白更好`);
+  }
+
+  if (/开不起玩笑|太敏感|矫情|丑|胖|真笨|你配不上|别烦我/.test(taAll)) {
+    redHits.push("检测到轻蔑、贬损或否定感受的语言信号");
+  }
+  if (/转账|借我|借钱|投资|理财|发红包|买单给我|充值/.test(taAll)) {
+    redHits.push("检测到金钱往来、借款或诱导消费敏感信号，请严守财务边界");
+  }
+  if (/不回我就拉黑|必须听我的|立刻发定位|你不爱我就是/.test(taAll)) {
+    redHits.push("检测到情感勒索或越界控制语言");
+  }
+
+  let score = 3;
+  score += Math.min(2, greenHits.length * 0.6);
+  score -= Math.min(1.8, cautionHits.length * 0.55);
+  score -= redHits.length * 1.4;
+  if (arcTone === "good" && arcLabel === "后段升温") score += 0.3;
+  if (arcTone === "danger") score -= 0.5;
+  const signalScore = Number(Math.max(1, Math.min(5, score)).toFixed(1));
+
+  let verdictLabel = "节奏平稳 · 可自然推进";
+  let verdictTone = "good";
+  if (redHits.length > 0) {
+    verdictLabel = "红灯警惕 · 先稳住边界评估";
+    verdictTone = "danger";
+  } else if (signalScore <= 2.3 || (ratioMePct > 75 && qTa === 0)) {
+    verdictLabel = "能量失衡 · 建议降温观察";
+    verdictTone = "danger";
+  } else if (signalScore < 3.6 || cautionHits.length >= 2) {
+    verdictLabel = "黄灯观望 · 同频留白再看";
+    verdictTone = "caution";
+  } else if (signalScore >= 4.2) {
+    verdictLabel = "绿灯同频 · 双向投入良好";
+    verdictTone = "good";
+  }
+
+  // Generate 3 context-aware, respectful replies
+  const anchor = hooks[hooks.length - 1] || "";
+  const shortAnchor = anchor.length > 18 ? `${anchor.slice(0, 18)}…` : anchor;
+  const hasInvite = /周末|有空|一起|见面|喝杯|吃|看展/.test(taAll);
+  let suggestions;
+
+  if (redHits.length > 0) {
+    suggestions = {
+      gentle: "我理解你当时可能也有情绪，但这个表达方式让我觉得不太舒服，咱们先各自缓一缓再聊。",
+      playful: "这个话题有点太冲啦，我先暂停接招，等你心情平复点我们再轻松聊～",
+      boundary: "我不接受带有贬损或施压的沟通方式。如果是认真沟通事情我很愿意听，但今天先聊到这里。"
+    };
+  } else if (hasInvite) {
+    suggestions = {
+      gentle: `听起来挺不错的呀！${shortAnchor ? `正好我也想聊聊「${shortAnchor}」，` : ""}这周六下午或周日午后你哪个时段更方便？`,
+      playful: "这个提议我举双手赞成～刚好我也想出门透透气，顺便听你细讲讲细节，时间你方便哪个点？",
+      boundary: "谢谢你的邀约！这周我周六下午有空，大概可以约 1.5–2 小时喝杯东西放松聊，你看合不合适？"
+    };
+  } else if (cautionHits.length >= 2 || arcTone === "danger") {
+    suggestions = {
+      gentle: "看你最近好像挺忙的，你先安心忙手上的事，回头闲下来有空再聊～",
+      playful: "感觉你今天电量不太足呀，快去充充电休息吧，不用勉强回消息～",
+      boundary: "没关系，你忙完再联系我就好，我也先去安排自己的事情啦。"
+    };
+  } else {
+    suggestions = {
+      gentle: shortAnchor
+        ? `你提到「${shortAnchor}」挺有意思的，当时是什么契机呀？我最近也在攒类似的小体验。`
+        : "听起来今天过得挺充实的～那个瞬间最让你放松的地方是什么呀？",
+      playful: shortAnchor
+        ? `看到「${shortAnchor}」画面感一下就出来了哈哈！那这波体验满分 10 分的话你给打几分？`
+        : "哈哈这节奏挺舒服的呀，我刚才也刚忙完手头的事，正准备找点轻松的续续电。",
+      boundary: "跟你这样自然聊挺轻松的，我一会儿还有点自己的事要处理，晚点有空咱们再接着聊。"
+    };
+  }
+
+  return {
+    formatLabel: parsed.formatLabel,
+    turns,
+    rawMasked: parsed.rawMasked,
+    metrics: {
+      turnsMe: meTurns.length,
+      turnsTa: taTurns.length,
+      charsMe,
+      charsTa,
+      ratioMePct,
+      qMe,
+      qTa,
+      symmetryLabel,
+      symmetryTone,
+      reciprocityLabel,
+      arcLabel,
+      arcDetail,
+      arcTone,
+      hooks,
+      greenHits,
+      cautionHits,
+      redHits,
+      signalScore,
+      verdictLabel,
+      verdictTone
+    },
+    suggestions,
+    stage
+  };
+}
 
 /* ============================================================================
    Chunk 4: SVG Radar Charts, 5 Workspaces, 3 Global Modals & App Bootstrap
@@ -8546,6 +9237,13 @@ const uiState = {
   rescueSearch: "",
   ritualCat: "ALL",
   ritualPickIdx: 0,
+  dailyTab: "chat",
+  chatDraft: { contactId: "", stage: "S2", rawText: "", swapRoles: false, maskSensitive: true, title: "", lastResult: null, editingId: null },
+  dateFilter: "ALL",
+  dateFormOpen: false,
+  dateDraft: null,
+  dateTopicLevel: "icebreak",
+  dateTopicSearch: "",
   practiceTab: "drills",
   drillFilter: "ALL",
   drillTodoOnly: false,
@@ -8728,11 +9426,65 @@ function navigate(route, opts = {}) {
   uiState.route = route;
   if (opts.theoryTab) uiState.theoryTab = opts.theoryTab;
   if (opts.theoryLibScope) uiState.theoryLibScope = opts.theoryLibScope;
+  if (opts.expandedFramework) uiState.expandedFramework = opts.expandedFramework;
+  if (opts.expandedAxiom) uiState.expandedAxiom = opts.expandedAxiom;
   if (opts.marriageTab) uiState.marriageTab = opts.marriageTab;
+  if (opts.partnerTab) uiState.partnerTab = opts.partnerTab;
+  if (opts.dailyTab) uiState.dailyTab = opts.dailyTab;
+  if (opts.dailyContactId !== undefined) {
+    if (uiState.dailyTab === "chat") {
+      uiState.chatDraft.contactId = opts.dailyContactId;
+      uiState.chatDraft.lastResult = null;
+    } else if (uiState.dailyTab === "date") {
+      const firstPl = DATE_PLANS[opts.dailyContactId === "__partner__" ? "partner" : "first"].plans[0];
+      uiState.dateDraft = {
+        id: "",
+        date: todayStr(),
+        time: "15:00",
+        targetVal: opts.dailyContactId,
+        stage: opts.dailyContactId === "__partner__" ? "partner" : "first",
+        planTitle: firstPl.title,
+        location: "",
+        duration: firstPl.duration,
+        budget: firstPl.budget,
+        timeline: firstPl.timeline,
+        icebreaker: firstPl.icebreaker,
+        exitLine: firstPl.exit,
+        backupPlan: firstPl.backup,
+        pocketTopics: TOPIC_BANK.icebreak.items.slice(0, 3)
+      };
+      uiState.dateFormOpen = true;
+    }
+  }
+  if (opts.dailyDatePlan?.plan) {
+    const dp = opts.dailyDatePlan;
+    const pl = dp.plan;
+    uiState.dailyTab = "date";
+    uiState.dateDraft = {
+      id: "",
+      date: todayStr(),
+      time: "15:00",
+      targetVal: dp.stage === "partner" ? "__partner__" : ((appState.contacts || [])[0]?.id || ""),
+      stage: dp.stage || "first",
+      planTitle: pl.title,
+      location: "",
+      duration: pl.duration,
+      budget: pl.budget,
+      timeline: pl.timeline,
+      icebreaker: pl.icebreaker,
+      exitLine: pl.exit,
+      backupPlan: pl.backup,
+      pocketTopics: TOPIC_BANK.icebreak.items.slice(0, 3)
+    };
+    uiState.dateFormOpen = true;
+  }
   if (opts.practiceTab) uiState.practiceTab = opts.practiceTab;
   if (opts.drillFilter) uiState.drillFilter = opts.drillFilter;
   if (opts.questFilter) uiState.questFilter = opts.questFilter;
   if (opts.prepTab) uiState.prepTab = opts.prepTab;
+  if (opts.scriptSearch !== undefined) uiState.scriptSearch = opts.scriptSearch;
+  if (opts.topicLevel) uiState.topicLevel = opts.topicLevel;
+  if (opts.topicSearch !== undefined) { uiState.topicSearch = opts.topicSearch; uiState.topicPickIdx = 0; }
   if (opts.reviewTab) uiState.reviewTab = opts.reviewTab;
   if (opts.reviewMode) uiState.reviewMode = opts.reviewMode;
   if (opts.mode) { appState.mode = opts.mode; Store.save(); }
@@ -8753,6 +9505,7 @@ function renderCurrentRoute() {
   else if (uiState.route === "theory") renderTheory(root);
   else if (uiState.route === "relationships") renderRelationships(root);
   else if (uiState.route === "marriage") renderMarriage(root);
+  else if (uiState.route === "daily") renderDailyWorkspace(root);
   else if (uiState.route === "practice") renderPractice(root);
   else if (uiState.route === "review") renderReview(root);
 }
@@ -8988,6 +9741,8 @@ function renderOverview(root) {
           </div>
           <div class="row" style="padding-top:4px;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-primary" id="ov-lint" type="button">发前 15 秒安检</button>
+            <button class="btn btn-sm" id="ov-chat-room" type="button">聊天解析室</button>
+            <button class="btn btn-sm" id="ov-date-assist" type="button">约会随身助手</button>
             <button class="btn btn-sm" id="ov-marriage" type="button">婚姻评估</button>
             <button class="btn btn-sm" data-jump="practice" data-sub="quests" type="button">全部微行动</button>
             <button class="btn btn-sm btn-ghost" data-jump="relationships" type="button">打开关系空间</button>
@@ -9037,6 +9792,37 @@ function renderOverview(root) {
           </div>
           <div class="xs secondary">${escapeHtml(balEval.advice)}</div>
         ` : `<div class="xs muted">尚未记录本周平衡校准，点击「30 秒本周校准」建立你的生活锚点基线。</div>`}
+      </section>
+
+      <section class="card stack-sm" id="ov-pocket-section">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="margin:0;">我的随身口袋 (${(appState.pinnedPocket || []).length})</h2>
+            <p class="xs muted" style="margin:2px 0 0;">把最常用的一句话、信号、话题或急救卡钉在这里，随时 1 秒翻出复制。</p>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="ov-open-search" type="button">打开速搜添更多 (Ctrl+K)</button>
+            <button class="btn btn-sm btn-ghost" id="ov-open-pocket-modal" type="button">管理口袋</button>
+          </div>
+        </div>
+        ${(appState.pinnedPocket || []).length ? `
+          <div class="pocket-card-grid">
+            ${(appState.pinnedPocket || []).slice(0, 6).map((pk) => `
+              <div class="card-flat stack-sm" style="gap:5px;">
+                <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                  <span class="tag tag-accent">${escapeHtml(pk.badge || pk.kind)}</span>
+                  <button class="xs muted" data-ov-pk-unpin="${escapeHtml(pk.id)}" type="button" style="color:var(--danger);">移出</button>
+                </div>
+                <div class="small" style="font-weight:700;color:var(--text-main);">${escapeHtml(pk.title)}</div>
+                <div class="xs secondary" style="line-height:1.5;white-space:pre-line;">${escapeHtml(pk.body)}</div>
+                <div class="row" style="gap:6px;margin-top:auto;padding-top:4px;">
+                  ${pk.copyText ? `<button class="btn btn-sm btn-primary" data-ov-pk-copy="${escapeHtml(pk.id)}" type="button">复制</button>` : ""}
+                  ${pk.jump?.route ? `<button class="btn btn-sm btn-ghost" data-ov-pk-jump="${escapeHtml(pk.id)}" type="button">直达</button>` : ""}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        ` : `<div class="xs muted">还没有收藏卡片。按 <span class="mono">Ctrl/Cmd + K</span> 或在理论、话术、话题、信号、急救卡上点击「☆ 口袋」即可加入。</div>`}
       </section>
 
       <div class="grid grid-2">
@@ -9106,12 +9892,37 @@ function renderOverview(root) {
 
   root.querySelector("#ov-sos").addEventListener("click", openSOSModal);
   root.querySelector("#ov-lint").addEventListener("click", () => navigate("practice", { practiceTab: "prep", prepTab: "lint" }));
+  root.querySelector("#ov-chat-room")?.addEventListener("click", () => navigate("daily", { dailyTab: "chat" }));
+  root.querySelector("#ov-date-assist")?.addEventListener("click", () => navigate("daily", { dailyTab: "date" }));
   root.querySelector("#ov-marriage").addEventListener("click", () => navigate("marriage", { marriageTab: "readiness" }));
   root.querySelector("#ov-bal-check").addEventListener("click", openBalanceCheckModal);
   root.querySelector("#ov-bal-trend").addEventListener("click", () => navigate("theory", { theoryTab: "self" }));
   root.querySelector("#ov-quick-review").addEventListener("click", () => navigate("review", { reviewTab: "new", reviewMode: "quick" }));
   root.querySelector("#ov-drill").addEventListener("click", () => navigate("practice", { practiceTab: "drills" }));
   root.querySelector("#ov-ai").addEventListener("click", () => openAIModal("diagnose"));
+  root.querySelector("#ov-open-search")?.addEventListener("click", () => openQuickSearchModal("search"));
+  root.querySelector("#ov-open-pocket-modal")?.addEventListener("click", () => openQuickSearchModal("pocket"));
+
+  root.querySelectorAll("[data-ov-pk-unpin]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      appState.pinnedPocket = (appState.pinnedPocket || []).filter((x) => x.id !== btn.dataset.ovPkUnpin);
+      Store.save();
+      showToast("已从随身口袋移出");
+      renderOverview(root);
+    });
+  });
+  root.querySelectorAll("[data-ov-pk-copy]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pk = (appState.pinnedPocket || []).find((x) => x.id === btn.dataset.ovPkCopy);
+      if (pk?.copyText) copyToClipboard(pk.copyText, "已复制随身口袋内容");
+    });
+  });
+  root.querySelectorAll("[data-ov-pk-jump]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pk = (appState.pinnedPocket || []).find((x) => x.id === btn.dataset.ovPkJump);
+      if (pk?.jump?.route) navigate(pk.jump.route, pk.jump);
+    });
+  });
 
   root.querySelectorAll("[data-toggle-quest]").forEach((chk) => {
     chk.addEventListener("change", () => {
@@ -9283,6 +10094,7 @@ function renderFrameworksTab(container) {
               </div>
               <div class="row" style="gap:8px;flex-wrap:wrap;align-items:center;">
                 <button class="btn btn-sm ${isCollected ? "" : "btn-primary"}" data-fw-collect="${fw.id}" type="button">${isCollected ? "已在拆解库（点此查看）" : "收到我的拆解库去实操"}</button>
+                <button class="btn btn-sm ${isPocketPinned(`fw:${fw.id}`) ? "btn-primary" : "btn-ghost"}" data-fw-pin="${fw.id}" type="button">${isPocketPinned(`fw:${fw.id}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
                 ${(fw.axioms || []).map((id) => `<span class="tag tag-accent">${escapeHtml(getAxiomById(id)?.title || id)}</span>`).join("")}
                 ${fw.scope === "marriage" ? `<button class="btn btn-sm btn-ghost" data-fw-go-marriage="1" type="button">去婚姻模块实操</button>` : ""}
               </div>
@@ -9296,6 +10108,24 @@ function renderFrameworksTab(container) {
       btn.addEventListener("click", () => {
         const id = btn.dataset.toggleFw;
         uiState.expandedFramework = uiState.expandedFramework === id ? null : id;
+        renderList();
+      });
+    });
+
+    listWrap.querySelectorAll("[data-fw-pin]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const fw = THEORY_ENCYCLOPEDIA.find((x) => x.id === btn.dataset.fwPin);
+        if (!fw) return;
+        const catName = fw.category === "global" ? "国外经典" : fw.category === "china" ? "国内著名" : "民间硬核";
+        togglePocketItem({
+          id: `fw:${fw.id}`,
+          kind: "理论",
+          badge: `${catName}理论`,
+          title: fw.title,
+          body: `${fw.core}\n公式：${fw.formula}`,
+          copyText: `【${fw.title}】${fw.core}\n公式：${fw.formula}`,
+          jump: { route: "theory", theoryTab: "frameworks", expandedFramework: fw.id }
+        });
         renderList();
       });
     });
@@ -12245,8 +13075,10 @@ function renderContactDetailHtml(c, idx) {
       </div>
 
       <div class="row" style="padding-top:8px;border-top:1px solid var(--border);justify-content:space-between;">
-        <div class="row" style="gap:8px;">
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
           <button class="btn btn-sm btn-primary" id="btn-review-contact" type="button">为 TA 写复盘</button>
+          <button class="btn btn-sm" id="btn-chat-contact" type="button">解析与 TA 聊天</button>
+          <button class="btn btn-sm" id="btn-date-contact" type="button">发起约会卡</button>
           <button class="btn btn-sm" id="btn-signal-check" type="button">去测 10 题信号决策</button>
           <button class="btn btn-sm" id="btn-open-sig-dict" type="button">54 项行为信号词典</button>
         </div>
@@ -12462,11 +13294,14 @@ function openSignalDictionaryModal(contact = null, onImported = null) {
                   <span class="tag ${lm.cls}">${lm.label}</span>
                   <span class="tag">${escapeHtml(it.cat)}</span>
                 </div>
-                ${contact ? `
-                  <button class="btn btn-sm ${alreadyIn ? "btn-ghost" : (it.level === "green" ? "btn-primary" : "")}" data-sd-add="${escapeHtml(it.id)}" type="button" ${alreadyIn ? "disabled" : ""}>
-                    ${alreadyIn ? "已记入档案" : (it.level === "green" ? `记入 ${maskNameHtml(contact.name, "对象")} 绿灯` : `记入 ${maskNameHtml(contact.name, "对象")} 警戒`)}
-                  </button>
-                ` : ""}
+                <div class="row" style="gap:5px;flex-wrap:wrap;">
+                  <button class="btn btn-sm ${isPocketPinned(`sg:${it.id}`) ? "btn-primary" : "btn-ghost"}" data-sd-pin="${escapeHtml(it.id)}" type="button">${isPocketPinned(`sg:${it.id}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
+                  ${contact ? `
+                    <button class="btn btn-sm ${alreadyIn ? "btn-ghost" : (it.level === "green" ? "btn-primary" : "")}" data-sd-add="${escapeHtml(it.id)}" type="button" ${alreadyIn ? "disabled" : ""}>
+                      ${alreadyIn ? "已记入档案" : (it.level === "green" ? `记入 ${maskNameHtml(contact.name, "对象")} 绿灯` : `记入 ${maskNameHtml(contact.name, "对象")} 警戒`)}
+                    </button>
+                  ` : ""}
+                </div>
               </div>
               <div class="small" style="font-weight:600;color:var(--text-main);">${escapeHtml(it.behavior)}</div>
               <div class="xs secondary"><strong>背后信号：</strong>${escapeHtml(it.meaning)}</div>
@@ -12474,6 +13309,24 @@ function openSignalDictionaryModal(contact = null, onImported = null) {
             </div>
           `;
         }).join("");
+
+        listEl.querySelectorAll("[data-sd-pin]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const item = SIGNAL_DICTIONARY.find((x) => x.id === btn.dataset.sdPin);
+            if (!item) return;
+            const lvTxt = item.level === "green" ? "绿灯" : item.level === "red" ? "红灯" : "黄灯";
+            togglePocketItem({
+              id: `sg:${item.id}`,
+              kind: "信号",
+              badge: `${lvTxt} · ${item.cat}`,
+              title: item.behavior,
+              body: `含义：${item.meaning}\n应对：${item.action}`,
+              copyText: `【${lvTxt} · ${item.cat}】${item.behavior}\n背后信号：${item.meaning}\n应对建议：${item.action}`,
+              jump: { route: "practice", practiceTab: "radar" }
+            });
+            renderList();
+          });
+        });
 
         if (contact) {
           listEl.querySelectorAll("[data-sd-add]").forEach((btn) => {
@@ -12590,6 +13443,14 @@ function bindContactDetailEvents(container, c) {
       Store.save();
       renderExploreSpace(container);
     });
+  });
+
+  container.querySelector("#btn-chat-contact")?.addEventListener("click", () => {
+    navigate("daily", { dailyTab: "chat", dailyContactId: c.id });
+  });
+
+  container.querySelector("#btn-date-contact")?.addEventListener("click", () => {
+    navigate("daily", { dailyTab: "date", dailyContactId: c.id });
   });
 
   container.querySelector("#btn-review-contact")?.addEventListener("click", () => {
@@ -12891,6 +13752,7 @@ function renderPartnerSpace(container) {
                 <h3 class="serif" style="margin:0;font-size:17px;">${escapeHtml(s.title)}</h3>
               </div>
               <div class="row" style="gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm ${isPocketPinned(`rs:${s.id}`) ? "btn-primary" : "btn-ghost"}" data-rs-pin="${escapeHtml(s.id)}" type="button">${isPocketPinned(`rs:${s.id}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
                 <button class="btn btn-sm btn-ghost" data-rs-copy="${escapeHtml(s.id)}" type="button">复制急救三步</button>
                 <button class="btn btn-sm ${added ? "btn-ghost" : "btn-primary"}" data-rs-add="${escapeHtml(s.id)}" type="button" ${added ? "disabled" : ""}>${added ? "已加入修复协议" : "加入冲突修复协议"}</button>
               </div>
@@ -12914,6 +13776,23 @@ function renderPartnerSpace(container) {
           </article>
         `;
       }).join("");
+
+      listWrap.querySelectorAll("[data-rs-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const s = CONFLICT_RESCUE_SCRIPTS.find((x) => x.id === btn.dataset.rsPin);
+          if (!s) return;
+          togglePocketItem({
+            id: `rs:${s.id}`,
+            kind: "急救",
+            badge: `冲突急救 · ${s.cat}`,
+            title: s.title,
+            body: `① ${s.step1}\n② ${s.step2}\n③ ${s.step3}`,
+            copyText: `【冲突急救 · ${s.title}】\n① 冷静刹车：${s.step1}\n② NVC 表达：${s.step2}\n③ 修复请求：${s.step3}`,
+            jump: { route: "relationships", mode: "partner", partnerTab: "rescue" }
+          });
+          renderRescueList();
+        });
+      });
 
       listWrap.querySelectorAll("[data-rs-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -13091,7 +13970,11 @@ function renderPartnerSpace(container) {
             <h2 class="section-title" style="margin:0;">长期伴侣档案</h2>
             <p class="xs muted" style="margin:2px 0 0;">确立关系不是终点。记清楚彼此的在乎点与雷区，能让爱更有方向。</p>
           </div>
-          <button class="btn btn-sm btn-primary" id="btn-save-partner" type="button">保存档案</button>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm" id="btn-pt-date-card" type="button">发起伴侣约会卡</button>
+            <button class="btn btn-sm btn-ghost" id="btn-pt-chat-room" type="button">聊天解析</button>
+            <button class="btn btn-sm btn-primary" id="btn-save-partner" type="button">保存档案</button>
+          </div>
         </div>
         <div class="grid grid-2">
           <div class="field">
@@ -13217,6 +14100,12 @@ function renderPartnerSpace(container) {
     </div>
   `;
 
+  body.querySelector("#btn-pt-date-card")?.addEventListener("click", () => {
+    navigate("daily", { dailyTab: "date", dailyContactId: "__partner__" });
+  });
+  body.querySelector("#btn-pt-chat-room")?.addEventListener("click", () => {
+    navigate("daily", { dailyTab: "chat", dailyContactId: "__partner__" });
+  });
   body.querySelector("#btn-save-partner").addEventListener("click", () => {
     pt.name = body.querySelector("#pt-name").value.trim();
     pt.startDate = body.querySelector("#pt-date").value;
@@ -14161,14 +15050,1194 @@ function renderMarriageAxiomsTab(container) {
 }
 
 /* ============================================================================
-   Workspace 4: 实战工具箱 (Practice)
+   Workspace 7: 日常实战台 (Chat Transcript Analyzer & Date Pocket Companion)
+   ============================================================================ */
+const DATE_PRE_CHECKLIST_ITEMS = [
+  { id: "dp1", text: "确认天气、交通路线、集合点与 Plan B 备选店" },
+  { id: "dp2", text: "整理干净合身的穿着，留出 10 分钟缓冲不赶路" },
+  { id: "dp3", text: "准备好 1–2 个近期生活小故事（轻松聊，不背稿）" },
+  { id: "dp4", text: "心里设好 1.5–2 小时自然收尾时间点" },
+  { id: "dp5", text: "核对心态：只是双向感受「舒不舒服」，不是去接受面试" },
+  { id: "dp6", text: "手机设静音，把注意力放在真实互动上" }
+];
+
+function getDailyTargetOptionsHtml(selectedVal) {
+  const exploreOpts = (appState.contacts || []).map((c, idx) => {
+    const raw = `探索对象：${c.name || `对象 #${idx + 1}`}`;
+    const mask = `探索对象：对象 #${idx + 1}`;
+    return `<option value="${escapeHtml(c.id)}" data-raw-label="${escapeHtml(raw)}" data-mask-label="${escapeHtml(mask)}" ${selectedVal === c.id ? "selected" : ""}>${escapeHtml(appState.privacyBlur ? mask : raw)}</option>`;
+  }).join("");
+  const pRaw = `长期伴侣：${appState.partner?.name || "伴侣"}`;
+  const pMask = "长期伴侣：伴侣";
+  const partnerOpt = `<option value="__partner__" data-raw-label="${escapeHtml(pRaw)}" data-mask-label="${escapeHtml(pMask)}" ${selectedVal === "__partner__" ? "selected" : ""}>${escapeHtml(appState.privacyBlur ? pMask : pRaw)}</option>`;
+  return `<option value="" ${!selectedVal ? "selected" : ""}>不绑定档案（通用分析）</option>${exploreOpts}${partnerOpt}`;
+}
+
+function getTargetDisplayName(targetVal) {
+  if (!targetVal) return "对方";
+  if (targetVal === "__partner__") return appState.partner?.name || "伴侣";
+  const c = (appState.contacts || []).find((x) => x.id === targetVal);
+  return c ? (c.name || "对方") : "对方";
+}
+
+function getTargetMaskedHtml(targetVal, fallback = "对方") {
+  if (!targetVal) return escapeHtml(fallback);
+  if (targetVal === "__partner__") return maskNameHtml(appState.partner?.name || "伴侣", "伴侣");
+  const idx = (appState.contacts || []).findIndex((x) => x.id === targetVal);
+  if (idx >= 0) return maskNameHtml(appState.contacts[idx].name, `对象 #${idx + 1}`);
+  return escapeHtml(fallback);
+}
+
+function renderDailyWorkspace(root) {
+  const chatCount = (appState.chatAnalyses || []).length;
+  const dateCount = (appState.dateCards || []).length;
+  root.innerHTML = `
+    <div class="page-head">
+      <div>
+        <h1 class="serif">日常实战台</h1>
+        <p class="page-lead">专注正在发生的真实互动：多轮聊天离线深度剖析（默认自动脱敏）与约会随身口袋卡片。</p>
+      </div>
+      <div class="row" style="gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm" id="btn-daily-open-search" type="button">速搜话术/话题 (Ctrl+K)</button>
+        <button class="btn btn-sm btn-ghost" id="btn-daily-go-practice" type="button">去演练与话术库 →</button>
+      </div>
+    </div>
+
+    <div class="tab-strip" role="tablist">
+      <button class="tab-btn ${uiState.dailyTab === "chat" ? "active" : ""}" data-d-tab="chat" type="button">聊天记录深度解析室 (${chatCount})</button>
+      <button class="tab-btn ${uiState.dailyTab === "date" ? "active" : ""}" data-d-tab="date" type="button">约会随身助手 & 打分卡 (${dateCount})</button>
+    </div>
+
+    <div id="daily-body"></div>
+  `;
+
+  root.querySelector("#btn-daily-open-search")?.addEventListener("click", () => openQuickSearchModal("search"));
+  root.querySelector("#btn-daily-go-practice")?.addEventListener("click", () => navigate("practice", { practiceTab: "prep", prepTab: "scripts" }));
+  root.querySelectorAll("[data-d-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      uiState.dailyTab = btn.dataset.dTab;
+      renderDailyWorkspace(root);
+    });
+  });
+
+  const body = root.querySelector("#daily-body");
+  if (uiState.dailyTab === "date") renderDailyDateTab(body);
+  else renderDailyChatTab(body);
+}
+
+function renderDailyChatTab(container) {
+  const cd = uiState.chatDraft;
+  const res = cd.lastResult;
+  const demoSample = `小周 2026-12-28 21:05
+今天去那家独立书店待了两小时，结果下雨没带伞哈哈
+我 2026-12-28 21:08
+哈哈那你后来怎么回去的呀，书店屋檐下避雨其实也挺有氛围的
+小周 2026-12-28 21:11
+刚好店里借了我一把透明伞，我顺手买了本短篇集。你这周工作忙不忙？
+我 2026-12-28 21:14
+这周还好，周三以后就轻松了。那本短篇集讲什么的，听起来挺适合冬天看
+小周 2026-12-28 21:18
+是关于几个城市普通人晚饭故事的，挺治愈！对了你周末有空的话，要不要一起去还伞顺便喝杯热拿铁？`;
+
+  const renderAnalysisResult = (r) => {
+    if (!r) return "";
+    const m = r.metrics;
+    const toneCls = m.verdictTone === "good" ? "tag-good" : m.verdictTone === "danger" ? "tag-danger" : "tag-caution";
+    const arcCls = m.arcTone === "good" ? "tag-good" : m.arcTone === "danger" ? "tag-danger" : "tag-caution";
+    const canSyncContact = !!(r.contactId && r.contactId !== "__partner__" && (appState.contacts || []).some((c) => c.id === r.contactId));
+    const replyItems = [
+      ["gentle", "温和自然版", r.suggestions.gentle, "var(--good)"],
+      ["playful", "轻松接梗版", r.suggestions.playful, "var(--accent)"],
+      ["boundary", "清晰边界版", r.suggestions.boundary, "var(--warm)"]
+    ];
+
+    return `
+      <section class="card stack-sm" id="chat-analysis-output">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;align-items:flex-start;">
+          <div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:4px;">
+              <span class="tag ${toneCls}">${escapeHtml(m.verdictLabel)}</span>
+              <span class="tag">${escapeHtml(r.formatLabel || "离线解析")}</span>
+              <span class="xs muted">已脱敏：手机/微信号与昵称自动隐藏</span>
+            </div>
+            <h3 class="serif" style="margin:0;font-size:18px;">${escapeHtml(r.title || "离线多轮聊天诊断报告")}</h3>
+          </div>
+          <span class="tag tag-accent mono">信号分 ${m.signalScore} / 5</span>
+        </div>
+
+        <div class="grid grid-4">
+          <div class="card-flat stack-sm" style="gap:3px;">
+            <span class="xs muted">轮次 / 字数占比</span>
+            <strong class="mono" style="font-size:15px;">我 ${m.turnsMe} : TA ${m.turnsTa}</strong>
+            <span class="xs secondary">字数我占 ${m.ratioMePct}%</span>
+          </div>
+          <div class="card-flat stack-sm" style="gap:3px;">
+            <span class="xs muted">提问互惠度</span>
+            <strong class="mono" style="font-size:15px;">我 ${m.qMe} 问 : TA ${m.qTa} 问</strong>
+            <span class="xs secondary">${escapeHtml(m.reciprocityLabel)}</span>
+          </div>
+          <div class="card-flat stack-sm" style="gap:3px;">
+            <span class="xs muted">前后段冷热走势</span>
+            <div><span class="tag ${arcCls}">${escapeHtml(m.arcLabel)}</span></div>
+            <span class="xs secondary">${escapeHtml(m.arcDetail)}</span>
+          </div>
+          <div class="card-flat stack-sm" style="gap:3px;">
+            <span class="xs muted">对称度判断</span>
+            <strong style="font-size:13.5px;">${escapeHtml(m.symmetryLabel)}</strong>
+            <span class="xs secondary">我 ${m.charsMe} 字 / TA ${m.charsTa} 字</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="row-between xs muted" style="margin-bottom:4px;">
+            <span>我方输出字数占比 ${m.ratioMePct}%</span>
+            <span>对方输出字数占比 ${100 - m.ratioMePct}%</span>
+          </div>
+          <div class="chat-ratio-track" role="img" aria-label="双方字数对称比">
+            <div class="chat-ratio-me" style="width:${m.ratioMePct}%"></div>
+            <div class="chat-ratio-ta" style="width:${100 - m.ratioMePct}%"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-3" style="gap:10px;">
+          <div class="card-flat stack-sm" style="gap:5px;">
+            <div class="xs" style="font-weight:700;color:var(--good);">绿灯积极信号 (${m.greenHits.length})</div>
+            ${m.greenHits.length ? `<ul class="xs secondary" style="margin:0;padding-left:16px;line-height:1.55;">${m.greenHits.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div class="xs muted">暂未扫出强绿灯，建议看后续 1–2 周兑现率。</div>`}
+          </div>
+          <div class="card-flat stack-sm" style="gap:5px;">
+            <div class="xs" style="font-weight:700;color:var(--caution);">黄灯观察提示 (${m.cautionHits.length})</div>
+            ${m.cautionHits.length ? `<ul class="xs secondary" style="margin:0;padding-left:16px;line-height:1.55;">${m.cautionHits.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div class="xs muted">未发现明显冷落或失衡敷衍倾向。</div>`}
+          </div>
+          <div class="card-flat stack-sm" style="gap:5px;">
+            <div class="xs" style="font-weight:700;color:var(--danger);">红灯警戒信号 (${m.redHits.length})</div>
+            ${m.redHits.length ? `<ul class="xs secondary" style="margin:0;padding-left:16px;line-height:1.55;">${m.redHits.map((x) => `<li>${escapeHtml(x)}</li>`).join("")}</ul>` : `<div class="xs muted">未检测到越界、贬损或施压信号。</div>`}
+          </div>
+        </div>
+
+        ${m.hooks.length ? `
+          <div class="note-strip stack-sm" style="gap:4px;">
+            <div class="xs" style="font-weight:700;color:var(--accent);">提取到的最近接话口（顺着具体细节聊，告别干聊）</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;">
+              ${m.hooks.map((h) => `<span class="tag sensitive-text">${escapeHtml(h)}</span>`).join("")}
+            </div>
+          </div>
+        ` : ""}
+
+        <div class="stack-sm" style="gap:8px;">
+          <div class="xs" style="font-weight:700;">三版下一步接话建议（可直接复制或送去发前 15 秒安检）</div>
+          <div class="grid grid-3">
+            ${replyItems.map(([key, lbl, txt, color]) => `
+              <div class="card-flat stack-sm" style="gap:6px;justify-content:space-between;">
+                <div class="stack-sm" style="gap:4px;">
+                  <div class="xs" style="font-weight:700;color:${color};">${lbl}</div>
+                  <div class="small" style="line-height:1.6;">${escapeHtml(txt)}</div>
+                </div>
+                <div class="row" style="gap:5px;flex-wrap:wrap;">
+                  <button class="btn btn-sm btn-ghost" data-ca-copy="${key}" type="button">复制</button>
+                  <button class="btn btn-sm" data-ca-lint="${key}" type="button">送去发前安检</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <details>
+          <summary class="xs muted" style="cursor:pointer;font-weight:600;">查看脱敏对话预览（共 ${(r.turns || []).length} 轮，默认隐藏隐私信息）</summary>
+          <div class="stack-sm" style="margin-top:8px;gap:6px;max-height:240px;overflow:auto;">
+            ${(r.turns || []).map((t) => `
+              <div class="chat-bubble-row ${t.role === "me" ? "chat-bubble-me" : "chat-bubble-ta"}">
+                <div class="chat-bubble">
+                  <div class="xs muted" style="margin-bottom:2px;">${t.role === "me" ? "我" : "对方"}</div>
+                  <div class="small sensitive-text" style="line-height:1.5;">${escapeHtml(t.text)}</div>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </details>
+
+        <div class="card-flat stack-sm" style="gap:8px;">
+          <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+            <div class="xs" style="font-weight:700;">AI 深度剖析增强（默认仅发送脱敏稿）</div>
+            <div class="row" style="gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" id="btn-ca-ai-run" type="button">${AIEngine.isReady() ? "直接调用 AI 深度剖析" : "先配置 API Key"}</button>
+              <button class="btn btn-sm" id="btn-ca-copy-prompt" type="button">离线：复制脱敏分析 Prompt</button>
+            </div>
+          </div>
+          <div id="ca-ai-result" class="small secondary" style="white-space:pre-wrap;line-height:1.65;${r.aiAnalysis ? "" : "display:none;"}">${escapeHtml(r.aiAnalysis || "")}</div>
+          <details>
+            <summary class="xs muted" style="cursor:pointer;">外部 AI 回复粘贴回填（离线用户可用）</summary>
+            <div class="stack-sm" style="margin-top:6px;gap:6px;">
+              <textarea id="ca-ai-paste" aria-label="粘贴外部 AI 聊天剖析结果" style="min-height:76px;" placeholder="把其他 AI 返回的剖析文字贴在这里保存…">${escapeHtml(r.aiAnalysis || "")}</textarea>
+              <button class="btn btn-sm" id="btn-ca-save-paste" type="button" style="align-self:flex-start;">保存 AI 剖析文字</button>
+            </div>
+          </details>
+        </div>
+
+        <div class="row" style="gap:8px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--border);">
+          <button class="btn btn-sm btn-primary" id="btn-ca-save" type="button">${r.savedId ? "更新剖析档案" : "保存剖析档案"}</button>
+          ${canSyncContact ? `<button class="btn btn-sm" id="btn-ca-sync-trend" type="button">${r.syncedTrend ? "已写入对象趋势图（可再记一次）" : "一键写入对象趋势图"}</button>` : ""}
+          <button class="btn btn-sm" id="btn-ca-to-review" type="button">带入深度复盘草稿</button>
+        </div>
+      </section>
+    `;
+  };
+
+  const history = Array.isArray(appState.chatAnalyses) ? appState.chatAnalyses : [];
+
+  container.innerHTML = `
+    <div class="stack">
+      <section class="card stack-sm">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title" style="margin:0;">粘贴多轮聊天记录（纯本地离线解析）</h2>
+            <p class="xs muted" style="margin:2px 0 0;">自动识别微信复制格式（昵称 时间 + 换行正文）或「我:/TA:」格式；默认隐藏昵称、手机号与微信号。</p>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-ghost" id="btn-ca-demo" type="button">填入示范聊天</button>
+            <button class="btn btn-sm btn-ghost" id="btn-ca-clear" type="button">清空</button>
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="ca-contact">关联对象 / 伴侣</label>
+            <select id="ca-contact">${getDailyTargetOptionsHtml(cd.contactId)}</select>
+          </div>
+          <div class="field">
+            <label for="ca-stage">当前关系阶段</label>
+            <select id="ca-stage">
+              ${["S1", "S2", "S3", "S4", "S5"].map((st) => `<option value="${st}" ${cd.stage === st ? "selected" : ""}>${st} · ${escapeHtml(getStageById(st).name)}</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="ca-title">本次剖析标题（可选）</label>
+            <input id="ca-title" type="text" value="${escapeHtml(cd.title || "")}" placeholder="例如：周二晚聊书店与周末邀约" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="chat-raw-input">聊天原文粘贴区（支持微信多选合并复制 / 我:TA: 对话）</label>
+          <textarea id="chat-raw-input" style="min-height:132px;" placeholder="示例：\n小周 2026-12-28 21:05\n今天去了家很安静的书店\n我 2026-12-28 21:08\n听起来好舒服，有什么推荐的吗？">${escapeHtml(cd.rawText || "")}</textarea>
+        </div>
+
+        <div class="row-between" style="gap:10px;flex-wrap:wrap;align-items:center;">
+          <div class="row" style="gap:12px;flex-wrap:wrap;">
+            <label style="display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-size:13px;">
+              <input type="checkbox" id="ca-mask" ${cd.maskSensitive !== false ? "checked" : ""} style="width:15px;height:15px;accent-color:var(--accent);" />
+              <span>默认自动脱敏（推荐）</span>
+            </label>
+            <button class="btn btn-sm" id="btn-ca-swap" type="button">一键互换「我 / 对方」${cd.swapRoles ? "（已互换）" : ""}</button>
+          </div>
+          <button class="btn btn-primary" id="btn-ca-analyze" type="button">立即离线解析</button>
+        </div>
+      </section>
+
+      <div id="ca-result-wrap">${renderAnalysisResult(res)}</div>
+
+      <section class="card stack-sm">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <h3 class="section-title" style="margin:0;">历史聊天剖析档案 (${history.length})</h3>
+          <span class="xs muted">已接入隐私遮蔽 (Alt+P) 与加密备份智能合并</span>
+        </div>
+        ${history.length ? `
+          <div class="grid grid-2">
+            ${history.map((item) => {
+              const vt = item.metrics?.verdictTone || "caution";
+              const tagCls = vt === "good" ? "tag-good" : vt === "danger" ? "tag-danger" : "tag-caution";
+              return `
+                <article class="card-flat stack-sm" style="gap:6px;">
+                  <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                    <div class="row" style="gap:5px;flex-wrap:wrap;">
+                      <span class="tag ${tagCls}">${escapeHtml(item.metrics?.verdictLabel || "已解析")}</span>
+                      <span class="tag">${escapeHtml(item.stage || "S2")}</span>
+                      ${item.syncedTrend ? `<span class="tag tag-accent">已同步趋势</span>` : ""}
+                    </div>
+                    <span class="xs muted mono">${escapeHtml(item.date || "")}</span>
+                  </div>
+                  <div class="small sensitive-text" style="font-weight:700;">${escapeHtml(item.title || "聊天剖析记录")}</div>
+                  <div class="xs muted">对象：${getTargetMaskedHtml(item.contactId, "未绑定")} · 字数我占 ${item.metrics?.ratioMePct ?? 50}% · 信号分 ${item.metrics?.signalScore ?? 3}/5</div>
+                  <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:4px;">
+                    <button class="btn btn-sm btn-primary" data-ca-load="${escapeHtml(item.id)}" type="button">载入查看</button>
+                    <button class="btn btn-sm btn-ghost" data-ca-del="${escapeHtml(item.id)}" type="button" style="color:var(--danger);">删除</button>
+                  </div>
+                </article>
+              `;
+            }).join("")}
+          </div>
+        ` : `<div class="xs muted">暂无已保存的聊天剖析记录。点击上方「填入示范聊天」或粘贴你的对话即可开始。</div>`}
+      </section>
+    </div>
+  `;
+
+  const syncDraftInputs = () => {
+    cd.contactId = container.querySelector("#ca-contact").value;
+    cd.stage = container.querySelector("#ca-stage").value;
+    cd.title = container.querySelector("#ca-title").value.trim();
+    cd.rawText = container.querySelector("#chat-raw-input").value;
+    cd.maskSensitive = container.querySelector("#ca-mask").checked;
+  };
+
+  const runAnalysis = (keepAi = false) => {
+    syncDraftInputs();
+    if (!cd.rawText.trim()) {
+      showToast("请先粘贴聊天记录", "warm");
+      return;
+    }
+    const prevAi = keepAi && cd.lastResult?.aiAnalysis ? cd.lastResult.aiAnalysis : "";
+    const prevSavedId = cd.lastResult?.savedId || cd.editingId || "";
+    const parsed = analyzeChatTranscript(cd.rawText, {
+      swapRoles: !!cd.swapRoles,
+      stage: cd.stage,
+      maskSensitive: cd.maskSensitive !== false,
+      partnerAlias: "对方"
+    });
+    cd.lastResult = {
+      ...parsed,
+      savedId: prevSavedId,
+      title: cd.title || `${todayStr()} · ${cd.stage} 聊天剖析`,
+      contactId: cd.contactId,
+      stage: cd.stage,
+      aiAnalysis: prevAi,
+      syncedTrend: false
+    };
+    renderDailyChatTab(container);
+    container.querySelector("#chat-analysis-output")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+
+  container.querySelector("#ca-contact").addEventListener("change", syncDraftInputs);
+  container.querySelector("#ca-stage").addEventListener("change", syncDraftInputs);
+  container.querySelector("#ca-title").addEventListener("input", syncDraftInputs);
+  container.querySelector("#chat-raw-input").addEventListener("input", syncDraftInputs);
+  container.querySelector("#ca-mask").addEventListener("change", syncDraftInputs);
+
+  container.querySelector("#btn-ca-demo").addEventListener("click", () => {
+    cd.rawText = demoSample;
+    cd.title = "周日晚聊书店与周末邀约（示范）";
+    cd.stage = "S2";
+    cd.swapRoles = false;
+    cd.editingId = null;
+    if ((appState.contacts || []).length) cd.contactId = appState.contacts[0].id;
+    renderDailyChatTab(container);
+    runAnalysis(false);
+  });
+
+  container.querySelector("#btn-ca-clear").addEventListener("click", () => {
+    cd.rawText = "";
+    cd.title = "";
+    cd.swapRoles = false;
+    cd.lastResult = null;
+    cd.editingId = null;
+    renderDailyChatTab(container);
+  });
+
+  container.querySelector("#btn-ca-swap").addEventListener("click", () => {
+    cd.swapRoles = !cd.swapRoles;
+    if (container.querySelector("#chat-raw-input").value.trim()) runAnalysis(true);
+    else renderDailyChatTab(container);
+  });
+
+  container.querySelector("#btn-ca-analyze").addEventListener("click", () => runAnalysis(false));
+
+  // Output handlers
+  if (cd.lastResult) {
+    const r = cd.lastResult;
+    container.querySelectorAll("[data-ca-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = r.suggestions?.[btn.dataset.caCopy];
+        if (txt) copyToClipboard(txt, "已复制接话建议");
+      });
+    });
+    container.querySelectorAll("[data-ca-lint]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const txt = r.suggestions?.[btn.dataset.caLint] || "";
+        const lastTa = (r.turns || []).filter((t) => t.role === "ta").pop();
+        uiState.lintState.stage = r.stage || "S2";
+        uiState.lintState.replyTo = lastTa ? lastTa.text : "";
+        uiState.lintState.draft = txt;
+        navigate("practice", { practiceTab: "prep", prepTab: "lint" });
+        showToast("已带入「发前 15 秒安检」，可继续微调口吻", "good");
+      });
+    });
+
+    container.querySelector("#btn-ca-copy-prompt")?.addEventListener("click", () => {
+      copyToClipboard(AIEngine.buildChatAnalysisPrompt(r), "已复制脱敏分析 Prompt");
+    });
+
+    container.querySelector("#btn-ca-ai-run")?.addEventListener("click", async () => {
+      if (!AIEngine.isReady()) { openAIModal("settings"); return; }
+      const btn = container.querySelector("#btn-ca-ai-run");
+      const outEl = container.querySelector("#ca-ai-result");
+      btn.disabled = true;
+      btn.textContent = "剖析中…";
+      if (outEl) { outEl.style.display = "block"; outEl.textContent = "正在调用 AI 进行脱敏深度剖析…"; }
+      try {
+        const reply = await AIEngine.chat([
+          { role: "system", content: AIEngine.systemPrompt() },
+          { role: "user", content: AIEngine.buildChatAnalysisPrompt(r) }
+        ]);
+        r.aiAnalysis = reply;
+        if (outEl) outEl.textContent = reply;
+        const pasteEl = container.querySelector("#ca-ai-paste");
+        if (pasteEl) pasteEl.value = reply;
+        showToast("AI 深度剖析完成", "good");
+      } catch (err) {
+        if (outEl) outEl.textContent = `调用失败：${err.message || "网络或配置异常"}`;
+        showToast("AI 调用失败，可改用离线复制 Prompt", "danger");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "直接调用 AI 深度剖析";
+      }
+    });
+
+    container.querySelector("#btn-ca-save-paste")?.addEventListener("click", () => {
+      const txt = container.querySelector("#ca-ai-paste").value.trim();
+      r.aiAnalysis = txt;
+      const outEl = container.querySelector("#ca-ai-result");
+      if (outEl) { outEl.style.display = txt ? "block" : "none"; outEl.textContent = txt; }
+      showToast("已暂存 AI 剖析文字，点击「保存剖析档案」即可持久化", "good");
+    });
+
+    const saveRecord = () => {
+      appState.chatAnalyses = Array.isArray(appState.chatAnalyses) ? appState.chatAnalyses : [];
+      const recId = r.savedId || uid("ca");
+      const record = normalizeChatAnalysis({
+        id: recId,
+        date: todayStr(),
+        title: container.querySelector("#ca-title").value.trim() || r.title || `${todayStr()} 聊天剖析`,
+        contactId: container.querySelector("#ca-contact").value || r.contactId || "",
+        stage: container.querySelector("#ca-stage").value || r.stage || "S2",
+        rawMasked: r.rawMasked,
+        formatLabel: r.formatLabel,
+        turns: r.turns,
+        swapped: !!cd.swapRoles,
+        metrics: r.metrics,
+        suggestions: r.suggestions,
+        aiAnalysis: r.aiAnalysis || "",
+        syncedTrend: !!r.syncedTrend,
+        updatedAt: todayStr()
+      });
+      const existingIdx = appState.chatAnalyses.findIndex((x) => x.id === recId);
+      if (existingIdx >= 0) appState.chatAnalyses[existingIdx] = record;
+      else appState.chatAnalyses.unshift(record);
+      r.savedId = recId;
+      cd.editingId = recId;
+      Store.save();
+      showToast(existingIdx >= 0 ? "已更新聊天剖析档案" : "已保存到聊天剖析档案", "good");
+      renderDailyChatTab(container);
+      return record;
+    };
+
+    container.querySelector("#btn-ca-save")?.addEventListener("click", saveRecord);
+
+    container.querySelector("#btn-ca-sync-trend")?.addEventListener("click", () => {
+      const targetId = container.querySelector("#ca-contact").value || r.contactId;
+      const contact = (appState.contacts || []).find((c) => c.id === targetId);
+      if (!contact) { showToast("请先关联一位探索期对象", "warm"); return; }
+      const initScore = Math.max(1, Math.min(5, Math.round(1 + ((100 - r.metrics.ratioMePct) / 100) * 4.2)));
+      const energyScore = r.metrics.signalScore;
+      contact.trendLogs = Array.isArray(contact.trendLogs) ? contact.trendLogs : [];
+      contact.trendLogs.push({
+        id: uid("tr"),
+        date: todayStr(),
+        initiative: initScore,
+        energy: energyScore,
+        note: `[聊天解析] ${r.metrics.verdictLabel}（我占 ${r.metrics.ratioMePct}%，${r.metrics.arcLabel}）`
+      });
+      contact.trendLogs.sort((a, b) => a.date.localeCompare(b.date));
+      contact.updatedAt = todayStr();
+      r.syncedTrend = true;
+      Store.save();
+      showToast(`已写入 ${contact.name || "对象"} 的能量趋势图`, "good");
+      renderDailyChatTab(container);
+    });
+
+    container.querySelector("#btn-ca-to-review")?.addEventListener("click", () => {
+      const lastTa = (r.turns || []).filter((t) => t.role === "ta").slice(-1)[0]?.text || "";
+      uiState.reviewEditId = null;
+      appState.ui.activeReviewDraft = {
+        contactId: r.contactId && r.contactId !== "__partner__" ? r.contactId : "",
+        mode: "deep",
+        type: "线上聊天",
+        title: `聊天复盘：${r.title || "多轮互动"}`,
+        facts: `对话共 ${r.metrics.turnsMe + r.metrics.turnsTa} 轮（我 ${r.metrics.charsMe} 字 / TA ${r.metrics.charsTa} 字，走势：${r.metrics.arcLabel}）。最近一句：${lastTa}`,
+        nextExperiment: "按「温和/轻松/边界」选一版自然回应，并继续观察对方未来 3–5 天的真实兑现。"
+      };
+      navigate("review", { reviewTab: "new", reviewMode: "deep" });
+    });
+  }
+
+  container.querySelectorAll("[data-ca-load]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const item = (appState.chatAnalyses || []).find((x) => x.id === btn.dataset.caLoad);
+      if (!item) return;
+      cd.contactId = item.contactId || "";
+      cd.stage = item.stage || "S2";
+      cd.title = item.title || "";
+      cd.rawText = item.rawMasked || "";
+      cd.swapRoles = false;
+      cd.maskSensitive = true;
+      cd.editingId = item.id;
+      cd.lastResult = { ...item, savedId: item.id };
+      renderDailyChatTab(container);
+      container.querySelector("#chat-analysis-output")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+
+  container.querySelectorAll("[data-ca-del]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const ok = await showConfirmModal({ title: "删除聊天剖析档案", message: "确认删除这条脱敏聊天剖析记录吗？", confirmText: "删除", danger: true });
+      if (!ok) return;
+      appState.chatAnalyses = (appState.chatAnalyses || []).filter((x) => x.id !== btn.dataset.caDel);
+      if (cd.lastResult?.savedId === btn.dataset.caDel) cd.lastResult = null;
+      Store.save();
+      renderDailyWorkspace(document.getElementById("main-content"));
+      showToast("已删除剖析记录");
+    });
+  });
+}
+
+function renderDailyDateTab(container) {
+  const allPlansFlat = [];
+  Object.entries(DATE_PLANS).forEach(([stageKey, obj]) => {
+    (obj.plans || []).forEach((pl, idx) => {
+      allPlansFlat.push({ key: `${stageKey}:${idx}`, stage: stageKey, label: obj.label, plan: pl });
+    });
+  });
+
+  // Ensure draft exists when form open
+  if (uiState.dateFormOpen && !uiState.dateDraft) {
+    const firstPlan = DATE_PLANS.first.plans[0];
+    uiState.dateDraft = {
+      id: "",
+      date: todayStr(),
+      time: "15:00",
+      targetVal: (appState.contacts || [])[0]?.id || "",
+      stage: "first",
+      planTitle: firstPlan.title,
+      location: "",
+      duration: firstPlan.duration,
+      budget: firstPlan.budget,
+      timeline: firstPlan.timeline,
+      icebreaker: firstPlan.icebreaker,
+      exitLine: firstPlan.exit,
+      backupPlan: firstPlan.backup,
+      pocketTopics: TOPIC_BANK.icebreak.items.slice(0, 3)
+    };
+  }
+
+  const filter = uiState.dateFilter || "ALL";
+  const cards = (appState.dateCards || []).filter((dc) => {
+    if (filter === "planned") return dc.status !== "scored";
+    if (filter === "scored") return dc.status === "scored";
+    return true;
+  });
+
+  const renderFormHtml = () => {
+    if (!uiState.dateFormOpen || !uiState.dateDraft) return "";
+    const dd = uiState.dateDraft;
+    const tLvl = uiState.dateTopicLevel || "icebreak";
+    const tBank = TOPIC_BANK[tLvl] || TOPIC_BANK.icebreak;
+    const tq = (uiState.dateTopicSearch || "").trim().toLowerCase();
+    const tFiltered = tq ? tBank.items.filter((x) => `${x.q} ${x.followUp}`.toLowerCase().includes(tq)) : tBank.items;
+    const pickedSet = new Set((dd.pocketTopics || []).map((t) => t.q));
+
+    return `
+      <section class="card stack-sm" id="date-card-form">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <h2 class="section-title" style="margin:0;">${dd.id ? "编辑约会随身卡" : "新建约会随身卡"}</h2>
+          <button class="btn btn-sm btn-ghost" id="btn-dc-cancel" type="button">收起</button>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="dc-target">约会对象</label>
+            <select id="dc-target">${getDailyTargetOptionsHtml(dd.targetVal)}</select>
+          </div>
+          <div class="field">
+            <label for="dc-date">约会日期</label>
+            <input id="dc-date" type="date" value="${escapeHtml(dd.date || todayStr())}" />
+          </div>
+          <div class="field">
+            <label for="dc-time">见面时间</label>
+            <input id="dc-time" type="time" value="${escapeHtml(dd.time || "15:00")}" />
+          </div>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="dc-preset">快速套用 21 套低压力方案（选填）</label>
+            <select id="dc-preset">
+              <option value="">-- 选择方案自动填充动线 / 破冰 / Plan B --</option>
+              ${allPlansFlat.map((it) => `<option value="${it.key}">${escapeHtml(it.label)} · ${escapeHtml(it.plan.title)}（${escapeHtml(it.plan.budget)}）</option>`).join("")}
+            </select>
+          </div>
+          <div class="field">
+            <label for="dc-location">见面地点 / 集合点</label>
+            <input id="dc-location" type="text" value="${escapeHtml(dd.location || "")}" placeholder="例如：市图书馆旁静谧咖啡店" />
+          </div>
+        </div>
+
+        <div class="grid grid-3">
+          <div class="field">
+            <label for="dc-title">约会主题名称</label>
+            <input id="dc-title" type="text" value="${escapeHtml(dd.planTitle || "")}" placeholder="例如：安静咖啡 + 独立书店轻漫步" />
+          </div>
+          <div class="field">
+            <label for="dc-duration">预计时长</label>
+            <input id="dc-duration" type="text" value="${escapeHtml(dd.duration || "")}" placeholder="如：1.5–2 小时" />
+          </div>
+          <div class="field">
+            <label for="dc-budget">参考预算</label>
+            <input id="dc-budget" type="text" value="${escapeHtml(dd.budget || "")}" placeholder="如：¥60–120" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dc-timeline">动线与节奏安排</label>
+          <textarea id="dc-timeline" style="min-height:60px;">${escapeHtml(dd.timeline || "")}</textarea>
+        </div>
+
+        <div class="grid grid-2">
+          <div class="field">
+            <label for="dc-ice">开场破冰锚点</label>
+            <textarea id="dc-ice" style="min-height:60px;">${escapeHtml(dd.icebreaker || "")}</textarea>
+          </div>
+          <div class="field">
+            <label for="dc-exit">体面收尾 / 脱身参考句</label>
+            <textarea id="dc-exit" style="min-height:60px;">${escapeHtml(dd.exitLine || "")}</textarea>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="dc-backup">Plan B 备选方案（防排队/下雨/冷场）</label>
+          <input id="dc-backup" type="text" value="${escapeHtml(dd.backupPlan || "")}" />
+        </div>
+
+        <div class="card-flat stack-sm" style="gap:8px;">
+          <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong class="small">挑选口袋备用话题（已选 ${(dd.pocketTopics || []).length} / 6 张，建议 3–6 张）</strong>
+              <div class="xs muted">约中打开口袋视图可一键展开顺聊追问与自我分享示范。</div>
+            </div>
+            <button class="btn btn-sm" id="btn-dc-rand-topics" type="button">随机挑 4 张</button>
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;align-items:center;">
+            ${Object.entries(TOPIC_BANK).map(([k, v]) => `
+              <button class="chip-select ${tLvl === k ? "selected" : ""}" data-dc-tlvl="${k}" type="button">${escapeHtml(v.label)}</button>
+            `).join("")}
+            <input id="dc-topic-search" type="text" value="${escapeHtml(uiState.dateTopicSearch || "")}" placeholder="搜话题关键词…" aria-label="搜索约会口袋话题" style="flex:1;min-width:140px;" />
+          </div>
+          <div class="row" style="gap:6px;flex-wrap:wrap;max-height:160px;overflow:auto;">
+            ${tFiltered.slice(0, 20).map((tp, idx) => {
+              const on = pickedSet.has(tp.q);
+              return `<button class="chip-select ${on ? "selected" : ""}" data-dc-tp="${idx}" type="button" style="text-align:left;white-space:normal;line-height:1.4;">${on ? "✓ " : "+ "}${escapeHtml(tp.q)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btn-dc-save" type="button">${dd.id ? "保存修改" : "保存约会随身卡"}</button>
+          <button class="btn btn-ghost" id="btn-dc-cancel-b" type="button">取消</button>
+        </div>
+      </section>
+    `;
+  };
+
+  container.innerHTML = `
+    <div class="stack">
+      <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+        <div class="row" style="gap:6px;flex-wrap:wrap;">
+          <button class="chip-select ${filter === "ALL" ? "selected" : ""}" data-dc-filter="ALL" type="button">全部 (${(appState.dateCards || []).length})</button>
+          <button class="chip-select ${filter === "planned" ? "selected" : ""}" data-dc-filter="planned" type="button">待赴约 (${(appState.dateCards || []).filter((x) => x.status !== "scored").length})</button>
+          <button class="chip-select ${filter === "scored" ? "selected" : ""}" data-dc-filter="scored" type="button">已打分 (${(appState.dateCards || []).filter((x) => x.status === "scored").length})</button>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btn-dc-new" type="button">+ 新建约会卡片</button>
+      </div>
+
+      ${renderFormHtml()}
+
+      ${cards.length ? `
+        <div class="grid grid-2">
+          ${cards.map((card) => {
+            const doneChk = DATE_PRE_CHECKLIST_ITEMS.filter((it) => card.checklist?.[it.id]).length;
+            const sc = card.scorecard;
+            const scAvg = sc ? ((Number(sc.comfort) + Number(sc.respect) + Number(sc.energy) + Number(sc.authenticity)) / 4).toFixed(1) : null;
+            return `
+              <article class="card stack-sm" data-date-card="${escapeHtml(card.id)}">
+                <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                  <div class="row" style="gap:6px;flex-wrap:wrap;">
+                    <span class="tag ${sc ? "tag-good" : "tag-accent"}">${sc ? `已打分 · ${scAvg}/5` : "待赴约"}</span>
+                    <span class="tag">${card.targetType === "partner" ? "伴侣模式" : "探索期"}</span>
+                    ${card.syncedTarget ? `<span class="tag tag-good">已同步档案</span>` : ""}
+                  </div>
+                  <span class="xs muted mono">${escapeHtml(card.date || "")} ${escapeHtml(card.time || "")}</span>
+                </div>
+                <div>
+                  <h3 class="serif" style="margin:0;font-size:18px;">${escapeHtml(card.planTitle || "约会计划")}</h3>
+                  <div class="xs secondary" style="margin-top:3px;">对象：${getTargetMaskedHtml(card.contactId || (card.targetType === "partner" ? "__partner__" : ""), card.targetLabel || "未绑定")} · 地点：<span class="sensitive-text">${escapeHtml(card.location || "待定")}</span></div>
+                  <div class="xs muted" style="margin-top:2px;">${escapeHtml(card.duration || "")}${card.budget ? ` · ${escapeHtml(card.budget)}` : ""} · 口袋话题 ${(card.pocketTopics || []).length} 张 · 行前准备 ${doneChk}/6</div>
+                </div>
+                ${card.backupPlan ? `<div class="note-strip xs"><strong>Plan B：</strong>${escapeHtml(card.backupPlan)}</div>` : ""}
+                ${sc ? `
+                  <div class="card-flat stack-sm" style="gap:4px;">
+                    <div class="xs mono">舒适 ${sc.comfort} · 边界 ${sc.respect} · 能量 ${sc.energy} · 真实 ${sc.authenticity}</div>
+                    ${sc.greenNote ? `<div class="xs" style="color:var(--good);">绿灯：${escapeHtml(sc.greenNote)}</div>` : ""}
+                    ${sc.redNote ? `<div class="xs" style="color:var(--danger);">留意：${escapeHtml(sc.redNote)}</div>` : ""}
+                  </div>
+                ` : `
+                  <details>
+                    <summary class="xs muted" style="cursor:pointer;font-weight:600;">展开行前 6 项准备清单（${doneChk}/6）</summary>
+                    <div class="stack-sm" style="margin-top:6px;gap:5px;">
+                      ${DATE_PRE_CHECKLIST_ITEMS.map((it) => {
+                        const on = !!card.checklist?.[it.id];
+                        return `
+                          <label class="checkbox-row ${on ? "done" : ""}" style="padding:7px 9px;">
+                            <input type="checkbox" data-dc-chk="${escapeHtml(card.id)}" data-dc-chki="${it.id}" ${on ? "checked" : ""} />
+                            <span class="xs chk-title">${escapeHtml(it.text)}</span>
+                          </label>
+                        `;
+                      }).join("")}
+                    </div>
+                  </details>
+                `}
+                <div class="row" style="gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:6px;border-top:1px solid var(--border);">
+                  <button class="btn btn-sm btn-primary" data-dc-pocket="${escapeHtml(card.id)}" type="button">打开约中口袋视图</button>
+                  <button class="btn btn-sm" data-dc-score="${escapeHtml(card.id)}" type="button">${sc ? "查看/更新打分" : "约后 3 分钟打分"}</button>
+                  <button class="btn btn-sm btn-ghost" data-dc-edit="${escapeHtml(card.id)}" type="button">编辑</button>
+                  <button class="btn btn-sm btn-ghost" data-dc-del="${escapeHtml(card.id)}" type="button" style="color:var(--danger);">删除</button>
+                </div>
+              </article>
+            `;
+          }).join("")}
+        </div>
+      ` : `<section class="card small muted" style="text-align:center;padding:28px;">当前筛选下暂无约会卡片。点击右上角「+ 新建约会卡片」，或从「演练与话术库 → 21 套约会方案」一键导入。</section>`}
+    </div>
+  `;
+
+  container.querySelectorAll("[data-dc-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      uiState.dateFilter = btn.dataset.dcFilter;
+      renderDailyDateTab(container);
+    });
+  });
+
+  container.querySelector("#btn-dc-new").addEventListener("click", () => {
+    uiState.dateDraft = null;
+    uiState.dateFormOpen = true;
+    renderDailyDateTab(container);
+  });
+
+  if (uiState.dateFormOpen && uiState.dateDraft) {
+    const dd = uiState.dateDraft;
+    const syncForm = () => {
+      dd.targetVal = container.querySelector("#dc-target").value;
+      dd.date = container.querySelector("#dc-date").value;
+      dd.time = container.querySelector("#dc-time").value;
+      dd.location = container.querySelector("#dc-location").value;
+      dd.planTitle = container.querySelector("#dc-title").value;
+      dd.duration = container.querySelector("#dc-duration").value;
+      dd.budget = container.querySelector("#dc-budget").value;
+      dd.timeline = container.querySelector("#dc-timeline").value;
+      dd.icebreaker = container.querySelector("#dc-ice").value;
+      dd.exitLine = container.querySelector("#dc-exit").value;
+      dd.backupPlan = container.querySelector("#dc-backup").value;
+    };
+
+    const closeForm = () => {
+      uiState.dateFormOpen = false;
+      uiState.dateDraft = null;
+      renderDailyDateTab(container);
+    };
+    container.querySelector("#btn-dc-cancel").addEventListener("click", closeForm);
+    container.querySelector("#btn-dc-cancel-b").addEventListener("click", closeForm);
+
+    ["#dc-target", "#dc-date", "#dc-time", "#dc-location", "#dc-title", "#dc-duration", "#dc-budget", "#dc-timeline", "#dc-ice", "#dc-exit", "#dc-backup"].forEach((sel) => {
+      container.querySelector(sel)?.addEventListener("input", syncForm);
+      container.querySelector(sel)?.addEventListener("change", syncForm);
+    });
+
+    container.querySelector("#dc-preset").addEventListener("change", (e) => {
+      syncForm();
+      const found = allPlansFlat.find((x) => x.key === e.target.value);
+      if (!found) return;
+      dd.stage = found.stage;
+      dd.planTitle = found.plan.title;
+      dd.duration = found.plan.duration;
+      dd.budget = found.plan.budget;
+      dd.timeline = found.plan.timeline;
+      dd.icebreaker = found.plan.icebreaker;
+      dd.exitLine = found.plan.exit;
+      dd.backupPlan = found.plan.backup;
+      renderDailyDateTab(container);
+      showToast(`已填入方案：${found.plan.title}`, "good");
+    });
+
+    container.querySelectorAll("[data-dc-tlvl]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        syncForm();
+        uiState.dateTopicLevel = btn.dataset.dcTlvl;
+        renderDailyDateTab(container);
+      });
+    });
+
+    container.querySelector("#dc-topic-search").addEventListener("input", (e) => {
+      syncForm();
+      uiState.dateTopicSearch = e.target.value;
+      renderDailyDateTab(container);
+      const inp = container.querySelector("#dc-topic-search");
+      if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+    });
+
+    const tLvl = uiState.dateTopicLevel || "icebreak";
+    const tBank = TOPIC_BANK[tLvl] || TOPIC_BANK.icebreak;
+    const tq = (uiState.dateTopicSearch || "").trim().toLowerCase();
+    const tFiltered = (tq ? tBank.items.filter((x) => `${x.q} ${x.followUp}`.toLowerCase().includes(tq)) : tBank.items).slice(0, 20);
+
+    container.querySelectorAll("[data-dc-tp]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        syncForm();
+        const tp = tFiltered[Number(btn.dataset.dcTp)];
+        if (!tp) return;
+        dd.pocketTopics = Array.isArray(dd.pocketTopics) ? dd.pocketTopics : [];
+        const i = dd.pocketTopics.findIndex((x) => x.q === tp.q);
+        if (i >= 0) dd.pocketTopics.splice(i, 1);
+        else {
+          if (dd.pocketTopics.length >= 6) {
+            showToast("口袋话题最多精选 6 张，出门更轻松", "warm");
+            return;
+          }
+          dd.pocketTopics.push({ q: tp.q, followUp: tp.followUp, selfShare: tp.selfShare });
+        }
+        renderDailyDateTab(container);
+      });
+    });
+
+    container.querySelector("#btn-dc-rand-topics").addEventListener("click", () => {
+      syncForm();
+      const pool = tBank.items.slice().sort(() => Math.random() - 0.5).slice(0, 4);
+      dd.pocketTopics = pool.map((tp) => ({ q: tp.q, followUp: tp.followUp, selfShare: tp.selfShare }));
+      renderDailyDateTab(container);
+    });
+
+    container.querySelector("#btn-dc-save").addEventListener("click", () => {
+      syncForm();
+      if (!dd.planTitle.trim()) { showToast("请填写约会主题名称", "warm"); return; }
+      const isPartner = dd.targetVal === "__partner__";
+      const recId = dd.id || uid("dc");
+      const existing = (appState.dateCards || []).find((x) => x.id === recId);
+      const record = normalizeDateCard({
+        id: recId,
+        date: dd.date || todayStr(),
+        time: dd.time || "",
+        targetType: isPartner ? "partner" : (dd.targetVal ? "explore" : "custom"),
+        contactId: isPartner ? "" : (dd.targetVal || ""),
+        targetLabel: getTargetDisplayName(dd.targetVal),
+        stage: isPartner ? "partner" : (dd.stage || "first"),
+        planTitle: dd.planTitle.trim(),
+        location: dd.location.trim(),
+        duration: dd.duration.trim(),
+        budget: dd.budget.trim(),
+        timeline: dd.timeline.trim(),
+        icebreaker: dd.icebreaker.trim(),
+        exitLine: dd.exitLine.trim(),
+        backupPlan: dd.backupPlan.trim(),
+        pocketTopics: dd.pocketTopics || [],
+        checklist: existing?.checklist || {},
+        status: existing?.status || "planned",
+        scorecard: existing?.scorecard || null,
+        syncedTarget: !!existing?.syncedTarget,
+        updatedAt: todayStr()
+      });
+      appState.dateCards = Array.isArray(appState.dateCards) ? appState.dateCards : [];
+      const idx = appState.dateCards.findIndex((x) => x.id === recId);
+      if (idx >= 0) appState.dateCards[idx] = record;
+      else appState.dateCards.unshift(record);
+      Store.save();
+      uiState.dateFormOpen = false;
+      uiState.dateDraft = null;
+      showToast(idx >= 0 ? "已更新约会随身卡" : "已创建约会随身卡", "good");
+      renderDailyWorkspace(document.getElementById("main-content"));
+    });
+  }
+
+  container.querySelectorAll("[data-dc-chk]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const card = (appState.dateCards || []).find((x) => x.id === chk.dataset.dcChk);
+      if (!card) return;
+      card.checklist = card.checklist && typeof card.checklist === "object" ? card.checklist : {};
+      if (chk.checked) card.checklist[chk.dataset.dcChki] = true;
+      else delete card.checklist[chk.dataset.dcChki];
+      card.updatedAt = todayStr();
+      Store.save();
+      renderDailyDateTab(container);
+    });
+  });
+
+  container.querySelectorAll("[data-dc-pocket]").forEach((btn) => {
+    btn.addEventListener("click", () => openDatePocketModal(btn.dataset.dcPocket));
+  });
+  container.querySelectorAll("[data-dc-score]").forEach((btn) => {
+    btn.addEventListener("click", () => openDateScorecardModal(btn.dataset.dcScore));
+  });
+  container.querySelectorAll("[data-dc-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const card = (appState.dateCards || []).find((x) => x.id === btn.dataset.dcEdit);
+      if (!card) return;
+      uiState.dateDraft = {
+        id: card.id,
+        date: card.date,
+        time: card.time,
+        targetVal: card.targetType === "partner" ? "__partner__" : (card.contactId || ""),
+        stage: card.stage || "first",
+        planTitle: card.planTitle,
+        location: card.location,
+        duration: card.duration,
+        budget: card.budget,
+        timeline: card.timeline,
+        icebreaker: card.icebreaker,
+        exitLine: card.exitLine,
+        backupPlan: card.backupPlan,
+        pocketTopics: (card.pocketTopics || []).map((t) => ({ ...t }))
+      };
+      uiState.dateFormOpen = true;
+      renderDailyDateTab(container);
+      container.querySelector("#date-card-form")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  });
+  container.querySelectorAll("[data-dc-del]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const ok = await showConfirmModal({ title: "删除约会卡片", message: "确认删除这张约会卡片及其打分记录吗？", confirmText: "删除", danger: true });
+      if (!ok) return;
+      appState.dateCards = (appState.dateCards || []).filter((x) => x.id !== btn.dataset.dcDel);
+      Store.save();
+      renderDailyWorkspace(document.getElementById("main-content"));
+      showToast("已删除约会卡片");
+    });
+  });
+}
+
+function openDatePocketModal(cardId) {
+  const card = (appState.dateCards || []).find((x) => x.id === cardId);
+  if (!card) return;
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <div class="xs muted">约中极简口袋视图 · 放心单手速查</div>
+        <h2 class="serif" style="margin:2px 0 0;">${escapeHtml(card.planTitle)}</h2>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <div class="modal-body stack-sm">
+      <div class="date-pocket-hero stack-sm" style="gap:6px;">
+        <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+          <span class="tag tag-accent">${escapeHtml(card.date || "")} ${escapeHtml(card.time || "")}</span>
+          <span class="tag">${escapeHtml(card.duration || "")} · ${escapeHtml(card.budget || "")}</span>
+        </div>
+        <div class="small"><strong>对象：</strong>${getTargetMaskedHtml(card.contactId || (card.targetType === "partner" ? "__partner__" : ""), card.targetLabel || "未绑定")}</div>
+        <div class="small"><strong>地点：</strong><span class="sensitive-text">${escapeHtml(card.location || "待定")}</span></div>
+        ${card.backupPlan ? `<div class="xs secondary"><strong>Plan B：</strong>${escapeHtml(card.backupPlan)}</div>` : ""}
+      </div>
+
+      ${card.icebreaker ? `
+        <div class="card-flat row-between" style="gap:8px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:180px;">
+            <div class="xs" style="color:var(--accent);font-weight:700;margin-bottom:3px;">开场破冰锚点</div>
+            <div style="font-size:15px;line-height:1.6;">${escapeHtml(card.icebreaker)}</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="btn-dp-copy-ice" type="button">复制</button>
+        </div>
+      ` : ""}
+
+      <div class="stack-sm" style="gap:8px;">
+        <div class="xs muted" style="font-weight:700;">口袋备用话题（点击展开顺聊追问与自我分享）</div>
+        ${(card.pocketTopics || []).length ? card.pocketTopics.map((tp, idx) => `
+          <details class="card-flat" ${idx === 0 ? "open" : ""}>
+            <summary style="cursor:pointer;font-size:15px;font-weight:600;line-height:1.5;color:var(--text-main);">${idx + 1}. ${escapeHtml(tp.q)}</summary>
+            <div class="stack-sm" style="margin-top:8px;gap:5px;">
+              <div class="xs" style="color:var(--accent);"><strong>追问：</strong>${escapeHtml(tp.followUp || "")}</div>
+              <div class="xs secondary"><strong>自我分享：</strong>${escapeHtml(tp.selfShare || "")}</div>
+            </div>
+          </details>
+        `).join("") : `<div class="xs muted">还没有挑选备用话题，可在卡片「编辑」中加入 3–6 张。</div>`}
+      </div>
+
+      ${card.exitLine ? `
+        <div class="note-strip warm row-between" style="gap:8px;align-items:flex-start;flex-wrap:wrap;">
+          <div style="flex:1;min-width:180px;">
+            <div class="xs" style="color:var(--warm);font-weight:700;margin-bottom:3px;">体面收尾 / 脱身参考句</div>
+            <div style="font-size:14.5px;line-height:1.6;">${escapeHtml(card.exitLine)}</div>
+          </div>
+          <button class="btn btn-sm btn-ghost" id="btn-dp-copy-exit" type="button">复制</button>
+        </div>
+      ` : ""}
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-sm btn-ghost" id="btn-dp-sos" type="button" style="color:var(--warm);margin-right:auto;">紧张？60 秒呼吸</button>
+      <button class="btn btn-primary btn-sm" id="btn-dp-go-score" type="button">约会结束 → 3 分钟打分</button>
+    </div>
+    `,
+    "md",
+    (root) => {
+      root.querySelector("#btn-dp-copy-ice")?.addEventListener("click", () => copyToClipboard(card.icebreaker, "已复制破冰锚点"));
+      root.querySelector("#btn-dp-copy-exit")?.addEventListener("click", () => copyToClipboard(card.exitLine, "已复制体面收尾句"));
+      root.querySelector("#btn-dp-sos")?.addEventListener("click", () => { closeModal(); openSOSModal(); });
+      root.querySelector("#btn-dp-go-score")?.addEventListener("click", () => { closeModal(); openDateScorecardModal(card.id); });
+    }
+  );
+}
+
+function openDateScorecardModal(cardId) {
+  const card = (appState.dateCards || []).find((x) => x.id === cardId);
+  if (!card) return;
+  const sc = card.scorecard || { comfort: 4, respect: 4, energy: 4, authenticity: 4, greenNote: "", redNote: "", nextTweak: "" };
+  const targetVal = card.targetType === "partner" ? "__partner__" : (card.contactId || "");
+  const hasExplore = !!(card.contactId && (appState.contacts || []).some((c) => c.id === card.contactId));
+  const isPartner = card.targetType === "partner";
+
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div style="min-width:0;">
+        <h2 class="serif" style="margin:0;">约后 3 分钟真实打分卡</h2>
+        <div class="xs muted">${escapeHtml(card.planTitle)} · 用事实体感取代过度脑补</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <form id="ds-form" style="display:flex;flex-direction:column;min-height:0;flex:1;overflow:hidden;">
+      <div class="modal-body stack-sm">
+        ${[
+          ["comfort", "相处舒适度（不紧张、不刻意讨好）"],
+          ["respect", "尊重与边界感（守时、听得进你的话）"],
+          ["energy", "互动后能量感（充电 vs 掏空）"],
+          ["authenticity", "真实自然度（言行一致、无表演感）"]
+        ].map(([k, lab]) => `
+          <div>
+            <div class="row-between xs"><span>${lab}（1–5）</span><strong class="mono" data-dsv="${k}">${sc[k]}</strong></div>
+            <input type="range" min="1" max="5" step="1" value="${sc[k]}" data-dsr="${k}" aria-label="${lab}" />
+          </div>
+        `).join("")}
+
+        <div class="field">
+          <label for="ds-green">观察到的绿灯具体事实（选填）</label>
+          <input id="ds-green" type="text" value="${escapeHtml(sc.greenNote || "")}" placeholder="如：主动留意我不吃辣、道别后准时互报平安…" />
+        </div>
+        <div class="field">
+          <label for="ds-red">需要留意的黄/红灯事实（选填）</label>
+          <input id="ds-red" type="text" value="${escapeHtml(sc.redNote || "")}" placeholder="如：迟到 25 分钟未提前告知、一直打断说话…" />
+        </div>
+        <div class="field">
+          <label for="ds-tweak">下次可以微调的一小步（选填）</label>
+          <input id="ds-tweak" type="text" value="${escapeHtml(sc.nextTweak || "")}" placeholder="如：下次约饭选更安静的座位，提前留出收尾时间…" />
+        </div>
+        ${(hasExplore || isPartner) ? `
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:8px 10px;border-radius:8px;background:var(--bg-elevated);border:1px solid var(--border);">
+            <input type="checkbox" id="ds-sync" checked style="width:16px;height:16px;accent-color:var(--accent);" />
+            <span class="xs">${isPartner ? "同步写入「伴侣空间 · 情感存款罐」" : `同步写入 ${getTargetMaskedHtml(targetVal, "对象")} 的趋势图与绿/红灯档案`}</span>
+          </label>
+        ` : ""}
+      </div>
+      <div class="modal-foot">
+        <button class="btn btn-sm btn-ghost" id="btn-ds-review" type="button" style="margin-right:auto;">存并去写深度复盘</button>
+        <button class="btn btn-sm" type="button" data-close-modal>取消</button>
+        <button class="btn btn-primary btn-sm" type="submit">保存打分</button>
+      </div>
+    </form>
+    `,
+    "sm",
+    (root) => {
+      root.querySelectorAll("[data-dsr]").forEach((sl) => {
+        sl.addEventListener("input", () => {
+          const v = root.querySelector(`[data-dsv="${sl.dataset.dsr}"]`);
+          if (v) v.textContent = sl.value;
+        });
+      });
+
+      const persistScore = (goReview = false) => {
+        const nextSc = {
+          comfort: Number(root.querySelector('[data-dsr="comfort"]').value),
+          respect: Number(root.querySelector('[data-dsr="respect"]').value),
+          energy: Number(root.querySelector('[data-dsr="energy"]').value),
+          authenticity: Number(root.querySelector('[data-dsr="authenticity"]').value),
+          greenNote: root.querySelector("#ds-green").value.trim(),
+          redNote: root.querySelector("#ds-red").value.trim(),
+          nextTweak: root.querySelector("#ds-tweak").value.trim(),
+          scoredAt: todayStr()
+        };
+        card.scorecard = nextSc;
+        card.status = "scored";
+        card.updatedAt = todayStr();
+
+        const shouldSync = !!root.querySelector("#ds-sync")?.checked;
+        if (shouldSync) {
+          if (isPartner) {
+            appState.partner.deposits = Array.isArray(appState.partner.deposits) ? appState.partner.deposits : [];
+            const depText = `[约会打分] 完成「${card.planTitle}」（舒适 ${nextSc.comfort}/5 · 能量 ${nextSc.energy}/5）${nextSc.greenNote ? `：${nextSc.greenNote}` : ""}`;
+            if (!appState.partner.deposits.some((d) => d.text && d.text.includes(`[约会打分] 完成「${card.planTitle}」`))) {
+              appState.partner.deposits.unshift({ id: uid("dp"), date: card.date || todayStr(), tag: "高质量约会", text: depText });
+            }
+            card.syncedTarget = true;
+          } else if (hasExplore) {
+            const c = appState.contacts.find((x) => x.id === card.contactId);
+            if (c) {
+              c.trendLogs = Array.isArray(c.trendLogs) ? c.trendLogs : [];
+              c.trendLogs.push({
+                id: uid("tr"),
+                date: card.date || todayStr(),
+                initiative: nextSc.respect,
+                energy: nextSc.energy,
+                note: `[约会] ${card.planTitle}（舒适 ${nextSc.comfort} / 真实 ${nextSc.authenticity}）`
+              });
+              c.trendLogs.sort((a, b) => a.date.localeCompare(b.date));
+              if (nextSc.greenNote) {
+                c.greenFlags = Array.isArray(c.greenFlags) ? c.greenFlags : [];
+                if (!c.greenFlags.some((f) => f.text === nextSc.greenNote)) c.greenFlags.unshift({ id: uid("gf"), text: nextSc.greenNote, date: card.date || todayStr() });
+              }
+              if (nextSc.redNote) {
+                c.redFlags = Array.isArray(c.redFlags) ? c.redFlags : [];
+                const rTxt = `[约会观察] ${nextSc.redNote}`;
+                if (!c.redFlags.some((f) => f.text === rTxt)) c.redFlags.unshift({ id: uid("rf"), text: rTxt, date: card.date || todayStr() });
+              }
+              c.updatedAt = todayStr();
+              card.syncedTarget = true;
+            }
+          }
+        }
+        Store.save();
+        closeModal();
+        if (goReview) {
+          uiState.reviewEditId = null;
+          appState.ui.activeReviewDraft = {
+            contactId: card.contactId || "",
+            mode: "deep",
+            type: "线下约会",
+            title: `约会复盘：${card.planTitle}`,
+            facts: `地点：${card.location || "待定"}；评分：舒适 ${nextSc.comfort}/5、边界 ${nextSc.respect}/5、能量 ${nextSc.energy}/5、真实 ${nextSc.authenticity}/5。${nextSc.greenNote ? `绿灯：${nextSc.greenNote}。` : ""}${nextSc.redNote ? `留意：${nextSc.redNote}。` : ""}`,
+            nextExperiment: nextSc.nextTweak
+          };
+          navigate("review", { reviewTab: "new", reviewMode: "deep" });
+          showToast("已保存打分并带入深度复盘草稿", "good");
+        } else {
+          showToast(shouldSync && (hasExplore || isPartner) ? "打分已保存并同步至对应档案" : "约会打分已保存", "good");
+          renderCurrentRoute();
+        }
+      };
+
+      root.querySelector("#ds-form").addEventListener("submit", (e) => { e.preventDefault(); persistScore(false); });
+      root.querySelector("#btn-ds-review").addEventListener("click", () => persistScore(true));
+    }
+  );
+}
+
+/* ============================================================================
+   Workspace 4: 演练与话术库 (Practice)
    ============================================================================ */
 function renderPractice(root) {
   root.innerHTML = `
     <div class="page-head">
       <div>
-        <h1 class="serif">实战工具箱</h1>
-        <p class="page-lead">把第一性原理转化为可练的直觉、出门前用得上的准备清单与不指责的真实表达。</p>
+        <h1 class="serif">演练与话术库</h1>
+        <p class="page-lead">把第一性原理转化为可练的直觉、32 场景话术对照、80 句分层话题与发前安检；正在发生的多轮聊天与约会请去「日常实战台」。</p>
       </div>
     </div>
 
@@ -14434,6 +16503,7 @@ function renderPrepTab(container) {
               <span class="tag tag-accent">${escapeHtml(item.cat)}</span>
               <h3 class="serif" style="margin:0;font-size:17px;">${escapeHtml(item.scene)}</h3>
             </div>
+            <button class="btn btn-sm ${isPocketPinned(`pr:${item.id}`) ? "btn-primary" : "btn-ghost"}" data-sc-pin="${escapeHtml(item.id)}" type="button">${isPocketPinned(`pr:${item.id}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
           </div>
           <div class="note-strip warm small">
             <div><strong style="color:var(--danger);">翻车原句：</strong>${escapeHtml(item.bad)}</div>
@@ -14460,6 +16530,22 @@ function renderPrepTab(container) {
         </article>
       `).join("");
 
+      listWrap.querySelectorAll("[data-sc-pin]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const item = PHRASE_REWRITE_LIB.find((x) => x.id === btn.dataset.scPin);
+          if (!item) return;
+          togglePocketItem({
+            id: `pr:${item.id}`,
+            kind: "话术",
+            badge: item.cat,
+            title: item.scene,
+            body: `温和：${item.natural}\n边界：${item.boundary}\n简短：${item.brief}`,
+            copyText: item.natural,
+            jump: { route: "practice", practiceTab: "prep", prepTab: "scripts", scriptSearch: item.scene }
+          });
+          renderScriptList();
+        });
+      });
       listWrap.querySelectorAll("[data-sc-copy]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const item = PHRASE_REWRITE_LIB.find((x) => x.id === btn.dataset.scCopy);
@@ -14515,9 +16601,10 @@ function renderPrepTab(container) {
           <textarea id="lint-draft" style="min-height:96px;" placeholder="把犹豫要不要发出去的那句话贴在这里…">${escapeHtml(ls.draft)}</textarea>
         </div>
 
-        <div class="row" style="gap:8px;">
+        <div class="row" style="gap:8px;flex-wrap:wrap;">
           <button class="btn btn-primary btn-sm" id="btn-lint-copy" type="button">复制草稿</button>
           <button class="btn btn-sm" id="btn-lint-nvc" type="button">导入 NVC 翻译器</button>
+          <button class="btn btn-sm" id="btn-lint-chat-room" type="button">多轮对话？去聊天解析室</button>
           <button class="btn btn-sm" id="btn-lint-ai" type="button">送去 AI 润色 / 复制 Prompt</button>
           <button class="btn btn-sm btn-ghost" id="btn-lint-sos" type="button" style="color:var(--warm);">情绪上头？去 60 秒急救</button>
           <button class="btn btn-sm btn-ghost" id="btn-lint-clear" type="button">清空</button>
@@ -14538,6 +16625,9 @@ function renderPrepTab(container) {
     inner.querySelector("#btn-lint-copy").addEventListener("click", () => {
       if (!ls.draft.trim()) { showToast("请先输入草稿内容", "warm"); return; }
       copyToClipboard(ls.draft, "已复制消息草稿");
+    });
+    inner.querySelector("#btn-lint-chat-room")?.addEventListener("click", () => {
+      navigate("daily", { dailyTab: "chat" });
     });
     inner.querySelector("#btn-lint-nvc").addEventListener("click", () => {
       uiState.nvc.obs = ls.replyTo.trim() || uiState.nvc.obs;
@@ -14640,7 +16730,10 @@ function renderPrepTab(container) {
                     <span class="tag">${escapeHtml(plan.duration)}</span>
                     <span class="tag">${escapeHtml(plan.budget)}</span>
                   </div>
-                  <button class="btn btn-sm btn-ghost" data-copy-plan="${pIdx}" type="button">复制策划卡</button>
+                  <div class="row" style="gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm btn-primary" data-use-plan="${pIdx}" type="button">用此方案建约会卡</button>
+                    <button class="btn btn-sm btn-ghost" data-copy-plan="${pIdx}" type="button">复制策划卡</button>
+                  </div>
                 </div>
                 <h3 class="serif" style="margin:2px 0;font-size:17px;">${escapeHtml(plan.title)}</h3>
                 <div class="small"><strong>建议动线：</strong>${escapeHtml(plan.timeline)}</div>
@@ -14669,6 +16762,12 @@ function renderPrepTab(container) {
     `;
     inner.querySelector("#dp-stage").addEventListener("change", (e) => { uiState.dateStage = e.target.value; renderPrepTab(container); });
     inner.querySelector("#dp-vibe").addEventListener("change", (e) => { uiState.dateVibe = e.target.value; renderPrepTab(container); });
+    inner.querySelectorAll("[data-use-plan]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const plan = plans[Number(btn.dataset.usePlan)];
+        if (plan) navigate("daily", { dailyTab: "date", dailyDatePlan: { stage: uiState.dateStage, plan } });
+      });
+    });
     inner.querySelectorAll("[data-copy-plan]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const plan = plans[Number(btn.dataset.copyPlan)];
@@ -14710,6 +16809,7 @@ function renderPrepTab(container) {
               <button class="btn btn-sm" id="btn-rand-topic" type="button">换一个</button>
               <button class="btn btn-sm btn-primary" id="btn-copy-topic" type="button">复制问句</button>
               <button class="btn btn-sm" id="btn-copy-topic-full" type="button">复制整套聊法</button>
+              <button class="btn btn-sm ${isPocketPinned(`tp:${uiState.topicLevel}:${Math.max(0, bank.items.indexOf(cur))}`) ? "btn-primary" : "btn-ghost"}" id="btn-pin-topic" type="button">${isPocketPinned(`tp:${uiState.topicLevel}:${Math.max(0, bank.items.indexOf(cur))}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
             </div>
           </div>
           <div class="grid grid-2" style="gap:8px;">
@@ -14749,6 +16849,19 @@ function renderPrepTab(container) {
       box.querySelector("#btn-copy-topic").addEventListener("click", () => copyToClipboard(cur.q, "问句已复制"));
       box.querySelector("#btn-copy-topic-full").addEventListener("click", () => {
         copyToClipboard(`开场问句：${cur.q}\n顺聊追问：${cur.followUp}\n自我分享：${cur.selfShare}`, "整套聊法已复制");
+      });
+      box.querySelector("#btn-pin-topic")?.addEventListener("click", () => {
+        const origIdx = Math.max(0, bank.items.indexOf(cur));
+        togglePocketItem({
+          id: `tp:${uiState.topicLevel}:${origIdx}`,
+          kind: "话题",
+          badge: bank.label,
+          title: cur.q,
+          body: `追问：${cur.followUp}\n自我分享：${cur.selfShare}`,
+          copyText: `开场问句：${cur.q}\n顺聊追问：${cur.followUp}\n自我分享：${cur.selfShare}`,
+          jump: { route: "practice", practiceTab: "prep", prepTab: "topic", topicLevel: uiState.topicLevel, topicSearch: cur.q.slice(0, 8) }
+        });
+        renderTopicBody();
       });
     };
 
@@ -15569,8 +17682,9 @@ function renderPrinciplesTab(container) {
                 <span class="xs muted mono">${escapeHtml(p.date || "")}</span>
               </div>
               <div style="font-size:14px;line-height:1.65;">${escapeHtml(p.text)}</div>
-              <div class="row" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);gap:6px;">
+              <div class="row" style="margin-top:auto;padding-top:6px;border-top:1px solid var(--border);gap:6px;flex-wrap:wrap;">
                 <button class="btn btn-sm ${p.pinned ? "btn-primary" : ""}" data-pr-pin="${escapeHtml(p.id)}" type="button">${p.pinned ? "已置顶总览" : "置顶"}</button>
+                <button class="btn btn-sm ${isPocketPinned(`mypr:${p.id}`) ? "btn-primary" : "btn-ghost"}" data-pr-pocket="${escapeHtml(p.id)}" type="button">${isPocketPinned(`mypr:${p.id}`) ? "★ 已在口袋" : "☆ 口袋"}</button>
                 <button class="btn btn-sm btn-ghost" data-pr-copy="${escapeHtml(p.id)}" type="button">复制</button>
                 <button class="btn btn-sm btn-ghost" data-pr-del="${escapeHtml(p.id)}" type="button" style="color:var(--danger);">删除</button>
               </div>
@@ -15591,6 +17705,22 @@ function renderPrinciplesTab(container) {
       const p = appState.principles.find((x) => x.id === btn.dataset.prPin);
       if (p) p.pinned = !p.pinned;
       Store.save();
+      renderPrinciplesTab(container);
+    });
+  });
+  container.querySelectorAll("[data-pr-pocket]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = appState.principles.find((x) => x.id === btn.dataset.prPocket);
+      if (!p) return;
+      togglePocketItem({
+        id: `mypr:${p.id}`,
+        kind: "原则",
+        badge: p.category,
+        title: p.text.slice(0, 32) + (p.text.length > 32 ? "…" : ""),
+        body: p.text,
+        copyText: p.text,
+        jump: { route: "review", reviewTab: "principles" }
+      });
       renderPrinciplesTab(container);
     });
   });
@@ -16594,8 +18724,11 @@ function openVaultModal() {
             renderCurrentRoute();
             closeModal();
             const mText = stats.marriageAssessmentsAdded > 0 ? `、婚姻评估 ${stats.marriageAssessmentsAdded}` : "";
+            const dText = (stats.chatAnalysesAdded || 0) > 0 ? `、聊天解析 ${stats.chatAnalysesAdded}` : "";
+            const dcText = (stats.dateCardsAdded || 0) > 0 ? `、约会卡 ${stats.dateCardsAdded}` : "";
+            const pkText = (stats.pocketAdded || 0) > 0 ? `、口袋 ${stats.pocketAdded}` : "";
             const updText = stats.updatedCount > 0 ? `，更新 ${stats.updatedCount} 项` : "";
-            showToast(`合并完成：新增对象 ${stats.contactsAdded}、复盘 ${stats.reviewsAdded}、收集 ${stats.theoryNotesAdded}、原则 ${stats.principlesAdded}、平衡记录 ${stats.balanceAdded}${mText}${updText}`, "good");
+            showToast(`合并完成：新增对象 ${stats.contactsAdded}、复盘 ${stats.reviewsAdded}、收集 ${stats.theoryNotesAdded}、原则 ${stats.principlesAdded}、平衡记录 ${stats.balanceAdded}${mText}${dText}${dcText}${pkText}${updText}`, "good");
           } else {
             appState = Store.normalize(payload);
             Store.save(appState);
@@ -16645,6 +18778,559 @@ function openVaultModal() {
 }
 
 /* ============================================================================
+   Global Quick Search (Ctrl/Cmd + K) & My Pocket Modal
+   ============================================================================ */
+function buildGlobalSearchIndex() {
+  const items = [];
+  const push = (it) => items.push({ ...it, hay: `${it.badge} ${it.title} ${it.sub} ${it.extra || ""}`.toLowerCase() });
+
+  // 1. 36 Theories
+  THEORY_ENCYCLOPEDIA.forEach((fw) => {
+    const meta = THEORY_EXTRA_META[fw.id] || fw;
+    const catName = fw.category === "global" ? "国外经典" : fw.category === "china" ? "国内著名" : "民间硬核";
+    const pocket = {
+      id: `fw:${fw.id}`,
+      kind: "理论",
+      badge: `${catName}理论`,
+      title: fw.title,
+      body: `${fw.core}\n公式：${fw.formula}`,
+      copyText: `【${fw.title}】${fw.core}\n公式：${fw.formula}`,
+      jump: { route: "theory", theoryTab: "frameworks", expandedFramework: fw.id }
+    };
+    push({
+      id: pocket.id,
+      group: "理论公理",
+      badge: catName,
+      title: fw.title,
+      sub: fw.core,
+      extra: `${fw.origin} ${fw.logic} ${fw.apply} ${fw.formula} ${meta.reading || ""}`,
+      copyText: pocket.copyText,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  // 2. 6 Axioms
+  AXIOMS.forEach((ax) => {
+    const pocket = {
+      id: `ax:${ax.id}`,
+      kind: "公理",
+      badge: ax.code,
+      title: ax.title,
+      body: ax.truth,
+      copyText: `【${ax.title}】${ax.truth}`,
+      jump: { route: "theory", theoryTab: "axioms", expandedAxiom: ax.id }
+    };
+    push({
+      id: pocket.id,
+      group: "理论公理",
+      badge: "核心公理",
+      title: `${ax.code} · ${ax.title}`,
+      sub: ax.tagline,
+      extra: `${ax.myth} ${ax.truth} ${ax.selfCheck}`,
+      copyText: pocket.copyText,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  // 3. 6 Stages
+  STAGES.forEach((st) => {
+    push({
+      id: `st:${st.id}`,
+      group: "理论公理",
+      badge: st.id,
+      title: `${st.id} ${st.name}`,
+      sub: st.goal,
+      extra: `${st.subtitle} ${(st.redFlags || []).join(" ")} ${(st.phrases || []).join(" ")}`,
+      copyText: (st.phrases || []).length ? st.phrases[0] : st.goal,
+      jump: { route: "theory", theoryTab: "roadmap" },
+      pocketItem: (st.phrases || []).length ? {
+        id: `st:${st.id}`,
+        kind: "阶段",
+        badge: `${st.id} 阶段表达`,
+        title: `${st.id} ${st.name}`,
+        body: st.phrases[0],
+        copyText: st.phrases[0],
+        jump: { route: "theory", theoryTab: "roadmap" }
+      } : null
+    });
+  });
+
+  // 4. 32 Phrase Rewrite Scenes
+  PHRASE_REWRITE_LIB.forEach((sc) => {
+    const pocket = {
+      id: `pr:${sc.id}`,
+      kind: "话术",
+      badge: sc.cat,
+      title: sc.scene,
+      body: `温和：${sc.natural}\n边界：${sc.boundary}\n简短：${sc.brief}`,
+      copyText: sc.natural,
+      jump: { route: "practice", practiceTab: "prep", prepTab: "scripts", scriptSearch: sc.scene }
+    };
+    push({
+      id: pocket.id,
+      group: "话术话题",
+      badge: `话术 · ${sc.cat}`,
+      title: sc.scene,
+      sub: sc.natural,
+      extra: `${sc.bad} ${sc.whyBad} ${sc.boundary} ${sc.brief}`,
+      copyText: sc.natural,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  // 5. 80 Topics
+  Object.entries(TOPIC_BANK).forEach(([lvl, bank]) => {
+    (bank.items || []).forEach((it, idx) => {
+      const tid = `tp:${lvl}:${idx}`;
+      const pocket = {
+        id: tid,
+        kind: "话题",
+        badge: bank.label,
+        title: it.q,
+        body: `追问：${it.followUp}\n自我分享：${it.selfShare}`,
+        copyText: `开场问句：${it.q}\n顺聊追问：${it.followUp}\n自我分享：${it.selfShare}`,
+        jump: { route: "practice", practiceTab: "prep", prepTab: "topic", topicLevel: lvl, topicSearch: it.q.slice(0, 8) }
+      };
+      push({
+        id: tid,
+        group: "话术话题",
+        badge: `话题 · ${bank.label}`,
+        title: it.q,
+        sub: `追问：${it.followUp}`,
+        extra: it.selfShare,
+        copyText: pocket.copyText,
+        jump: pocket.jump,
+        pocketItem: pocket
+      });
+    });
+  });
+
+  // 6. 54 Signal Dictionary items
+  SIGNAL_DICTIONARY.forEach((sg) => {
+    const lvTxt = sg.level === "green" ? "绿灯" : sg.level === "red" ? "红灯" : "黄灯";
+    const pocket = {
+      id: `sg:${sg.id}`,
+      kind: "信号",
+      badge: `${lvTxt} · ${sg.cat}`,
+      title: sg.behavior,
+      body: `含义：${sg.meaning}\n应对：${sg.action}`,
+      copyText: `【${lvTxt} · ${sg.cat}】${sg.behavior}\n背后信号：${sg.meaning}\n应对建议：${sg.action}`,
+      jump: { route: "practice", practiceTab: "radar" }
+    };
+    push({
+      id: pocket.id,
+      group: "信号约会",
+      badge: `${lvTxt} · ${sg.cat}`,
+      title: sg.behavior,
+      sub: sg.action,
+      extra: sg.meaning,
+      copyText: pocket.copyText,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  // 7. 21 Date Plans
+  Object.entries(DATE_PLANS).forEach(([stage, obj]) => {
+    (obj.plans || []).forEach((pl, idx) => {
+      const did = `dp:${stage}:${idx}`;
+      const pocket = {
+        id: did,
+        kind: "约会",
+        badge: obj.label,
+        title: pl.title,
+        body: `${pl.duration} · ${pl.budget}\n动线：${pl.timeline}\nPlan B：${pl.backup}`,
+        copyText: `【${obj.label}】${pl.title}（${pl.duration} / ${pl.budget}）\n动线：${pl.timeline}\n破冰：${pl.icebreaker}\n收尾：${pl.exit}\n备选：${pl.backup}`,
+        jump: { route: "daily", dailyTab: "date", dailyDatePlan: { stage, plan: pl } }
+      };
+      push({
+        id: did,
+        group: "信号约会",
+        badge: `约会 · ${pl.duration}`,
+        title: pl.title,
+        sub: `${obj.label} · ${pl.budget} · ${pl.icebreaker}`,
+        extra: `${pl.timeline} ${pl.backup} ${pl.vibe}`,
+        copyText: pocket.copyText,
+        jump: pocket.jump,
+        pocketItem: pocket
+      });
+    });
+  });
+
+  // 8. 12 Conflict Rescue Scripts
+  CONFLICT_RESCUE_SCRIPTS.forEach((rs) => {
+    const pocket = {
+      id: `rs:${rs.id}`,
+      kind: "急救",
+      badge: `冲突急救 · ${rs.cat}`,
+      title: rs.title,
+      body: `① ${rs.step1}\n② ${rs.step2}\n③ ${rs.step3}`,
+      copyText: `【冲突急救 · ${rs.title}】\n① 冷静刹车：${rs.step1}\n② NVC 表达：${rs.step2}\n③ 修复请求：${rs.step3}`,
+      jump: { route: "relationships", mode: "partner", partnerTab: "rescue" }
+    };
+    push({
+      id: pocket.id,
+      group: "伴侣婚姻",
+      badge: `急救 · ${rs.cat}`,
+      title: rs.title,
+      sub: rs.trigger,
+      extra: `${rs.step1} ${rs.step2} ${rs.step3} ${rs.avoid}`,
+      copyText: pocket.copyText,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  // 9. 12 Marriage Topics
+  MARRIAGE_TOPICS.forEach((mt) => {
+    push({
+      id: `mt:${mt.id}`,
+      group: "伴侣婚姻",
+      badge: `婚前必谈 · ${mt.cat}`,
+      title: mt.title,
+      sub: mt.opener,
+      extra: `${(mt.subQuestions || []).join(" ")} ${(mt.compromises || []).join(" ")}`,
+      copyText: `【婚前必谈 · ${mt.title}】开场参考：${mt.opener}`,
+      jump: { route: "marriage", marriageTab: "alignment" },
+      pocketItem: {
+        id: `mt:${mt.id}`,
+        kind: "婚姻",
+        badge: `婚前 · ${mt.cat}`,
+        title: mt.title,
+        body: mt.opener,
+        copyText: `【婚前必谈 · ${mt.title}】开场参考：${mt.opener}`,
+        jump: { route: "marriage", marriageTab: "alignment" }
+      }
+    });
+  });
+
+  // 10. User Personal Records
+  (appState.contacts || []).forEach((c, idx) => {
+    const label = appState.privacyBlur ? `对象 #${idx + 1}` : (c.name || `对象 #${idx + 1}`);
+    push({
+      id: `rec:c:${c.id}`,
+      group: "我的记录",
+      badge: "探索档案",
+      title: label,
+      sub: `${c.stage || "S1"} · 绿灯 ${(c.greenFlags || []).length} / 警戒 ${(c.redFlags || []).length}`,
+      extra: `${c.source || ""} ${c.notes || ""}`,
+      sensitive: true,
+      jump: { route: "relationships", mode: "explore", contactId: c.id }
+    });
+  });
+
+  (appState.principles || []).forEach((p) => {
+    const pocket = {
+      id: `mypr:${p.id}`,
+      kind: "原则",
+      badge: p.category,
+      title: p.text.slice(0, 32) + (p.text.length > 32 ? "…" : ""),
+      body: p.text,
+      copyText: p.text,
+      jump: { route: "review", reviewTab: "principles" }
+    };
+    push({
+      id: pocket.id,
+      group: "我的记录",
+      badge: `原则 · ${p.category}`,
+      title: p.text,
+      sub: p.date || "",
+      copyText: p.text,
+      jump: pocket.jump,
+      pocketItem: pocket
+    });
+  });
+
+  (appState.theoryNotes || []).forEach((n) => {
+    push({
+      id: `rec:tn:${n.id}`,
+      group: "我的记录",
+      badge: n.scope === "marriage" ? "婚姻笔记" : "拆解笔记",
+      title: n.title || n.kind,
+      sub: n.analysis?.essence || (n.content || "").slice(0, 60),
+      extra: `${n.source || ""} ${(n.tags || []).join(" ")}`,
+      copyText: n.analysis?.essence || n.title,
+      jump: n.scope === "marriage" ? { route: "marriage", marriageTab: "library" } : { route: "theory", theoryTab: "library" }
+    });
+  });
+
+  (appState.reviews || []).forEach((r) => {
+    push({
+      id: `rec:rv:${r.id}`,
+      group: "我的记录",
+      badge: `复盘 · ${r.type}`,
+      title: r.title || r.type,
+      sub: r.nextExperiment || r.facts || r.steadyWin || "",
+      extra: `${r.date || ""} ${(r.biases || []).join(" ")}`,
+      sensitive: true,
+      jump: { route: "review", reviewTab: "history" }
+    });
+  });
+
+  (appState.chatAnalyses || []).forEach((ca) => {
+    push({
+      id: `rec:ca:${ca.id}`,
+      group: "我的记录",
+      badge: "聊天解析",
+      title: ca.title || `${ca.stage} 聊天剖析`,
+      sub: ca.metrics?.verdictLabel || "",
+      extra: `${ca.date || ""} ${ca.rawMasked || ""}`,
+      sensitive: true,
+      jump: { route: "daily", dailyTab: "chat" }
+    });
+  });
+
+  (appState.dateCards || []).forEach((dc) => {
+    push({
+      id: `rec:dc:${dc.id}`,
+      group: "我的记录",
+      badge: dc.status === "scored" ? "约会已打分" : "待赴约",
+      title: dc.planTitle || "约会计划",
+      sub: `${dc.date || ""} ${dc.time || ""} · ${dc.location || ""}`,
+      extra: dc.targetLabel || "",
+      sensitive: true,
+      jump: { route: "daily", dailyTab: "date" }
+    });
+  });
+
+  return items;
+}
+
+function openQuickSearchModal(initialTab = "search") {
+  let activeTab = initialTab === "pocket" ? "pocket" : "search";
+  let groupFilter = "ALL";
+  let query = "";
+  let cursor = 0;
+  const groups = ["ALL", "理论公理", "话术话题", "信号约会", "伴侣婚姻", "我的记录"];
+  const allItems = buildGlobalSearchIndex();
+
+  const renderModalContent = (root) => {
+    const segSearch = root.querySelector('[data-qs-tab="search"]');
+    const segPocket = root.querySelector('[data-qs-tab="pocket"]');
+    const pkList = appState.pinnedPocket || [];
+    if (segSearch) segSearch.classList.toggle("active", activeTab === "search");
+    if (segPocket) {
+      segPocket.classList.toggle("active", activeTab === "pocket");
+      segPocket.textContent = `我的随身口袋 (${pkList.length})`;
+    }
+    const body = root.querySelector("#qs-body");
+    if (!body) return;
+
+    if (activeTab === "pocket") {
+      if (!pkList.length) {
+        body.innerHTML = `<div class="card-flat small muted" style="text-align:center;padding:28px;">口袋还是空的。切到「全站速搜」或在理论 / 话术 / 话题 / 信号 / 急救 / 原则卡上点「☆ 收入口袋」，出门前就能 1 秒翻出。</div>`;
+        return;
+      }
+      body.innerHTML = `
+        <div class="pocket-card-grid">
+          ${pkList.map((pk) => `
+            <div class="card-flat stack-sm" style="gap:6px;">
+              <div class="row-between" style="gap:6px;flex-wrap:wrap;">
+                <span class="tag tag-accent">${escapeHtml(pk.badge || pk.kind)}</span>
+                <button class="xs muted" data-pk-remove="${escapeHtml(pk.id)}" type="button" style="color:var(--danger);">移出</button>
+              </div>
+              <div class="small" style="font-weight:700;color:var(--text-main);">${escapeHtml(pk.title)}</div>
+              <div class="xs secondary" style="line-height:1.55;white-space:pre-line;">${escapeHtml(pk.body)}</div>
+              <div class="row" style="gap:6px;margin-top:auto;padding-top:4px;">
+                ${pk.copyText ? `<button class="btn btn-sm btn-primary" data-pk-copy="${escapeHtml(pk.id)}" type="button">复制</button>` : ""}
+                ${pk.jump?.route ? `<button class="btn btn-sm btn-ghost" data-pk-jump="${escapeHtml(pk.id)}" type="button">直达原处</button>` : ""}
+              </div>
+            </div>
+          `).join("")}
+        </div>
+      `;
+      body.querySelectorAll("[data-pk-remove]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          appState.pinnedPocket = (appState.pinnedPocket || []).filter((x) => x.id !== btn.dataset.pkRemove);
+          Store.save();
+          showToast("已从随身口袋移出");
+          renderModalContent(root);
+          renderCurrentRoute();
+        });
+      });
+      body.querySelectorAll("[data-pk-copy]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pk = (appState.pinnedPocket || []).find((x) => x.id === btn.dataset.pkCopy);
+          if (pk?.copyText) copyToClipboard(pk.copyText, "已复制随身口袋内容");
+        });
+      });
+      body.querySelectorAll("[data-pk-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const pk = (appState.pinnedPocket || []).find((x) => x.id === btn.dataset.pkJump);
+          if (pk?.jump?.route) {
+            closeModal();
+            navigate(pk.jump.route, pk.jump);
+          }
+        });
+      });
+      return;
+    }
+
+    const q = query.trim().toLowerCase();
+    const filtered = allItems.filter((it) => {
+      if (groupFilter !== "ALL" && it.group !== groupFilter) return false;
+      if (q && !it.hay.includes(q)) return false;
+      return true;
+    });
+    const shown = filtered.slice(0, 36);
+    if (cursor >= shown.length) cursor = 0;
+
+    const listEl = body.querySelector("#qs-results");
+    const cntEl = body.querySelector("#qs-count");
+    if (cntEl) cntEl.textContent = filtered.length > shown.length ? `显示前 ${shown.length} / 共 ${filtered.length} 条` : `共匹配 ${filtered.length} 条`;
+    if (!listEl) return;
+
+    if (!shown.length) {
+      listEl.innerHTML = `<div class="card-flat small muted" style="text-align:center;padding:26px;">没有找到匹配条目，试试换个关键词（如：边界、冷战、约会、书店、依恋…）</div>`;
+      return;
+    }
+    listEl.innerHTML = shown.map((it, idx) => {
+      const pinned = it.pocketItem ? isPocketPinned(it.pocketItem.id) : false;
+      return `
+        <div class="cmd-item ${idx === cursor ? "active" : ""}" data-cmd-idx="${idx}">
+          <div style="min-width:0;flex:1;">
+            <div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:2px;">
+              <span class="tag">${escapeHtml(it.badge)}</span>
+              <span class="small ${it.sensitive ? "sensitive-text" : ""}" style="font-weight:600;color:var(--text-main);">${escapeHtml(it.title)}</span>
+            </div>
+            ${it.sub ? `<div class="xs muted ${it.sensitive ? "sensitive-text" : ""}" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(it.sub)}</div>` : ""}
+          </div>
+          <div class="row" style="gap:4px;flex-shrink:0;flex-wrap:wrap;">
+            ${it.copyText ? `<button class="btn btn-sm btn-ghost" data-cmd-copy="${idx}" type="button">复制</button>` : ""}
+            ${it.pocketItem ? `<button class="btn btn-sm ${pinned ? "btn-primary" : "btn-ghost"}" data-cmd-pin="${idx}" type="button">${pinned ? "★ 已在口袋" : "☆ 口袋"}</button>` : ""}
+            <button class="btn btn-sm" data-cmd-go="${idx}" type="button">直达</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("[data-cmd-copy]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const it = shown[Number(btn.dataset.cmdCopy)];
+        if (it?.copyText) copyToClipboard(it.copyText, "已复制到剪贴板");
+      });
+    });
+    listEl.querySelectorAll("[data-cmd-pin]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const it = shown[Number(btn.dataset.cmdPin)];
+        if (it?.pocketItem) {
+          togglePocketItem(it.pocketItem);
+          renderModalContent(root);
+          if (uiState.route === "overview") renderCurrentRoute();
+        }
+      });
+    });
+    listEl.querySelectorAll("[data-cmd-go]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const it = shown[Number(btn.dataset.cmdGo)];
+        if (it?.jump?.route) {
+          closeModal();
+          navigate(it.jump.route, it.jump);
+        }
+      });
+    });
+    listEl.querySelectorAll(".cmd-item").forEach((row) => {
+      row.addEventListener("click", () => {
+        const it = shown[Number(row.dataset.cmdIdx)];
+        if (it?.jump?.route) {
+          closeModal();
+          navigate(it.jump.route, it.jump);
+        }
+      });
+    });
+  };
+
+  const renderSearchShell = (root) => {
+    const body = root.querySelector("#qs-body");
+    body.innerHTML = `
+      <div class="stack-sm">
+        <div class="row-between" style="gap:8px;flex-wrap:wrap;">
+          <input id="cmd-search-input" type="text" value="${escapeHtml(query)}" placeholder="搜索 36 理论 / 32 话术 / 80 话题 / 54 信号 / 21 约会 / 个人记录…" aria-label="全站搜索" style="flex:1;min-width:200px;" />
+          <span class="xs muted mono" id="qs-count"></span>
+        </div>
+        <div class="row" style="gap:5px;flex-wrap:wrap;">
+          ${groups.map((g) => `<button class="chip-select ${groupFilter === g ? "selected" : ""}" data-qs-group="${escapeHtml(g)}" type="button">${g === "ALL" ? "全部" : g}</button>`).join("")}
+        </div>
+        <div id="qs-results" class="stack-sm" style="gap:6px;"></div>
+      </div>
+    `;
+    const inp = body.querySelector("#cmd-search-input");
+    inp.addEventListener("input", (e) => {
+      query = e.target.value;
+      cursor = 0;
+      renderModalContent(root);
+    });
+    inp.addEventListener("keydown", (e) => {
+      const q = query.trim().toLowerCase();
+      const shown = allItems.filter((it) => (groupFilter === "ALL" || it.group === groupFilter) && (!q || it.hay.includes(q))).slice(0, 36);
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (shown.length) { cursor = (cursor + 1) % shown.length; renderModalContent(root); root.querySelector(`[data-cmd-idx="${cursor}"]`)?.scrollIntoView({ block: "nearest" }); }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (shown.length) { cursor = (cursor - 1 + shown.length) % shown.length; renderModalContent(root); root.querySelector(`[data-cmd-idx="${cursor}"]`)?.scrollIntoView({ block: "nearest" }); }
+      } else if (e.key === "Enter" && shown[cursor]) {
+        e.preventDefault();
+        const it = shown[cursor];
+        closeModal();
+        navigate(it.jump.route, it.jump);
+      }
+    });
+    body.querySelectorAll("[data-qs-group]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        groupFilter = btn.dataset.qsGroup;
+        cursor = 0;
+        body.querySelectorAll("[data-qs-group]").forEach((b) => b.classList.toggle("selected", b.dataset.qsGroup === groupFilter));
+        renderModalContent(root);
+      });
+    });
+    renderModalContent(root);
+    setTimeout(() => inp.focus(), 40);
+  };
+
+  openModalShell(
+    `
+    <div class="modal-head">
+      <div class="stack-sm" style="gap:6px;min-width:0;flex:1;">
+        <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap;">
+          <h2 class="serif" style="margin:0;">全局速搜与我的随身口袋</h2>
+          <span class="xs muted mono">Ctrl / Cmd + K</span>
+        </div>
+        <div class="segmented" style="align-self:flex-start;">
+          <button class="seg-btn ${activeTab === "search" ? "active" : ""}" data-qs-tab="search" type="button">全站速搜</button>
+          <button class="seg-btn ${activeTab === "pocket" ? "active" : ""}" data-qs-tab="pocket" type="button">我的随身口袋 (${(appState.pinnedPocket || []).length})</button>
+        </div>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    <div class="modal-body" id="qs-body"></div>
+    <div class="modal-foot">
+      <span class="xs muted" style="margin-right:auto;">提示：↑/↓ 选择，Enter 直达，Esc 关闭</span>
+      <button class="btn btn-sm" type="button" data-close-modal>关闭</button>
+    </div>
+    `,
+    "lg",
+    (root) => {
+      root.querySelectorAll("[data-qs-tab]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeTab = btn.dataset.qsTab;
+          if (activeTab === "search") renderSearchShell(root);
+          else renderModalContent(root);
+        });
+      });
+      if (activeTab === "search") renderSearchShell(root);
+      else renderModalContent(root);
+    }
+  );
+}
+
+/* ============================================================================
    Lock Screen Controller & App Bootstrap
    ============================================================================ */
 function showLockScreen() {
@@ -16664,6 +19350,8 @@ function bindGlobalEvents() {
     btn.addEventListener("click", () => navigate(btn.dataset.route));
   });
 
+  document.getElementById("btn-open-search")?.addEventListener("click", () => openQuickSearchModal("search"));
+  document.getElementById("mob-btn-search")?.addEventListener("click", () => openQuickSearchModal("search"));
   document.getElementById("btn-open-sos").addEventListener("click", openSOSModal);
   document.getElementById("mob-btn-sos").addEventListener("click", openSOSModal);
   document.getElementById("btn-open-ai").addEventListener("click", () => openAIModal());
@@ -16741,6 +19429,10 @@ function bindGlobalEvents() {
     if (e.altKey && (e.key === "p" || e.key === "P")) {
       e.preventDefault();
       togglePrivacy();
+    } else if ((e.ctrlKey || e.metaKey) && (e.key === "k" || e.key === "K")) {
+      if (document.getElementById("lock-overlay")?.classList.contains("locked")) return;
+      e.preventDefault();
+      openQuickSearchModal("search");
     } else if (e.key === "Escape") {
       const root = document.getElementById("modal-root");
       if (root.classList.contains("open")) closeModal();
